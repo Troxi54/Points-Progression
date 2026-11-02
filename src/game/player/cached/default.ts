@@ -1,5 +1,6 @@
 import type {
   CachedCurrency,
+  CachedInfiniteModeLayer,
   CachedPlayer,
   CachedRepeatableUpgrade,
   CachedResetLayer,
@@ -34,7 +35,7 @@ export function getDefaultCachedPlayer(): CachedPlayer {
 
     infiniteMode: {
       unlocked: false,
-      layerCountToRender: 0,
+      layers: [],
     },
 
     runEffect: createDecimal(1),
@@ -89,5 +90,11 @@ export function getDefaultCachedCurrency(): CachedCurrency {
     gain: createDecimal(0),
     passiveGain: createDecimal(0),
     effect: getDefaultCachedCurrencyEffect(),
+  };
+}
+
+export function getDefaultCachedInfiniteModeLayer(): CachedInfiniteModeLayer {
+  return {
+    currency: getDefaultCachedCurrency(),
   };
 }

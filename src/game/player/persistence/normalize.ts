@@ -1,59 +1,44 @@
-import type { PartialPlayer, Player } from "@game/player/types";
+import type {
+  InfiniteModeLayerPlayerData,
+  PartialPlayer,
+  PartialResetLayerPlayerData,
+  Player,
+} from "@game/player/types";
 import type Decimal from "break_eternity.js";
 import createDecimal, { isDecimal } from "@core/utils/decimal";
-import { objectEntries } from "@core/utils/object";
 import {
+  getDefaultInfiniteModeLayerPlayerData,
   getDefaultPlayer,
-  getDefaultRepeatableUpgradeLevel,
   getDefaultResetLayerPlayerData,
 } from "@game/player/default";
 
-function parseDecimalValue<T, O>(
-  defaultValue: T,
-  value: O,
-): Decimal | undefined {
-  if (!isDecimal(defaultValue)) return;
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function parseDecimal(value: unknown): Decimal {
   if (
     typeof value !== "string" &&
     typeof value !== "number" &&
     !isDecimal(value)
-  )
-    return;
+  ) {
+    return createDecimal(0);
+  }
 
-  const decimalValue = createDecimal(value);
-  if (decimalValue.isNan() || !decimalValue.isFinite()) return createDecimal(0);
+  const decimal = createDecimal(value);
 
-  return decimalValue;
+  return decimal.isNan() || !decimal.isFinite() ? createDecimal(0) : decimal;
 }
 
-function parseOptionalDecimalValue(value: unknown): Decimal | null | undefined {
+function parseOptionalDecimal(value: unknown): Decimal | null {
   if (value === null) return null;
-  if (
-    typeof value !== "string" &&
-    typeof value !== "number" &&
-    !isDecimal(value)
-  ) {
-    return;
-  }
 
-  const decimalValue = createDecimal(value);
-  if (
-    decimalValue.isNan() ||
-    !decimalValue.isFinite() ||
-    decimalValue.lessThanOrEqualTo(0)
-  ) {
-    return null;
-  }
+  const decimal = parseDecimal(value);
 
-  return decimalValue;
+  return decimal.lessThanOrEqualTo(0) ? null : decimal;
 }
 
-function parseFiniteNumberValue<T, O>(
-  defaultValue: T,
-  value: O,
-): number | undefined {
-  if (typeof defaultValue !== "number") return;
-
+function parseNumber(value: unknown): number {
   const parsed =
     typeof value === "number"
       ? value
@@ -63,140 +48,181 @@ function parseFiniteNumberValue<T, O>(
           ? value.toNumber()
           : Number.NaN;
 
-  if (!Number.isFinite(parsed)) return 0;
-  return parsed;
+  return Number.isFinite(parsed) ? parsed : 0;
 }
 
-function parseResetLayersValue(
-  value: unknown,
-): Player["resetLayers"] | undefined {
-  if (typeof value !== "object" || value === null) return;
+function parseResetLayer(value: unknown): PartialResetLayerPlayerData {
+  const defaults = getDefaultResetLayerPlayerData();
 
-  const defaultResetLayer = getDefaultResetLayerPlayerData();
-  const parsed: Record<string, typeof defaultResetLayer> = {};
+  if (!isRecord(value)) return defaults;
 
-  for (const [id, rawData] of Object.entries(value)) {
-    if (typeof rawData !== "object" || rawData === null) continue;
+  const startedDate = parseNumber(value.startedDate);
 
-    const resetLayerData = rawData as Partial<typeof defaultResetLayer>;
+  const resetsPerSecond = parseNumber(value.resetsPerSecond);
 
-    const startedDateRaw = resetLayerData.startedDate;
-    const startedDate =
-      typeof startedDateRaw === "number"
-        ? startedDateRaw
-        : typeof startedDateRaw === "string"
-          ? Number(startedDateRaw)
-          : Number.NaN;
+  return {
+    everPerformed:
+      typeof value.everPerformed === "boolean"
+        ? value.everPerformed
+        : defaults.everPerformed,
 
-    const resetsPerSecondRaw = resetLayerData.resetsPerSecond;
-    const resetsPerSecondNumber =
-      typeof resetsPerSecondRaw === "number"
-        ? resetsPerSecondRaw
-        : typeof resetsPerSecondRaw === "string"
-          ? Number(resetsPerSecondRaw)
-          : Number.NaN;
+    isFirstReset:
+      typeof value.isFirstReset === "boolean"
+        ? value.isFirstReset
+        : defaults.isFirstReset,
 
-    parsed[id] = {
-      everPerformed:
-        typeof resetLayerData.everPerformed === "boolean"
-          ? resetLayerData.everPerformed
-          : defaultResetLayer.everPerformed,
-      startedDate:
-        Number.isFinite(startedDate) && startedDate > 0 ? startedDate : null,
-      isFirstReset:
-        typeof resetLayerData.isFirstReset === "boolean"
-          ? resetLayerData.isFirstReset
-          : defaultResetLayer.isFirstReset,
-      autoEnabled:
-        typeof resetLayerData.autoEnabled === "boolean"
-          ? resetLayerData.autoEnabled
-          : defaultResetLayer.autoEnabled,
-      resetsPerSecond:
-        Number.isFinite(resetsPerSecondNumber) && resetsPerSecondNumber >= 0
-          ? resetsPerSecondNumber
-          : 0,
-    };
+    startedDate: startedDate > 0 ? startedDate : null,
+
+    autoEnabled:
+      typeof value.autoEnabled === "boolean"
+        ? value.autoEnabled
+        : defaults.autoEnabled,
+
+    resetsPerSecond: resetsPerSecond >= 0 ? resetsPerSecond : 0,
+  };
+}
+
+function parseResetLayers(value: unknown): Player["resetLayers"] {
+  if (!isRecord(value)) return {};
+
+  const result: Player["resetLayers"] = {};
+
+  for (const [id, data] of Object.entries(value)) {
+    if (!isRecord(data)) continue;
+
+    result[id as keyof Player["resetLayers"]] = parseResetLayer(data);
   }
 
-  return parsed as Player["resetLayers"];
+  return result;
+}
+
+function parseInfiniteModeLayer(value: unknown): InfiniteModeLayerPlayerData {
+  const defaults = getDefaultInfiniteModeLayerPlayerData();
+
+  if (!isRecord(value)) return defaults;
+
+  const resetLayer = isRecord(value.resetLayer) ? value.resetLayer : {};
+
+  const startedDate = parseNumber(resetLayer.startedDate);
+  const resetsPerSecond = parseNumber(resetLayer.resetsPerSecond);
+
+  return {
+    resetLayer: {
+      startedDate: startedDate > 0 ? startedDate : null,
+      autoEnabled:
+        typeof resetLayer.autoEnabled === "boolean"
+          ? resetLayer.autoEnabled
+          : defaults.resetLayer.autoEnabled,
+      resetsPerSecond: resetsPerSecond >= 0 ? resetsPerSecond : 0,
+    },
+
+    bestRun: parseOptionalDecimal(value.bestRun),
+    currency: parseDecimal(value.currency),
+    repeatableUpgradeLvl: parseDecimal(value.repeatableUpgradeLvl),
+
+    upgrades: defaults.upgrades.map((defaultValue, index) => {
+      const upgrade = Array.isArray(value.upgrades)
+        ? value.upgrades[index]
+        : undefined;
+
+      return typeof upgrade === "boolean" ? upgrade : defaultValue;
+    }),
+  };
+}
+
+function parseInfiniteMode(value: unknown): Player["infiniteMode"] {
+  const defaults = getDefaultPlayer().infiniteMode;
+
+  if (!isRecord(value)) return defaults;
+
+  return {
+    entered:
+      typeof value.entered === "boolean" ? value.entered : defaults.entered,
+
+    layers: Array.isArray(value.layers)
+      ? value.layers.map(parseInfiniteModeLayer)
+      : [],
+  };
+}
+
+function parseRepeatableUpgrades(value: unknown): Player["repeatableUpgrades"] {
+  if (!isRecord(value)) return {};
+
+  const result: Player["repeatableUpgrades"] = {};
+
+  for (const [id, level] of Object.entries(value)) {
+    result[id as keyof Player["repeatableUpgrades"]] = parseDecimal(level);
+  }
+
+  return result;
 }
 
 export function normalize(player: PartialPlayer): Player {
-  const defaultPlayer = getDefaultPlayer();
-  const result: Player & Record<string, any> = { ...defaultPlayer };
+  const defaults = getDefaultPlayer();
+  const result = { ...defaults };
 
-  for (const [key, defaultValue] of Object.entries(defaultPlayer) as [
-    keyof Player,
-    any,
-  ][]) {
+  for (const key of Object.keys(defaults) as (keyof Player)[]) {
     const value = player[key];
+
     if (value === undefined) continue;
 
-    const parsedNumber = parseFiniteNumberValue(defaultValue, value);
-    if (parsedNumber !== undefined) {
-      (result[key] as any) = parsedNumber;
-      continue;
-    }
+    switch (key) {
+      case "bestRun":
+        result.bestRun = parseOptionalDecimal(value);
+        break;
 
-    const parsedDecimal = parseDecimalValue(defaultValue, value);
-    if (parsedDecimal) {
-      (result[key] as any) = parsedDecimal;
-      continue;
-    }
+      case "resetLayers":
+        result.resetLayers = parseResetLayers(value);
+        break;
 
-    if (key === "bestRun") {
-      (result[key] as any) = parseOptionalDecimalValue(value) ?? null;
-      continue;
-    }
+      case "repeatableUpgrades":
+        result.repeatableUpgrades = parseRepeatableUpgrades(value);
+        break;
 
-    if (key === "resetLayers") {
-      const parsedResetLayers = parseResetLayersValue(value);
-      if (parsedResetLayers) {
-        (result[key] as any) = parsedResetLayers;
+      case "infiniteMode":
+        result.infiniteMode = parseInfiniteMode(value);
+        break;
+
+      default: {
+        const defaultValue = defaults[key];
+
+        if (isDecimal(defaultValue)) {
+          (result as unknown as Record<string, unknown>)[key] =
+            parseDecimal(value);
+        } else if (typeof defaultValue === "number") {
+          (result as unknown as Record<string, unknown>)[key] =
+            parseNumber(value);
+        } else {
+          (result as unknown as Record<string, unknown>)[key] = value;
+        }
       }
-      continue;
-    }
-
-    if (
-      key === "repeatableUpgrades" &&
-      typeof value === "object" &&
-      value !== null
-    ) {
-      const defaultUpgradeValue = getDefaultRepeatableUpgradeLevel();
-      result[key] = {};
-      for (const [id, level] of Object.entries(value)) {
-        const parsed =
-          parseDecimalValue(defaultUpgradeValue, level) ?? createDecimal(0);
-        (result[key] as any)[id] = parsed;
-      }
-      continue;
-    }
-
-    (result[key] as any) = value;
-  }
-
-  for (const [key, value] of Object.entries(player)) {
-    if (!(key in defaultPlayer)) {
-      result[key] = value;
     }
   }
 
-  return result as Player;
+  // Preserve unknown properties, as in the original implementation.
+  Object.assign(
+    result,
+    Object.fromEntries(
+      Object.entries(player).filter(([key]) => !(key in defaults)),
+    ),
+  );
+
+  return result;
 }
 
 export function normalizePlayer(player: PartialPlayer): Player {
-  const normalized = normalize(player);
-
-  return normalized;
+  return normalize(player);
 }
 
 export function sanitizePlayer(player: PartialPlayer): Player {
   const result = getDefaultPlayer();
 
-  for (const [key, value] of objectEntries(player)) {
-    if (!(key in result)) continue;
+  for (const key of Object.keys(result) as (keyof Player)[]) {
+    const value = player[key];
 
-    (result[key] as unknown) = value;
+    if (value !== undefined) {
+      (result as unknown as Record<string, unknown>)[key] = value;
+    }
   }
 
   return result;

@@ -30,16 +30,9 @@ export interface Player {
   resetLayers: Partial<Record<ResetLayerId, PartialResetLayerPlayerData>>;
 
   dimensionId: DimensionId;
-  enteredInfiniteMode: boolean;
-
   infiniteMode: {
-    layers: {
-      resetLayer: InfiniteModeResetLayerPlayerData;
-      bestRun: number;
-      currency: Decimal;
-      repeatableUpgradeLvl: Decimal;
-      upgrades: boolean[];
-    }[];
+    entered: boolean;
+    layers: InfiniteModeLayerPlayerData[];
   };
 
   points: Decimal;
@@ -104,12 +97,20 @@ export interface ResetLayerPlayerData {
   resetsPerSecond: number;
 }
 
+export type PartialResetLayerPlayerData = Partial<ResetLayerPlayerData>;
+
 export type InfiniteModeResetLayerPlayerData = Omit<
   ResetLayerPlayerData,
   "everPerformed" | "isFirstReset"
 >;
 
-export type PartialResetLayerPlayerData = Partial<ResetLayerPlayerData>;
+export interface InfiniteModeLayerPlayerData {
+  resetLayer: InfiniteModeResetLayerPlayerData;
+  bestRun: Decimal | null;
+  currency: Decimal;
+  repeatableUpgradeLvl: Decimal;
+  upgrades: boolean[];
+}
 
 export type PartialPlayer = Partial<Player>;
 

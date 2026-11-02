@@ -7,13 +7,21 @@ import useGlobalEvents from "@ui/hooks/useGlobalEvents";
 import { usePlayerFields } from "@ui/hooks/usePlayer/main";
 import NormalDimension from "./dimensions/normal";
 import SliphDimension from "./dimensions/sliph";
+import InfiniteMode from "./infiniteMode";
 
 function App() {
   useGlobalEvents();
 
-  const state = usePlayerFields({
-    player: ["dimensionId"],
-  });
+  const state = usePlayerFields(
+    {
+      player: ["dimensionId"],
+    },
+    {
+      selector: (state) => ({
+        enteredInfiniteMode: state.mergedPlayer.player.infiniteMode.entered,
+      }),
+    },
+  );
 
   useDimensionScroll({ dimensionId: state.dimensionId });
 
@@ -28,8 +36,14 @@ function App() {
         className="size-full flex-col gap-20 pt-[calc(max(0.75rem,1.6vmin)*5+1.5rem)] pb-12"
       >
         <main>
-          <NormalDimension />
-          <SliphDimension />
+          {state.enteredInfiniteMode ? (
+            <InfiniteMode />
+          ) : (
+            <>
+              <NormalDimension />
+              <SliphDimension />
+            </>
+          )}
         </main>
       </Container>
     </>

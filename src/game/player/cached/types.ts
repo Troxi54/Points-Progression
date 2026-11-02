@@ -31,7 +31,7 @@ export interface CachedPlayer {
 
   infiniteMode: {
     unlocked: boolean;
-    layerCountToRender: number;
+    layers: CachedInfiniteModeLayer[];
   };
 
   runEffect: Decimal;
@@ -76,6 +76,10 @@ export interface CachedCurrency {
   gain: Decimal;
   passiveGain: Decimal;
   effect: Decimal | Partial<Record<CurrencyId, Decimal>>;
+}
+
+export interface CachedInfiniteModeLayer {
+  currency: CachedCurrency;
 }
 
 export type CachedPlayerLike =

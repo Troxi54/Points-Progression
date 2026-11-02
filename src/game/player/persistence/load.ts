@@ -26,7 +26,11 @@ export function loadPlayerFromString(str: string): Player | undefined {
   const migrated = migratePlayer(normalized);
   const sanitized = sanitizePlayer(migrated);
 
+  //sanitized.infiniteMode.layers = [];
+
   sanitized.gameVersion = gameConfig.gameVersion;
+
+  console.log(sanitized);
 
   return sanitized;
 }

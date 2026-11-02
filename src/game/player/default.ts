@@ -1,4 +1,9 @@
-import type { Player, ResetLayerPlayerData } from "./types";
+import type {
+  InfiniteModeLayerPlayerData,
+  InfiniteModeResetLayerPlayerData,
+  Player,
+  ResetLayerPlayerData,
+} from "./types";
 import gameConfig from "@core/config/data";
 import createDecimal from "@core/utils/decimal";
 import { getCurrentTime } from "@core/utils/time";
@@ -30,8 +35,8 @@ export function getDefaultPlayer(): Player {
     },
 
     dimensionId: "normal",
-    enteredInfiniteMode: false,
     infiniteMode: {
+      entered: false,
       layers: [],
     },
 
@@ -102,6 +107,24 @@ export function getDefaultResetLayerPlayerData(): ResetLayerPlayerData {
     startedDate: null,
     autoEnabled: true,
     resetsPerSecond: 0,
+  };
+}
+
+export function getDefaultInfiniteModeResetLayerPlayerData(): InfiniteModeResetLayerPlayerData {
+  return {
+    autoEnabled: true,
+    resetsPerSecond: 0,
+    startedDate: null,
+  };
+}
+
+export function getDefaultInfiniteModeLayerPlayerData(): InfiniteModeLayerPlayerData {
+  return {
+    resetLayer: getDefaultInfiniteModeResetLayerPlayerData(),
+    bestRun: null,
+    currency: createDecimal(0),
+    repeatableUpgradeLvl: getDefaultRepeatableUpgradeLevel(),
+    upgrades: [],
   };
 }
 
