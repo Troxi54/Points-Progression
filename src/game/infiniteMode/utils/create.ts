@@ -1,6 +1,12 @@
 import type { RGB } from "@core/types/color";
+import type { PartialCachedPlayer } from "@game/player/cached/types";
+import type { MergedPlayer } from "@game/player/merged/types";
+import type { Player } from "@game/player/schemas";
+import type { PartialPlayer } from "@game/player/types";
+import { copyArray } from "@core/utils/array";
 import { permuteIndex } from "@core/utils/permutation";
 import { randomIntFromSeed } from "@core/utils/random";
+import { getDefaultCachedInfiniteModeLayer } from "../cachedData";
 import { infiniteModeConfig } from "../config";
 import {
   infiniteModeMiddles,
@@ -8,13 +14,8 @@ import {
   infiniteModeSuffixes,
   infiniteModeTotalNameCombinations,
 } from "../names";
-import { PartialCachedPlayer } from "@game/player/cached/types";
-import { MergedPlayer } from "@game/player/merged/types";
-import { getDefaultCachedInfiniteModeLayer } from "@game/player/cached/default";
-import { PartialPlayer, Player } from "@game/player/types";
-import { copyArray } from "@core/utils/array";
+import { getDefaultInfiniteModeLayerPlayerData } from "../playerData";
 import { canUnlockInfiniteModeLayer } from "./is";
-import { getDefaultInfiniteModeLayerPlayerData } from "@game/player/default";
 
 export function createInfiniteModeResetLayerName(layer: number): string {
   const value = permuteIndex(

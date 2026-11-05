@@ -1,5 +1,6 @@
 import type { CachedCurrency } from "@game/currencies/cachedData";
 import type { CurrencyId } from "@game/currencies/types";
+import type { CachedInfiniteModeLayer } from "@game/infiniteMode/cachedData";
 import type { CachedRepeatableUpgrade } from "@game/repeatableUpgrades/cachedData";
 import type { RepeatableUpgradeId } from "@game/repeatableUpgrades/ids";
 import type { CachedResetLayer } from "@game/resetLayers/cachedData";
@@ -37,7 +38,7 @@ export function getDefaultCachedPlayer() {
 
     infiniteMode: {
       unlocked: false,
-      layerCountToRender: 0,
+      layers: [] as CachedInfiniteModeLayer[],
     },
 
     runEffect: createDecimal(1),

@@ -6,8 +6,11 @@ import { GameVersionSchema } from "@core/schemas/version";
 import { copyObject } from "@core/utils/object";
 import { getCurrentTime } from "@core/utils/time";
 import { DimensionIdSchema } from "@game/dimensions/ids";
-import { InfiniteModeResetLayerPlayerDataSchema } from "@game/features/infiniteMode/resetLayers/playerData";
 import { XagyrosStateSchema } from "@game/features/xagyrosStates/states";
+import {
+  getDefaultInfiniteModePlayerData,
+  InfiniteModePlayerDataSchema,
+} from "@game/infiniteMode/playerData";
 import { RepeatableUpgradeIdSchema } from "@game/repeatableUpgrades/ids";
 import { ResetLayerIdSchema } from "@game/resetLayers/ids";
 import {
@@ -53,23 +56,8 @@ export const PlayerSchema = z.object({
 
   dimensionId: z.catch(DimensionIdSchema, "normal"),
 
-  infiniteMode: z.catch(
-    z.object({
-      entered: z.boolean(),
-      layers: z.catch(
-        z.array(
-          z.object({
-            resetLayer: InfiniteModeResetLayerPlayerDataSchema,
-            bestRun: z.nullable(z.number()),
-            currency: DecimalWithDefaultSchema,
-            repeatableUpgradeLvl: DecimalWithDefaultSchema,
-            upgrades: z.array(z.boolean()),
-          }),
-        ),
-        () => [],
-      ),
-    }),
-    () => ({ layers: [], entered: false }),
+  infiniteMode: z.catch(InfiniteModePlayerDataSchema, () =>
+    getDefaultInfiniteModePlayerData(),
   ),
 
   points: DecimalWithDefaultSchema,

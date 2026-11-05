@@ -15,10 +15,10 @@ export function isInfiniteModeUnlocked(playerLike: PlayerLike): boolean {
 }
 
 export function canUnlockInfiniteModeLayer(
-  playerLike: PlayerLike,
+  _: PlayerLike,
   layer: number,
 ): boolean {
-  const player = parsePlayerLike(playerLike);
+  //const player = parsePlayerLike(playerLike);
 
   if (layer === 0) return true;
 

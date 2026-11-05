@@ -12,3 +12,7 @@ export const InfiniteModeResetLayerPlayerDataSchema = z.omit(
 export type InfiniteModeResetLayerPlayerData = z.infer<
   typeof InfiniteModeResetLayerPlayerDataSchema
 >;
+
+export function getDefaultInfiniteModeResetLayerPlayerData(): InfiniteModeResetLayerPlayerData {
+  return InfiniteModeResetLayerPlayerDataSchema.parse({});
+}
