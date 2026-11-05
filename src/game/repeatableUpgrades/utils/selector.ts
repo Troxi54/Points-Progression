@@ -1,14 +1,12 @@
-import type {
-  CachedPlayerLike,
-  CachedRepeatableUpgrade,
-} from "@game/player/cached/types";
+import type { CachedPlayerLike } from "@game/player/cached/types";
 import type { PlayerLike } from "@game/player/types";
 import type {
   CachedRepeatableUpgradeSelector,
-  RepeatableUpgradeId,
   RepeatableUpgradeSelector,
 } from "@game/repeatableUpgrades/types";
 import type Decimal from "break_eternity.js";
+import type { CachedRepeatableUpgrade } from "../cachedData";
+import type { RepeatableUpgradeId } from "../ids";
 import { objectFromEntries } from "@core/utils/object";
 import { parseCachedPlayerLike, parsePlayerLike } from "@game/player/utils";
 import {
@@ -44,10 +42,9 @@ export function getCachedRepeatableUpgradePropsSelection<
   repeatableUpgradeId: O,
   propertyNames: T,
 ): {
-  [K in T[number] as CachedRepeatableUpgradeSelector<
-    O,
-    K
-  >]: CachedRepeatableUpgrade[K];
+  [
+    K in T[number] as CachedRepeatableUpgradeSelector<O, K>
+  ]: CachedRepeatableUpgrade[K];
 } {
   const cachedPlayer = parseCachedPlayerLike(cachedPlayerLike);
 

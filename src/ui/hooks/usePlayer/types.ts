@@ -1,5 +1,5 @@
+import type { Player } from "@game/player/schemas";
 import type { PlayerState } from "@game/player/store/types";
-import type { Player } from "@game/player/types";
 
 export interface UsePlayerOptions {
   useFormat: boolean;

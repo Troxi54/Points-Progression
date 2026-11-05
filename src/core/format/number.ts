@@ -1,9 +1,9 @@
 import type { DecimalSource } from "break_eternity.js";
+import type { NumberNotation } from "./numberNotation";
 import type {
   FormatNumberGroup,
   FormatNumberOptions,
   FormatNumberType,
-  NumberNotation,
   PartialFormatNumberOptions,
   Unit,
 } from "./types";

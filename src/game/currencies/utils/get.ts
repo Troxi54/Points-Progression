@@ -1,16 +1,11 @@
-import type {
-  CachedCurrency,
-  CachedPlayerLike,
-} from "@game/player/cached/types";
+import type { CachedPlayerLike } from "@game/player/cached/types";
 import type Decimal from "break_eternity.js";
+import type { CachedCurrency } from "../cachedData";
 import type { CurrencyId } from "../types";
 import { isDecimal } from "@core/utils/decimal";
 import { objectFromEntries } from "@core/utils/object";
-import {
-  getDefaultCachedCurrency,
-  getDefaultCachedCurrencyEffect,
-} from "@game/player/cached/default";
 import { parseCachedPlayerLike } from "@game/player/utils";
+import { getDefaultCachedCurrency, getDefaultCachedCurrencyEffect  } from "../cachedData";
 import currencyConfig from "../data";
 
 export function getCurrencyConfig(currencyId: CurrencyId) {
