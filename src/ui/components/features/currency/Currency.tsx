@@ -1,8 +1,8 @@
 import type { ClassName } from "@core/types/react";
 import type { Ref } from "react";
 import type { CurrencyComponentProps } from "./CurrencyContent";
-import Container from "../base/Container";
-import Paragraph from "../base/Paragraph";
+import Container from "../../base/Container";
+import Paragraph from "../../base/Paragraph";
 import CurrencyContent from "./CurrencyContent";
 
 interface Props extends CurrencyComponentProps {

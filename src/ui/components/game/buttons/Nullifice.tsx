@@ -15,7 +15,7 @@ import { getPlayerState } from "@game/player/store";
 import { hasUpgradeById } from "@game/upgrades/utils/has";
 import Button from "@ui/components/base/Button";
 import Input from "@ui/components/base/Input";
-import CurrencyContent from "@ui/components/features/CurrencyContent";
+import CurrencyContent from "@ui/components/features/currency/CurrencyContent";
 import { usePlayerFields } from "@ui/hooks/usePlayer/main";
 import { useCallback, useLayoutEffect, useRef } from "react";
 import Paragraph from "../../base/Paragraph";

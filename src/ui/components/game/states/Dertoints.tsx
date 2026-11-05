@@ -1,6 +1,6 @@
 import { formatCurrencyEffect } from "@game/currencies/utils/format";
 import { everPerformed } from "@game/resetLayers/utils/get";
-import Currency from "@ui/components/features/Currency";
+import Currency from "@ui/components/features/currency/Currency";
 
 function Dertoints() {
   return (

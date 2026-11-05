@@ -1,7 +1,7 @@
 import { formatNumber } from "@core/format/number";
 import { formatCurrencyEffect } from "@game/currencies/utils/format";
 import cappergyConfig from "@game/features/cappergy/config";
-import Currency from "@ui/components/features/Currency";
+import Currency from "@ui/components/features/currency/Currency";
 
 function Cappergy() {
   return (

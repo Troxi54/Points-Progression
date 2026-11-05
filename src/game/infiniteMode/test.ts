@@ -1,11 +1,11 @@
 import { assert } from "vitest";
 import { infiniteModeTotalNameCombinations } from "./names";
-import { createInfiniteModeResetLayerName } from "./utils/create";
+import { createInfiniteModeLayerName } from "./utils/create";
 
 const names = new Set<string>();
 
 for (let layer = 0; layer < infiniteModeTotalNameCombinations; layer++) {
-  const name = createInfiniteModeResetLayerName(layer);
+  const name = createInfiniteModeLayerName(layer);
 
   console.log(layer, name);
 

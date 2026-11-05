@@ -12,7 +12,7 @@ import {
 import { getPlayerState } from "@game/player/store";
 import Button from "@ui/components/base/Button";
 import Heading from "@ui/components/base/Heading";
-import CurrencyContent from "@ui/components/features/CurrencyContent";
+import CurrencyContent from "@ui/components/features/currency/CurrencyContent";
 
 interface Props extends ClassNameProps {
   state: XagyrosState;

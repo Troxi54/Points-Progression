@@ -17,9 +17,9 @@ import {
 import { getDefaultInfiniteModeLayerPlayerData } from "../playerData";
 import { canUnlockInfiniteModeLayer } from "./is";
 
-export function createInfiniteModeResetLayerName(layer: number): string {
+export function createInfiniteModeLayerName(index: number): string {
   const value = permuteIndex(
-    layer % infiniteModeTotalNameCombinations,
+    index % infiniteModeTotalNameCombinations,
     infiniteModeConfig.seed,
     infiniteModeTotalNameCombinations,
   );
@@ -42,8 +42,8 @@ export function createInfiniteModeResetLayerName(layer: number): string {
   );
 }
 
-export function createInfiniteModeResetLayerColor(layer: number): RGB {
-  const baseSeed = `${infiniteModeConfig.seed}:${layer}`;
+export function createInfiniteModeLayerColor(index: number): RGB {
+  const baseSeed = `${infiniteModeConfig.seed}:${index}`;
 
   return {
     r: randomIntFromSeed(`${baseSeed}:r`, 0, 255),

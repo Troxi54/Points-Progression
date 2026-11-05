@@ -1,7 +1,7 @@
 import { formatCurrencyEffect } from "@game/currencies/utils/format";
 import { hasNexusLevel } from "@game/features/nexus/utils/has";
 import { hasNexusLevelSelection } from "@game/features/nexus/utils/selector";
-import Currency from "@ui/components/features/Currency";
+import Currency from "@ui/components/features/currency/Currency";
 import NexusSign from "@ui/components/features/NexusSign";
 
 function Cores() {

@@ -1,12 +1,12 @@
 import type { PartialCachedPlayer } from "@game/player/cached/types";
 import type { MergedPlayer } from "@game/player/merged/types";
 import { copyArray } from "@core/utils/array";
+import createDecimal from "@core/utils/decimal";
 import {
   calculateInfiniteModeCurrencyEffect,
   calculateInfiniteModeCurrencyGain,
 } from "./calculate";
 import { isInfiniteModeCurrencyUnlocked } from "./is";
-import createDecimal from "@core/utils/decimal";
 
 export function updateInfiniteModeCurrencyEffects(
   mergedPlayer: MergedPlayer,

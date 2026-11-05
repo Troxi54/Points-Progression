@@ -1,5 +1,5 @@
 import { formatCurrencyEffect } from "@game/currencies/utils/format";
-import Currency from "@ui/components/features/Currency";
+import Currency from "@ui/components/features/currency/Currency";
 
 function DarkEnergy() {
   return (

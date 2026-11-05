@@ -5,7 +5,7 @@ import { formatCurrencyEffect } from "@game/currencies/utils/format";
 import nuxarConfig from "@game/features/nuxar/config";
 import { triggerNuxar } from "@game/features/nuxar/utils";
 import Button from "@ui/components/base/Button";
-import CurrencyContent from "@ui/components/features/CurrencyContent";
+import CurrencyContent from "@ui/components/features/currency/CurrencyContent";
 import { usePlayer } from "@ui/hooks/usePlayer/main";
 import Paragraph from "../../base/Paragraph";
 

@@ -12,11 +12,3 @@ export function getInfiniteModeRepeatableUpgradeCostScaling() {
 export function getInfiniteModeRepeatableUpgradeEffect(level: Decimal) {
   return Decimal.pow(1.1, level);
 }
-
-export function getInfiniteModeResetLayerGoal(index: number) {
-  return Decimal.multiply(10000, Decimal.pow(1e9, index));
-}
-
-export function getInfiniteModeResetLayerBestRunLimit() {
-  return 10;
-}

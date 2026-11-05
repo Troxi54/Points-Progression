@@ -1,8 +1,8 @@
-import { getDefaultCachedCurrency } from "@game/currencies/cachedData";
+import { getDefaultInfiniteModeCachedCurrency } from "./currencies/cachedData";
 
 export function getDefaultCachedInfiniteModeLayer() {
   return {
-    currency: getDefaultCachedCurrency(),
+    currency: getDefaultInfiniteModeCachedCurrency(),
   };
 }
 

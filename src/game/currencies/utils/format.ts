@@ -29,7 +29,7 @@ export function formatCurrencyNameEmptyless(currencyId: CurrencyId): string {
   const config = getCurrencyConfig(currencyId);
   const name = config?.name;
 
-  if (config === undefined || name == null) {
+  if (name == null) {
     return capitalizeString(currencyId);
   }
 

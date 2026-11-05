@@ -1,4 +1,4 @@
-import Currency from "@ui/components/features/Currency";
+import Currency from "@ui/components/features/currency/Currency";
 
 function Beneflux() {
   return (

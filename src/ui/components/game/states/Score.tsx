@@ -1,7 +1,7 @@
 import { formatNumber } from "@core/format/number";
 import { getCurrencyEffectOn } from "@game/currencies/utils/get";
 import StatusText from "@ui/components/base/StatusText";
-import Currency from "@ui/components/features/Currency";
+import Currency from "@ui/components/features/currency/Currency";
 
 function Score() {
   return (

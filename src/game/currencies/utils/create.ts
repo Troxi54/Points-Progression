@@ -13,7 +13,7 @@ import getDefaultCurrencyConfig, {
   getDefaultCurrencyEffectData,
 } from "../default";
 
-function buildCurrencyConfig(currencyConfig?: PartialCurrencyConfig) {
+export function createCurrencyConfig(currencyConfig?: PartialCurrencyConfig) {
   const defaultConfig = getDefaultCurrencyConfig();
   const newConfig = mergeObjects(defaultConfig, currencyConfig);
 
@@ -34,7 +34,7 @@ export function createCurrencyContainerConfig(
 ): CurrencyContainerConfig {
   return objectFromEntries(
     objectEntries(container).map(([id, data]) => {
-      return [id, buildCurrencyConfig(data)];
+      return [id, createCurrencyConfig(data)];
     }),
   );
 }

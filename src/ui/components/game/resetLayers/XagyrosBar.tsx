@@ -1,7 +1,7 @@
 import { formatNumber } from "@core/format/number";
 import { formatCurrencyEffect } from "@game/currencies/utils/format";
 import StatusText from "@ui/components/base/StatusText";
-import CurrencyContent from "@ui/components/features/CurrencyContent";
+import CurrencyContent from "@ui/components/features/currency/CurrencyContent";
 import ResetLayerProgressBar from "@ui/components/features/ResetLayer";
 
 function XagyrosBar() {
