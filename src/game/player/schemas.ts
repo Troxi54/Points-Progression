@@ -18,7 +18,7 @@ import {
   ResetLayerPlayerDataSchema,
 } from "@game/resetLayers/playerData";
 import { UpgradeContainerIdSchema } from "@game/upgrades/ids";
-import * as z from "@zod/mini";
+import { z } from "@zod/mini";
 
 export const PlayerSchema = z.object({
   gameVersion: z.catch(GameVersionSchema, () =>

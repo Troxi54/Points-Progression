@@ -1,4 +1,4 @@
-import * as z from "@zod/mini";
+import { z } from "@zod/mini";
 
 export const NumberNotationSchema = z.enum([
   "standard",

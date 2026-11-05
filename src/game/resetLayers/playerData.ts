@@ -1,4 +1,4 @@
-import * as z from "@zod/mini";
+import { z } from "@zod/mini";
 
 export const ResetLayerPlayerDataSchema = z.object({
   everPerformed: z.catch(z.boolean(), false),

@@ -1,5 +1,5 @@
 import createDecimal from "@core/utils/decimal";
-import * as z from "@zod/mini";
+import { z } from "@zod/mini";
 import Decimal from "break_eternity.js";
 
 export const DecimalSchema = z.pipe(
