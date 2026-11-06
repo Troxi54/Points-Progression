@@ -14,9 +14,14 @@ export interface RepeatableUpgradeConfig {
   spendCurrency: BooleanGetter;
   effectFormula: (level: Decimal, mergedPlayer: MergedPlayer) => Decimal;
   affects: string;
-  maxLevel: ValueGetter<Decimal>;
+  maxLevel: ValueGetter<Decimal | null>;
   autobuy: BooleanGetter;
 }
+
+export type RepeatableUpgradeBaseConfig = Omit<
+  RepeatableUpgradeConfig,
+  "currency" | "affects"
+>;
 
 export type PartialRepeatableUpgradeConfig = Partial<RepeatableUpgradeConfig>;
 

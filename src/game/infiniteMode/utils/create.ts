@@ -1,8 +1,8 @@
 import type { RGB } from "@core/types/color";
-import type { PartialCachedPlayer } from "@game/player/cached/types";
 import type { MergedPlayer } from "@game/player/merged/types";
 import type { Player } from "@game/player/schemas";
 import type { PartialPlayer } from "@game/player/types";
+import type { CachedInfiniteModeLayer } from "../cachedData";
 import { copyArray } from "@core/utils/array";
 import { permuteIndex } from "@core/utils/permutation";
 import { randomIntFromSeed } from "@core/utils/random";
@@ -73,7 +73,7 @@ export function unlockInfiniteModeLayers(player: Player): PartialPlayer {
 
 export function syncCachedInfiniteModeLayers(
   mergedPlayer: MergedPlayer,
-): PartialCachedPlayer | undefined {
+): CachedInfiniteModeLayer[] | undefined {
   const { player, cachedPlayer } = mergedPlayer;
 
   const { infiniteMode } = cachedPlayer;
@@ -84,15 +84,10 @@ export function syncCachedInfiniteModeLayers(
 
   if (currentCount === neededCount) return;
 
-  const result = {
-    infiniteMode: {
-      ...infiniteMode,
-      layers: layers.slice(0, neededCount),
-    },
-  } satisfies PartialCachedPlayer;
+  const newLayers = layers.slice(0, neededCount);
 
   if (layers.length < neededCount) {
-    result.infiniteMode.layers.push(
+    newLayers.push(
       ...Array.from(
         { length: neededCount - layers.length },
         getDefaultCachedInfiniteModeLayer,
@@ -100,5 +95,5 @@ export function syncCachedInfiniteModeLayers(
     );
   }
 
-  return result;
+  return newLayers;
 }

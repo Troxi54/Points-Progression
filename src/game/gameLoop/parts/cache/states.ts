@@ -6,9 +6,11 @@ export function gameLoopUpdateStates(state: GameLoopPartState) {
   const { mergedPlayer } = state;
   const { cachedPlayer } = mergedPlayer;
 
-  cachedPlayer.infiniteMode.unlocked = isInfiniteModeUnlocked(mergedPlayer);
+  const syncedLayers = syncCachedInfiniteModeLayers(mergedPlayer);
 
-  state.assignCachedPlayerForMergedPlayer(
-    syncCachedInfiniteModeLayers(mergedPlayer),
-  );
+  cachedPlayer.infiniteMode = {
+    ...cachedPlayer.infiniteMode,
+    unlocked: isInfiniteModeUnlocked(mergedPlayer),
+    ...(syncedLayers ? { layers: syncedLayers } : {}),
+  };
 }
