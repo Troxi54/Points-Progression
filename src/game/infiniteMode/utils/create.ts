@@ -1,9 +1,7 @@
 import type { RGB } from "@core/types/color";
 import type { MergedPlayer } from "@game/player/merged/types";
 import type { Player } from "@game/player/schemas";
-import type { PartialPlayer } from "@game/player/types";
 import type { CachedInfiniteModeLayer } from "../cachedData";
-import { copyArray } from "@core/utils/array";
 import { permuteIndex } from "@core/utils/permutation";
 import { randomIntFromSeed } from "@core/utils/random";
 import { getDefaultCachedInfiniteModeLayer } from "../cachedData";
@@ -52,9 +50,10 @@ export function createInfiniteModeLayerColor(index: number): RGB {
   };
 }
 
-export function unlockInfiniteModeLayers(player: Player): PartialPlayer {
-  const { infiniteMode } = player;
-  const layers = copyArray(infiniteMode.layers);
+export function unlockInfiniteModeLayers(player: Player) {
+  const {
+    infiniteMode: { layers },
+  } = player;
 
   let nextLayer = layers.length;
 
@@ -62,13 +61,6 @@ export function unlockInfiniteModeLayers(player: Player): PartialPlayer {
     layers.push(getDefaultInfiniteModeLayerPlayerData());
     nextLayer++;
   }
-
-  return {
-    infiniteMode: {
-      ...infiniteMode,
-      layers,
-    },
-  };
 }
 
 export function syncCachedInfiniteModeLayers(
@@ -77,23 +69,20 @@ export function syncCachedInfiniteModeLayers(
   const { player, cachedPlayer } = mergedPlayer;
 
   const { infiniteMode } = cachedPlayer;
-  const { layers } = infiniteMode;
 
-  const currentCount = layers.length;
+  const currentCount = infiniteMode.layers.length;
   const neededCount = player.infiniteMode.layers.length;
 
   if (currentCount === neededCount) return;
 
-  const newLayers = layers.slice(0, neededCount);
+  infiniteMode.layers = infiniteMode.layers.slice(0, neededCount);
 
-  if (layers.length < neededCount) {
-    newLayers.push(
+  if (infiniteMode.layers.length < neededCount) {
+    infiniteMode.layers.push(
       ...Array.from(
-        { length: neededCount - layers.length },
+        { length: neededCount - infiniteMode.layers.length },
         getDefaultCachedInfiniteModeLayer,
       ),
     );
   }
-
-  return newLayers;
 }

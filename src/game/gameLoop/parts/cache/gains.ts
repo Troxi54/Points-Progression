@@ -2,14 +2,23 @@ import type { GameLoopPartState } from "@game/gameLoop/types";
 import { updateCurrencyGains } from "@game/currencies/utils/update";
 import { parseNullionInput } from "@game/features/nullifice/utils";
 import formulas from "@game/formulas/data";
+import { updateInfiniteModeCurrencyGains } from "@game/infiniteMode/currencies/utils/update";
+import { isInInfiniteMode } from "@game/infiniteMode/utils/is";
 import { hasUpgradeById } from "@game/upgrades/utils/has";
 
 export default function gameLoopUpdateGains(state: GameLoopPartState) {
   const { mergedPlayer } = state;
+  const { cachedPlayer } = mergedPlayer;
 
-  updateCurrencyGains(mergedPlayer);
+  if (isInInfiniteMode(mergedPlayer)) {
+    updateInfiniteModeCurrencyGains(mergedPlayer);
+  } else {
+    updateCurrencyGains(mergedPlayer);
+  }
 
   updateRelated(state);
+
+  cachedPlayer.gameProgress = formulas.gameProgress(mergedPlayer);
 }
 
 function updateRelated(state: GameLoopPartState) {
@@ -27,6 +36,4 @@ function updateRelated(state: GameLoopPartState) {
 
   if (hasUpgradeById(player, "xagyros_4"))
     player.score = formulas.score(mergedPlayer);
-
-  cachedPlayer.gameProgress = formulas.gameProgress(mergedPlayer);
 }

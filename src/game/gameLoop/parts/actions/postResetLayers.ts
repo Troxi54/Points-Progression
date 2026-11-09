@@ -13,6 +13,6 @@ export default function gameLoopPostResetLayers(state: GameLoopPartState) {
   player.bestRun = formulas.firstResetLayerRun(mergedPlayer, player.bestRun);
 
   if (isInInfiniteMode(mergedPlayer)) {
-    state.assignPlayerForMergedPlayer(unlockInfiniteModeLayers(player));
+    unlockInfiniteModeLayers(player);
   }
 }

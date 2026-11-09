@@ -1,28 +1,19 @@
-import type { PartialCachedPlayer } from "@game/player/cached/types";
 import type { MergedPlayer } from "@game/player/merged/types";
-import { copyArray } from "@core/utils/array";
 import createDecimal from "@core/utils/decimal";
+import { objectAssign } from "@core/utils/object";
 import {
   calculateInfiniteModeCurrencyEffect,
   calculateInfiniteModeCurrencyGain,
 } from "./calculate";
 import { isInfiniteModeCurrencyUnlocked } from "./is";
 
-export function updateInfiniteModeCurrencyEffects(
-  mergedPlayer: MergedPlayer,
-): PartialCachedPlayer {
+export function updateInfiniteModeCurrencyEffects(mergedPlayer: MergedPlayer) {
   const { player, cachedPlayer } = mergedPlayer;
   const { layers } = player.infiniteMode;
 
-  const { infiniteMode } = cachedPlayer;
-  const { layers: cachedLayers } = infiniteMode;
-
-  const result = {
-    infiniteMode: {
-      ...infiniteMode,
-      layers: copyArray(cachedLayers),
-    },
-  } satisfies PartialCachedPlayer;
+  const {
+    infiniteMode: { layers: cachedLayers },
+  } = cachedPlayer;
 
   for (let i = layers.length - 1; i >= 0; i--) {
     const layer = layers[i];
@@ -33,40 +24,26 @@ export function updateInfiniteModeCurrencyEffects(
       ? calculateInfiniteModeCurrencyEffect(i, value)
       : createDecimal(1);
 
-    result.infiniteMode.layers[i].currency = {
-      ...result.infiniteMode.layers[i].currency,
-      effect: newEffect,
-    };
+    cachedLayers[i].currency.effect = newEffect;
   }
-
-  return result;
 }
 
-export function updateInfiniteModeCurrencyGains(
-  mergedPlayer: MergedPlayer,
-): PartialCachedPlayer {
+export function updateInfiniteModeCurrencyGains(mergedPlayer: MergedPlayer) {
   const { player, cachedPlayer } = mergedPlayer;
-  const { infiniteMode } = cachedPlayer;
-  const { layers } = infiniteMode;
+  const { layers } = player.infiniteMode;
 
-  const result = {
-    infiniteMode: {
-      ...infiniteMode,
-      layers: copyArray(layers),
-    },
-  } satisfies PartialCachedPlayer;
+  const {
+    infiniteMode: { layers: cachedLayers },
+  } = cachedPlayer;
 
-  for (let i = player.infiniteMode.layers.length - 1; i >= 0; i--) {
+  for (let i = layers.length - 1; i >= 0; i--) {
     const newGain = isInfiniteModeCurrencyUnlocked(mergedPlayer, i)
       ? calculateInfiniteModeCurrencyGain()
       : createDecimal(1);
 
-    result.infiniteMode.layers[i].currency = {
-      ...result.infiniteMode.layers[i]?.currency,
+    objectAssign(cachedLayers[i].currency, {
       gain: newGain,
       passiveGain: newGain,
-    };
+    });
   }
-
-  return result;
 }

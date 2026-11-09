@@ -1,23 +1,15 @@
 import type { MergedPlayer } from "@game/player/merged/types";
-import type { PartialPlayer } from "@game/player/types";
-import { copyArray } from "@core/utils/array";
 import { isInfiniteModeCurrencyUnlocked } from "./is";
 
 export function generateInfiniteModeCurrencies(
   mergedPlayer: MergedPlayer,
   deltaTime: number,
-): PartialPlayer {
+) {
   const { player, cachedPlayer } = mergedPlayer;
-  const { infiniteMode } = player;
-  const { layers } = infiniteMode;
+  const {
+    infiniteMode: { layers },
+  } = player;
   const { layers: cachedLayers } = cachedPlayer.infiniteMode;
-
-  const result = {
-    infiniteMode: {
-      ...infiniteMode,
-      layers: copyArray(layers),
-    },
-  } satisfies PartialPlayer;
 
   for (let i = layers.length - 1; i >= 0; i--) {
     if (!isInfiniteModeCurrencyUnlocked(mergedPlayer, i)) continue;
@@ -31,14 +23,8 @@ export function generateInfiniteModeCurrencies(
     if (passiveGain.equals(0)) continue;
 
     const previousValue = layer.currency;
-    console.log(previousValue, layer);
     const newValue = previousValue.plus(passiveGain.multiply(deltaTime));
 
-    result.infiniteMode.layers[i] = {
-      ...result.infiniteMode.layers[i],
-      currency: newValue,
-    };
+    layer.currency = newValue;
   }
-
-  return result;
 }
