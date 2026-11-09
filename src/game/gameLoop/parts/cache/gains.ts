@@ -2,18 +2,12 @@ import type { GameLoopPartState } from "@game/gameLoop/types";
 import { updateCurrencyGains } from "@game/currencies/utils/update";
 import { parseNullionInput } from "@game/features/nullifice/utils";
 import formulas from "@game/formulas/data";
-import { updateInfiniteModeCurrencyGains } from "@game/infiniteMode/currencies/utils/update";
-import { isInInfiniteMode } from "@game/infiniteMode/utils/is";
 import { hasUpgradeById } from "@game/upgrades/utils/has";
 
 export default function gameLoopUpdateGains(state: GameLoopPartState) {
   const { mergedPlayer } = state;
 
-  const currencyGains = isInInfiniteMode(mergedPlayer)
-    ? updateInfiniteModeCurrencyGains(mergedPlayer)
-    : updateCurrencyGains(mergedPlayer);
-
-  state.assignCachedPlayerForMergedPlayer(currencyGains);
+  updateCurrencyGains(mergedPlayer);
 
   updateRelated(state);
 }

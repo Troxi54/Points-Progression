@@ -1,15 +1,15 @@
 import { formatEffectOnCurrency } from "@core/format/effect";
 import { formatNumber, integerCommaFormat } from "@core/format/number";
 import { formatLeftTime } from "@core/format/time";
+import { calculateTimeForRequirement } from "@core/utils/gameTime";
 import { calculateProgress } from "@core/utils/progress";
-import { calculateTimeForRequirement } from "@core/utils/time";
 import { formatCurrencyEffect } from "@game/currencies/utils/format";
 import { getCachedCurrencyProp } from "@game/currencies/utils/get";
 import { hasNexusLevel } from "@game/features/nexus/utils/has";
 import { hasNexusLevelSelection } from "@game/features/nexus/utils/selector";
 import {
   getResetLayerConfig,
-  getResetLayerPlayerDataProp,
+  getResetLayerPlayerData,
 } from "@game/resetLayers/utils/get";
 import { hasUpgradeById } from "@game/upgrades/utils/has";
 import CurrencyContent from "@ui/components/features/currency/CurrencyContent";
@@ -25,11 +25,7 @@ function TierBar() {
       resetLayerId="tier"
       progressFillClassName="bg-tier"
       customProgress={({ player, cachedPlayer }, currencyValue) => {
-        const autoEnabled = getResetLayerPlayerDataProp(
-          player,
-          "tier",
-          "autoEnabled",
-        );
+        const { autoEnabled } = getResetLayerPlayerData(player, "tier");
 
         const useFirstTierRequirement =
           (player.points.lessThan(goal) || autoEnabled) &&

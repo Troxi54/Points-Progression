@@ -17,12 +17,13 @@ export function getDefaultCachedPlayer() {
     lastTickSession: currentTime,
     timeSpeed: 1,
 
-    currencies: {} as Partial<Record<CurrencyId, CachedCurrency>>,
-    resetLayers: {} as Partial<Record<ResetLayerId, CachedResetLayer>>,
+    currencies: {} as Record<CurrencyId, CachedCurrency>,
+    resetLayers: {} as Record<ResetLayerId, CachedResetLayer>,
     resetsAccumulator: 0,
-    repeatableUpgrades: {} as Partial<{
-      [K in RepeatableUpgradeId]: CachedRepeatableUpgrade;
-    }>,
+    repeatableUpgrades: {} as Record<
+      RepeatableUpgradeId,
+      CachedRepeatableUpgrade
+    >,
     highestResetDuration: 0,
     gameProgress: createDecimal(0),
 

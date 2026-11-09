@@ -5,16 +5,16 @@ import type { ReactNode } from "react";
 import type { ProgressBarProps } from "../base/ProgressBar/types";
 import { formatWithPlural } from "@core/format/plural";
 import { formatLeftTime } from "@core/format/time";
+import { calculateTimeForRequirement } from "@core/utils/gameTime";
 import { mergeObjects } from "@core/utils/object";
 import { calculateProgress } from "@core/utils/progress";
-import { calculateTimeForRequirement } from "@core/utils/time";
 import { formatCurrencyName } from "@game/currencies/utils/format";
 import { getCachedCurrencyProp } from "@game/currencies/utils/get";
 import { getPlayerState } from "@game/player/store";
 import { parseValueGetter } from "@game/player/utils";
 import {
   getResetLayerConfig,
-  getResetLayerPlayerDataProps,
+  getResetLayerPlayerData,
   shouldResetLayerProgressBarLock,
 } from "@game/resetLayers/utils/get";
 import { usePlayer } from "@ui/hooks/usePlayer/main";
@@ -42,10 +42,9 @@ function ResetLayerProgressBar({
     (state) => {
       const { mergedPlayer } = state;
 
-      const { everPerformed, resetsPerSecond } = getResetLayerPlayerDataProps(
+      const { everPerformed, resetsPerSecond } = getResetLayerPlayerData(
         state,
         resetLayerId,
-        ["everPerformed", "resetsPerSecond"],
       );
 
       const basicSelection = {

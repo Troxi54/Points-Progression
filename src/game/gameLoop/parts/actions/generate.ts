@@ -4,8 +4,6 @@ import type { ResetLayerId } from "@game/resetLayers/ids";
 import { generateCurrencies } from "@game/currencies/utils/generate";
 import { getCachedCurrencyProp } from "@game/currencies/utils/get";
 import formulas from "@game/formulas/data";
-import { generateInfiniteModeCurrencies } from "@game/infiniteMode/currencies/utils/generate";
-import { isInInfiniteMode } from "@game/infiniteMode/utils/is";
 import { getResetLayerPlayerData } from "@game/resetLayers/utils/get";
 import { hasUpgradeById } from "@game/upgrades/utils/has";
 
@@ -13,31 +11,23 @@ export default function gameLoopGenerateCurrencies(state: GameLoopPartState) {
   const { mergedPlayer } = state;
   const { player } = mergedPlayer;
 
-  if (isInInfiniteMode(player)) {
-    state.assignPlayerForMergedPlayer(
-      generateInfiniteModeCurrencies(mergedPlayer, state.deltaTime),
-    );
-  } else {
-    state.assignPlayerForMergedPlayer(
-      generateCurrencies(mergedPlayer, state.deltaTime),
-    );
+  generateCurrencies(mergedPlayer, state.deltaTime);
 
-    gameLoopGenerateOfflineResets(
-      state,
-      "tier",
-      "madeTierTimes",
-      hasUpgradeById(player, "tier_3"),
-    );
+  gameLoopGenerateOfflineResets(
+    state,
+    "tier",
+    "madeTierTimes",
+    hasUpgradeById(player, "tier_3"),
+  );
 
-    gameLoopGenerateOfflineResets(
-      state,
-      "nullith",
-      "madeNullithResets",
-      hasUpgradeById(player, "nullith_4"),
-    );
+  gameLoopGenerateOfflineResets(
+    state,
+    "nullith",
+    "madeNullithResets",
+    hasUpgradeById(player, "nullith_4"),
+  );
 
-    player.bestPoints = formulas.bestPoints(mergedPlayer);
-  }
+  player.bestPoints = formulas.bestPoints(mergedPlayer);
 }
 
 export function gameLoopGenerateOfflineResets(

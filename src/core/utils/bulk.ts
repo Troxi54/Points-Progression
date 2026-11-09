@@ -18,7 +18,7 @@ export function clampBulk(
   bulk: DecimalSource,
   level: DecimalSource,
   maxLevel: DecimalSource | null | undefined,
-): Decimal {
+) {
   bulk = createDecimal(bulk);
 
   if (!maxLevel) return bulk;
