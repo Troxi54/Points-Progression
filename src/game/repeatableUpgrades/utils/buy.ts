@@ -9,7 +9,7 @@ import {
 import { getRepeatableUpgradeConfig, getRepeatableUpgradeLevel } from "./get";
 import { updateCachedRepeatableUpgrade } from "./update";
 
-export function buyRepeatableUpgradeWithBulk(
+function buyRepeatableUpgrade(
   mergedPlayer: MergedPlayer,
   repeatableUpgradeId: RepeatableUpgradeId,
 ) {
@@ -77,6 +77,6 @@ export function buyRepeatableUpgradeMax(
   mergedPlayer: MergedPlayer,
   repeatableUpgradeId: RepeatableUpgradeId,
 ) {
-  buyRepeatableUpgradeWithBulk(mergedPlayer, repeatableUpgradeId);
+  buyRepeatableUpgrade(mergedPlayer, repeatableUpgradeId);
   updateCachedRepeatableUpgrade(mergedPlayer, repeatableUpgradeId);
 }

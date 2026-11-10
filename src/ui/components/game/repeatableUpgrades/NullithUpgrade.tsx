@@ -1,4 +1,4 @@
-import RepeatableUpgrade from "@ui/components/features/RepeatableUpgrade";
+import RepeatableUpgrade from "@ui/components/features/repeatableUpgrade/RepeatableUpgrade";
 
 function NullithUpgrade() {
   return (

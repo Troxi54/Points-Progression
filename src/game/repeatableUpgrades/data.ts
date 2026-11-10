@@ -9,6 +9,7 @@ import { createRepeatableUpgradeContainer } from "./utils/create";
 const repeatableUpgrades = createRepeatableUpgradeContainer({
   normal: {
     point: {
+      name: "Point",
       condition: ({ player }) => !player.enteredAmplivault,
       startCost: createDecimal(10),
       costScaling: createDecimal(1.2),
@@ -19,6 +20,7 @@ const repeatableUpgrades = createRepeatableUpgradeContainer({
       autobuy: ({ player }) => hasUpgradeById(player, "reset_2"),
     },
     ampliflux: {
+      name: "Ampliflux",
       condition: ({ player }) => hasUpgradeById(player, "tier_4"),
       startCost: createDecimal(10),
       costScaling: createDecimal(1.15),
@@ -29,6 +31,7 @@ const repeatableUpgrades = createRepeatableUpgradeContainer({
       autobuy: ({ player }) => hasUpgradeById(player, "tier_6"),
     },
     vermyte: {
+      name: "Vermyte",
       condition: ({ player }) => hasUpgradeById(player, "vermyros_1"),
       startCost: createDecimal(1),
       costScaling: createDecimal(2),
@@ -39,6 +42,7 @@ const repeatableUpgrades = createRepeatableUpgradeContainer({
       autobuy: ({ player }) => hasUpgradeById(player, "vermyros_10"),
     },
     core: {
+      name: "Core",
       condition: ({ player }) => player.everMadeCoreReset,
       startCost: createDecimal(10),
       costScaling: createDecimal(10),
@@ -52,6 +56,7 @@ const repeatableUpgrades = createRepeatableUpgradeContainer({
       autobuy: ({ player }) => hasUpgradeById(player, "nullith_4"),
     },
     beneflux: {
+      name: "Beneflux",
       condition: ({ player }) => player.everLeftAntinefit,
       startCost: createDecimal(1),
       costScaling: createDecimal(10),
@@ -60,6 +65,7 @@ const repeatableUpgrades = createRepeatableUpgradeContainer({
       affects: "Best run time",
     },
     nullith: {
+      name: "Nullith",
       condition: ({ player }) => player.everLeftAntinefit,
       startCost: createDecimal("1e44"),
       costScaling: createDecimal(3),
@@ -70,6 +76,7 @@ const repeatableUpgrades = createRepeatableUpgradeContainer({
   },
   sliph: {
     dertoint: {
+      name: "Dertoint",
       startCost: createDecimal(0.1),
       costScaling: createDecimal(10),
       currency: "dertoints",
@@ -79,6 +86,7 @@ const repeatableUpgrades = createRepeatableUpgradeContainer({
       autobuy: ({ player }) => hasUpgradeById(player, "mallirt_4"),
     },
     amplivoid: {
+      name: "Amplivoid",
       startCost: createDecimal(10),
       costScaling: createDecimal(9),
       currency: "amplivoid",

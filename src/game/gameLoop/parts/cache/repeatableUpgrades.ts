@@ -1,4 +1,6 @@
 import type { GameLoopPartState } from "@game/gameLoop/types";
+import { tickInfiniteModeRepeatableUpgradeCache } from "@game/infiniteMode/repeatableUpgrades/utils/tick";
+import { isInInfiniteMode } from "@game/infiniteMode/utils/is";
 import { tickRepeatableUpgradeCache } from "@game/repeatableUpgrades/utils/tick";
 
 export default function gameLoopUpdateRepeatableUpgradeCache(
@@ -6,5 +8,9 @@ export default function gameLoopUpdateRepeatableUpgradeCache(
 ) {
   const { mergedPlayer } = state;
 
-  tickRepeatableUpgradeCache(mergedPlayer);
+  if (isInInfiniteMode(mergedPlayer)) {
+    tickInfiniteModeRepeatableUpgradeCache(mergedPlayer);
+  } else {
+    tickRepeatableUpgradeCache(mergedPlayer);
+  }
 }

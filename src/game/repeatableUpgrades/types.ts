@@ -17,6 +17,7 @@ export interface RepeatableUpgradeBaseConfig {
 }
 
 export interface RepeatableUpgradeConfig extends RepeatableUpgradeBaseConfig {
+  name: ValueGetter<string>;
   currency: CurrencyId;
   affects: string;
 }

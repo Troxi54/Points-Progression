@@ -1,5 +1,5 @@
 import { formatEffectSingular } from "@core/format/effect";
-import RepeatableUpgrade from "@ui/components/features/RepeatableUpgrade";
+import RepeatableUpgrade from "@ui/components/features/repeatableUpgrade/RepeatableUpgrade";
 
 function BenefluxUpgrade() {
   return (

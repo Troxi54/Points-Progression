@@ -1,4 +1,5 @@
 import type { MergedPlayer } from "@game/player/merged/types";
+import { isInInfiniteMode } from "@game/infiniteMode/utils/is";
 import { isInfiniteModeCurrencyUnlocked } from "./is";
 
 export function generateInfiniteModeCurrencies(
@@ -10,6 +11,8 @@ export function generateInfiniteModeCurrencies(
     infiniteMode: { layers },
   } = player;
   const { layers: cachedLayers } = cachedPlayer.infiniteMode;
+
+  if (!isInInfiniteMode(player)) return;
 
   for (let i = layers.length - 1; i >= 0; i--) {
     if (!isInfiniteModeCurrencyUnlocked(mergedPlayer, i)) continue;

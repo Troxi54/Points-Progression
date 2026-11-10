@@ -4,6 +4,7 @@ import Decimal from "break_eternity.js";
 
 export default function getDefaultRepeatableUpgrade(): RepeatableUpgradeConfig {
   return {
+    name: "",
     condition: true,
     startCost: createDecimal(10),
     costScaling: createDecimal(2),

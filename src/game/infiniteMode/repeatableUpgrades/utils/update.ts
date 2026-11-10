@@ -1,18 +1,17 @@
-import type { PartialCachedPlayer } from "@game/player/cached/types";
 import type { MergedPlayer } from "@game/player/merged/types";
 import type { CachedRepeatableUpgrade } from "@game/repeatableUpgrades/cachedData";
-import { copyArray } from "@core/utils/array";
 import {
   calculateRepeatableUpgradeBulk,
   calculateRepeatableUpgradeCost,
   getRepeatableUpgradeMaxLevel,
 } from "@game/repeatableUpgrades/utils/calculate";
+import { calculateInfiniteModeRepeatableUpgradeEffect } from "./calculate";
 import { createInfiniteModeRepeatableUpgradeConfig } from "./create";
 
 export function updateInfiniteModeCachedRepeatableUpgrade(
   mergedPlayer: MergedPlayer,
   index: number,
-): PartialCachedPlayer | undefined {
+) {
   const { player, cachedPlayer } = mergedPlayer;
 
   const layer = player.infiniteMode.layers[index];
@@ -21,7 +20,6 @@ export function updateInfiniteModeCachedRepeatableUpgrade(
 
   const config = createInfiniteModeRepeatableUpgradeConfig(index);
 
-  const { effectFormula } = config;
   const cost = calculateRepeatableUpgradeCost(config, level);
   const bulk = calculateRepeatableUpgradeBulk(
     mergedPlayer,
@@ -36,21 +34,10 @@ export function updateInfiniteModeCachedRepeatableUpgrade(
   const newRepeatableUpgrade: CachedRepeatableUpgrade = {
     cost,
     bulk,
-    effect: effectFormula(level, mergedPlayer),
+    effect: calculateInfiniteModeRepeatableUpgradeEffect(level),
     maxed: maxLevel ? level.greaterThanOrEqualTo(maxLevel) : false,
   };
 
-  const result = {
-    infiniteMode: {
-      ...cachedPlayer.infiniteMode,
-      layers: copyArray(cachedPlayer.infiniteMode.layers),
-    },
-  };
-
-  result.infiniteMode.layers[index] = {
-    ...result.infiniteMode.layers[index],
-    repeatableUpgrade: newRepeatableUpgrade,
-  };
-
-  return result;
+  cachedPlayer.infiniteMode.layers[index].repeatableUpgrade =
+    newRepeatableUpgrade;
 }

@@ -1,17 +1,33 @@
 import type { RepeatableUpgradeBaseConfig } from "@game/repeatableUpgrades/types";
-import createDecimal from "@core/utils/decimal";
+import { capitalizeString } from "@core/utils/string";
+import { createInfiniteModeLayerName } from "@game/infiniteMode/utils/create";
 import Decimal from "break_eternity.js";
+import {
+  calculateInfiniteModeRepeatableUpgradeCostScaling,
+  calculateInfiniteModeRepeatableUpgradeEffect,
+  calculateInfiniteModeRepeatableUpgradeStartCost,
+} from "./calculate";
 
 export function createInfiniteModeRepeatableUpgradeConfig(
   index: number,
 ): RepeatableUpgradeBaseConfig {
   return {
     condition: true,
-    startCost: Decimal.multiply(10, Decimal.pow(2, index)),
-    costScaling: createDecimal(1.2),
+    startCost: calculateInfiniteModeRepeatableUpgradeStartCost(index),
+    costScaling: calculateInfiniteModeRepeatableUpgradeCostScaling(),
     spendCurrency: true,
-    effectFormula: (level) => Decimal.pow(1.1, level),
+    effectFormula: (lvl) => calculateInfiniteModeRepeatableUpgradeEffect(lvl),
     maxLevel: Decimal.dInf,
     autobuy: false,
   };
+}
+
+export function createInfiniteModeRepeatableUpgradeName(index: number): string {
+  return createInfiniteModeLayerName(index);
+}
+
+export function formatInfiniteModeRepeatableUpgradeName(index: number): string {
+  const name = createInfiniteModeRepeatableUpgradeName(index);
+
+  return capitalizeString(name);
 }

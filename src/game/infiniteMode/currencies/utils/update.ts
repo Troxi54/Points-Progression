@@ -38,7 +38,7 @@ export function updateInfiniteModeCurrencyGains(mergedPlayer: MergedPlayer) {
 
   for (let i = layers.length - 1; i >= 0; i--) {
     const newGain = isInfiniteModeCurrencyUnlocked(mergedPlayer, i)
-      ? calculateInfiniteModeCurrencyGain()
+      ? calculateInfiniteModeCurrencyGain(mergedPlayer, i)
       : createDecimal(1);
 
     objectAssign(cachedLayers[i].currency, {
