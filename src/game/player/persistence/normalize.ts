@@ -1,21 +1,31 @@
 import type { PartialPlayer } from "@game/player/types";
 import type { Player } from "../schemas";
 import { objectEntries } from "@core/utils/object";
-import { getDefaultPlayer, PlayerSchema } from "@game/player/schemas";
-import { z } from "@zod/mini";
+import { PlayerSchema } from "@game/player/schemas";
+import { getResetLayerConfig } from "@game/resetLayers/utils/get";
+import * as z from "@zod/mini";
 
 export function normalizePlayer(player: PartialPlayer): Player {
   return z.looseObject(PlayerSchema.shape).parse(player);
 }
 
-export function sanitizePlayer(player: PartialPlayer): Player {
-  const result = getDefaultPlayer();
+function sanitizeResetLayers(player: Player) {
+  const { resetLayers } = player;
+  if (!resetLayers) return;
 
-  for (const [key, value] of objectEntries(player)) {
-    if (!(key in result)) continue;
+  for (const [resetLayerId, resetLayer] of objectEntries(resetLayers)) {
+    if (!resetLayer) continue;
 
-    (result[key] as unknown) = value;
+    if (!getResetLayerConfig(resetLayerId).usesResetsCurrency) {
+      delete resetLayer.offlineResetsPerSecond;
+    }
   }
+}
+
+export function sanitizePlayer(player: Player): Player {
+  const result = PlayerSchema.parse(player);
+
+  sanitizeResetLayers(result);
 
   return result;
 }
