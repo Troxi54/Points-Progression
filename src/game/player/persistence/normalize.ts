@@ -3,7 +3,7 @@ import type { Player } from "../schemas";
 import { objectEntries } from "@core/utils/object";
 import { PlayerSchema } from "@game/player/schemas";
 import { getResetLayerConfig } from "@game/resetLayers/utils/get";
-import * as z from "@zod/mini";
+import { z } from "@zod/mini";
 
 export function normalizePlayer(player: PartialPlayer): Player {
   return z.looseObject(PlayerSchema.shape).parse(player);

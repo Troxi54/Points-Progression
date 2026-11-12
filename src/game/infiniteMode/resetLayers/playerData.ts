@@ -1,5 +1,5 @@
 import { ResetLayerPlayerDataBaseSchema } from "@game/resetLayers/playerData";
-import * as z from "@zod/mini";
+import { z } from "@zod/mini";
 
 export const InfiniteModeResetLayerPlayerDataSchema = z.omit(
   ResetLayerPlayerDataBaseSchema,
