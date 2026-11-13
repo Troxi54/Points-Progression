@@ -8,6 +8,8 @@ import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/ut
 import ResetLayerDisplay, {
   ResetLayerDisplayOptions,
 } from "../resetLayer/ResetLayerDisplay";
+import { formatBestRunTime } from "@core/format/time";
+import { formatEffect } from "@core/format/effect";
 
 interface Props extends ResetLayerDisplayOptions {
   index: number;
@@ -54,6 +56,21 @@ function InfiniteModeResetLayer({ index, ...props }: Props) {
       everPerformed={state.everPerformed}
       goal={goal}
       isLocked={isLocked}
+      labelParts={({ player, cachedPlayer }) => {
+        const bestRun = player.infiniteMode.layers[index].bestRun;
+        const bestRunEffect =
+          cachedPlayer.infiniteMode.layers[index].bestRunEffect;
+
+        return [
+          <>
+            Best run: {formatBestRunTime(bestRun)} {" - "}
+            <span>
+              Effect:{" "}
+              {formatEffect(bestRunEffect, formatInfiniteModeCurrencyName(0))}
+            </span>
+          </>,
+        ];
+      }}
       {...props}
     />
   );

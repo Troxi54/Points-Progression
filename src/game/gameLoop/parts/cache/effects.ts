@@ -2,6 +2,7 @@ import type { GameLoopPartState } from "@game/gameLoop/types";
 import { updateCurrencyEffects } from "@game/currencies/utils/update";
 import effectFormulas from "@game/formulas/effects";
 import { updateInfiniteModeCurrencyEffects } from "@game/infiniteMode/currencies/utils/update";
+import { updateInfiniteModeResetLayerBestRunEffects } from "@game/infiniteMode/resetLayers/utils/update";
 import { isInInfiniteMode } from "@game/infiniteMode/utils/is";
 
 export default function gameLoopUpdateEffects(state: GameLoopPartState) {
@@ -9,6 +10,8 @@ export default function gameLoopUpdateEffects(state: GameLoopPartState) {
 
   if (isInInfiniteMode(mergedPlayer)) {
     updateInfiniteModeCurrencyEffects(mergedPlayer);
+
+    updateInfiniteModeResetLayerBestRunEffects(mergedPlayer);
   } else {
     updateCurrencyEffects(mergedPlayer);
 

@@ -1,6 +1,7 @@
 import type { MergedPlayer } from "@game/player/merged/types";
 import createDecimal from "@core/utils/decimal";
 import { calculateInfiniteModeRepeatableUpgradeEffect } from "@game/infiniteMode/repeatableUpgrades/utils/calculate";
+import { calculateInfiniteModeResetLayerBestRunEffect } from "@game/infiniteMode/resetLayers/utils/calculate";
 import Decimal from "break_eternity.js";
 
 export function calculateInfiniteModeCurrencyGain(
@@ -11,7 +12,20 @@ export function calculateInfiniteModeCurrencyGain(
 
   const repeatableUpgradeLvl = layer.repeatableUpgradeLvl;
 
-  return calculateInfiniteModeRepeatableUpgradeEffect(repeatableUpgradeLvl);
+  let bestRunMultiplier = createDecimal(1);
+  if (index === 0) {
+    player.infiniteMode.layers.forEach((layer) => {
+      const effect = calculateInfiniteModeResetLayerBestRunEffect(
+        layer.bestRun,
+      );
+
+      bestRunMultiplier = bestRunMultiplier.multiply(effect);
+    });
+  }
+
+  return calculateInfiniteModeRepeatableUpgradeEffect(
+    repeatableUpgradeLvl,
+  ).multiply(bestRunMultiplier);
 }
 
 export function calculateInfiniteModeCurrencyEffect(

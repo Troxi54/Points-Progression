@@ -1,3 +1,4 @@
+import createDecimal from "@core/utils/decimal";
 import { getDefaultCachedRepeatableUpgrade } from "@game/repeatableUpgrades/cachedData";
 import { getDefaultCachedResetLayer } from "@game/resetLayers/cachedData";
 import { getDefaultInfiniteModeCachedCurrency } from "./currencies/cachedData";
@@ -7,6 +8,7 @@ export function getDefaultCachedInfiniteModeLayer() {
     currency: getDefaultInfiniteModeCachedCurrency(),
     repeatableUpgrade: getDefaultCachedRepeatableUpgrade(),
     resetLayer: getDefaultCachedResetLayer(),
+    bestRunEffect: createDecimal(1),
   };
 }
 
