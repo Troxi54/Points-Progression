@@ -1,7 +1,7 @@
 import { hasUpgradeById } from "@game/upgrades/utils/has";
 import { hasUpgradeSelectionById } from "@game/upgrades/utils/selector";
 import StatusText from "@ui/components/base/StatusText";
-import AutoResetToggle from "@ui/components/features/AutoResetToggle";
+import AutoResetToggle from "@ui/components/features/autoResetToggle/AutoResetToggle";
 
 function AutoTierButton() {
   return (

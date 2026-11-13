@@ -3,6 +3,7 @@ import Layer from "../Layer";
 import InfiniteModeCurrency from "./InfiniteModeCurrency";
 import InfiniteModeRepeatableUpgrade from "./InfiniteModeRepeatableUpgrade";
 import InfiniteModeResetLayer from "./InfiniteModeResetLayer";
+import InfiniteModeAutoResetToggle from "./InfiniteModeAutoResetToggle";
 
 type Props = {
   index: number;
@@ -21,6 +22,7 @@ function InfiniteModeLayer({ index }: Props) {
       {index === 0 && <InfiniteModeTimeSpent />}
       {index === 0 && currencyStuff}
       <InfiniteModeResetLayer index={index} />
+      <InfiniteModeAutoResetToggle index={index} />
       {index !== 0 && currencyStuff}
     </Layer>
   );

@@ -1,4 +1,4 @@
-import AutoResetToggle from "@ui/components/features/AutoResetToggle";
+import AutoResetToggle from "@ui/components/features/autoResetToggle/AutoResetToggle";
 
 function AutoMallirtButton() {
   return <AutoResetToggle resetLayerId="mallirt" />;

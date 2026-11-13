@@ -1,4 +1,4 @@
-import AutoResetToggle from "@ui/components/features/AutoResetToggle";
+import AutoResetToggle from "@ui/components/features/autoResetToggle/AutoResetToggle";
 
 function AutoLevelButton() {
   return <AutoResetToggle resetLayerId="level" />;

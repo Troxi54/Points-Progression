@@ -1,7 +1,6 @@
-import type { BooleanGetter, ValueGetter } from "@game/player/types";
+import type { BooleanGetter } from "@game/player/types";
 import type { ResetLayerId } from "@game/resetLayers/ids";
 import type { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
-import type { ReactNode } from "react";
 import { mergeObjects } from "@core/utils/object";
 import { capitalizeString } from "@core/utils/string";
 import { getPlayerState } from "@game/player/store";
@@ -13,16 +12,18 @@ import {
 import { getResetLayerPlayerSelection } from "@game/resetLayers/utils/selector";
 import { toggleResetLayerAuto } from "@game/resetLayers/utils/set";
 import { usePlayer } from "@ui/hooks/usePlayer/main";
-import Button from "../base/Button";
-import Paragraph from "../base/Paragraph";
-import StatusText from "../base/StatusText";
+import AutoResetToggleDisplay, {
+  AutoResetToggleDisplayOptions,
+} from "./AutoResetToggleDisplay";
 
-interface Props<T extends ResetLayerId = ResetLayerId> {
+interface Props<T extends ResetLayerId = ResetLayerId> extends Omit<
+  AutoResetToggleDisplayOptions,
+  "name"
+> {
   resetLayerId: T;
   playerSelector?: PlayerSelectorFn;
   condition?: BooleanGetter;
   name?: string;
-  customChildren?: ValueGetter<ReactNode, [boolean]>;
 }
 
 function AutoResetToggle<T extends ResetLayerId>({
@@ -30,7 +31,7 @@ function AutoResetToggle<T extends ResetLayerId>({
   playerSelector,
   condition,
   name,
-  customChildren,
+  ...props
 }: Props<T>) {
   usePlayer((state) => {
     const mainSelection = getResetLayerPlayerSelection(state, resetLayerId, [
@@ -42,23 +43,11 @@ function AutoResetToggle<T extends ResetLayerId>({
     return mergeObjects(mainSelection, additionalSelection);
   });
 
-  const { player, mergedPlayer } = getPlayerState();
+  const { player } = getPlayerState();
   const { autoEnabled } = getResetLayerPlayerData(player, resetLayerId);
 
   const processedName =
     name === undefined ? capitalizeString(resetLayerId) : name;
-  const autoName = `Auto ${processedName}`;
-
-  const text =
-    customChildren !== undefined ? (
-      parseValueGetter(customChildren, mergedPlayer, autoEnabled)
-    ) : (
-      <>
-        {autoName}
-        {": "}
-        <StatusText active={autoEnabled}></StatusText>
-      </>
-    );
 
   function toggleFunction() {
     const { mergedPlayer, player, setPlayer } = getPlayerState();
@@ -77,13 +66,12 @@ function AutoResetToggle<T extends ResetLayerId>({
   }
 
   return (
-    <Button
-      className="w-fit rounded-[0.25em] px-15"
+    <AutoResetToggleDisplay
+      autoEnabled={autoEnabled}
+      name={processedName}
       onClick={toggleFunction}
-      aria-label={`Toggle ${autoName}`}
-    >
-      <Paragraph className="my-2">{text}</Paragraph>
-    </Button>
+      {...props}
+    />
   );
 }
 
