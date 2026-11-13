@@ -121,10 +121,10 @@ export function shouldResetLayerProgressBarLock(
     const data = container[i];
     const { id } = data;
 
-    const playerData = cachedPlayer.resetLayers[id];
-    if (!playerData) continue;
+    const cachedData = cachedPlayer.resetLayers[id];
+    if (!cachedData) continue;
 
-    const { resetsPerSecond } = playerData;
+    const { resetsPerSecond } = cachedData;
 
     if (resetsPerSecond >= resetLayersConfig.progressBarsStartLockingAt) {
       return true;

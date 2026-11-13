@@ -1,10 +1,10 @@
 import { formatEffectOnCurrency } from "@core/format/effect";
 import { integerCommaFormat } from "@core/format/number";
-import ResetLayerProgressBar from "@ui/components/features/ResetLayer";
+import ResetLayer from "@ui/components/features/resetLayer/ResetLayer";
 
 function LevelBar() {
   return (
-    <ResetLayerProgressBar
+    <ResetLayer
       resetLayerId="level"
       progressFillClassName="bg-level-bar"
       labelParts={({ cachedPlayer }) => {

@@ -39,6 +39,8 @@ export function getDefaultCachedPlayer() {
 
     infiniteMode: {
       unlocked: false,
+      highestResetDuration: 0,
+      resetsAccumulator: 0,
       layers: [] as CachedInfiniteModeLayer[],
     },
 

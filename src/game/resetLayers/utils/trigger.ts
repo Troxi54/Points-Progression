@@ -72,8 +72,7 @@ function performResetLayer(
     isFirstReset: false,
   });
 
-  cachedPlayer.resetLayers[resetLayerId].lastResetDuration =
-    startedDate === null ? null : currentTime - startedDate;
+  cachedPlayer.resetLayers[resetLayerId].lastResetDuration = resetDuration;
 }
 
 export function triggerResetLayer(

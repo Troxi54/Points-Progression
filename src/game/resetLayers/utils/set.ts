@@ -8,7 +8,7 @@ import { parsePlayerLike } from "@game/player/utils";
 import { getDefaultResetLayerPlayerData } from "../playerData";
 import { getResetLayerPlayerData } from "./get";
 
-export function setFixedResetLayerDates(
+export function fixResetLayerDates(
   mergedPlayer: MergedPlayer,
   currentGameTime: number,
 ) {

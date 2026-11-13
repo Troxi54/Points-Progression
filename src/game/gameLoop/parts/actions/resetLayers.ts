@@ -1,11 +1,20 @@
 import type { GameLoopPartState } from "@game/gameLoop/types";
-import { setFixedResetLayerDates } from "@game/resetLayers/utils/set";
+import { fixInfiniteModeResetLayerDates } from "@game/infiniteMode/resetLayers/utils/set";
+import { tickInfiniteModeResetLayerTriggers } from "@game/infiniteMode/resetLayers/utils/tick";
+import { isInInfiniteMode } from "@game/infiniteMode/utils/is";
+import { fixResetLayerDates } from "@game/resetLayers/utils/set";
 import { tickResetLayerTriggers } from "@game/resetLayers/utils/tick";
 
 export default function gameLoopResetLayers(state: GameLoopPartState) {
   const { mergedPlayer } = state;
 
-  tickResetLayerTriggers(mergedPlayer, state.deltaTimeSession);
+  if (isInInfiniteMode(mergedPlayer)) {
+    tickInfiniteModeResetLayerTriggers(mergedPlayer, state.deltaTimeSession);
 
-  setFixedResetLayerDates(mergedPlayer, state.currentGameTime);
+    fixInfiniteModeResetLayerDates(mergedPlayer, state.currentGameTime);
+  } else {
+    tickResetLayerTriggers(mergedPlayer, state.deltaTimeSession);
+
+    fixResetLayerDates(mergedPlayer, state.currentGameTime);
+  }
 }

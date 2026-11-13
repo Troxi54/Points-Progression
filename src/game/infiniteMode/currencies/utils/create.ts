@@ -9,5 +9,7 @@ export function createInfiniteModeCurrencyName(index: number) {
 }
 
 export function formatInfiniteModeCurrencyName(index: number) {
+  if (index === 0) return "";
+
   return capitalizeString(createInfiniteModeCurrencyName(index));
 }

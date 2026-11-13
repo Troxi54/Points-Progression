@@ -10,5 +10,5 @@ export function calculateInfiniteModeRepeatableUpgradeCostScaling() {
 }
 
 export function calculateInfiniteModeRepeatableUpgradeEffect(level: Decimal) {
-  return Decimal.pow(1.1, level);
+  return Decimal.pow(1.125, level);
 }

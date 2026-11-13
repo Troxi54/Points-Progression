@@ -1,6 +1,9 @@
 import type { GameLoopPartState } from "@game/gameLoop/types";
 import { syncCachedCurrencies } from "@game/currencies/utils/sync";
-import { syncCachedInfiniteModeLayers } from "@game/infiniteMode/utils/create";
+import {
+  syncCachedInfiniteModeLayers,
+  unlockInfiniteModeLayers,
+} from "@game/infiniteMode/utils/create";
 import {
   isInfiniteModeUnlocked,
   isInInfiniteMode,
@@ -20,6 +23,7 @@ export function gameLoopUpdateStates(state: GameLoopPartState) {
   cachedPlayer.infiniteMode.unlocked = isInfiniteModeUnlocked(mergedPlayer);
 
   if (isInInfiniteMode(mergedPlayer)) {
+    unlockInfiniteModeLayers(mergedPlayer.player);
     syncCachedInfiniteModeLayers(mergedPlayer);
   }
 }

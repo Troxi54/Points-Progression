@@ -1,6 +1,6 @@
 import type { GameLoopPartState } from "@game/gameLoop/types";
 import formulas from "@game/formulas/data";
-import { unlockInfiniteModeLayers } from "@game/infiniteMode/utils/create";
+import { getInfiniteModeHighestResetDuration } from "@game/infiniteMode/resetLayers/utils/get";
 import { isInInfiniteMode } from "@game/infiniteMode/utils/is";
 import { getHighestResetDuration } from "@game/resetLayers/utils/get";
 
@@ -8,11 +8,12 @@ export default function gameLoopPostResetLayers(state: GameLoopPartState) {
   const { mergedPlayer } = state;
   const { player, cachedPlayer } = mergedPlayer;
 
-  cachedPlayer.highestResetDuration = getHighestResetDuration(mergedPlayer);
-
-  player.bestRun = formulas.firstResetLayerRun(mergedPlayer, player.bestRun);
-
   if (isInInfiniteMode(mergedPlayer)) {
-    unlockInfiniteModeLayers(player);
+    cachedPlayer.infiniteMode.highestResetDuration =
+      getInfiniteModeHighestResetDuration(mergedPlayer);
+  } else {
+    cachedPlayer.highestResetDuration = getHighestResetDuration(mergedPlayer);
+
+    player.bestRun = formulas.firstResetLayerRun(mergedPlayer, player.bestRun);
   }
 }

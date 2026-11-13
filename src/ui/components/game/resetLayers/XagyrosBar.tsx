@@ -2,11 +2,11 @@ import { formatNumber } from "@core/format/number";
 import { formatCurrencyEffect } from "@game/currencies/utils/format";
 import StatusText from "@ui/components/base/StatusText";
 import CurrencyContent from "@ui/components/features/currency/CurrencyContent";
-import ResetLayerProgressBar from "@ui/components/features/ResetLayer";
+import ResetLayer from "@ui/components/features/resetLayer/ResetLayer";
 
 function XagyrosBar() {
   return (
-    <ResetLayerProgressBar
+    <ResetLayer
       resetLayerId="xagyros"
       mode="animated"
       progressFillClassName="from-xagyros-1 via-xagyros-2 to-xagyros-1"

@@ -25,6 +25,7 @@ export function getDefaultInfiniteModeLayerPlayerData() {
 
 export const InfiniteModePlayerDataSchema = z.object({
   entered: z.catch(z.boolean(), false),
+  firstEnteredDate: z.catch(z.nullable(z.number()), () => null),
   layers: z.catch(z.array(InfiniteModeLayerPlayerDataSchema), () => []),
 });
 

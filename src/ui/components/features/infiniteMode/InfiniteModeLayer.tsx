@@ -1,16 +1,27 @@
+import InfiniteModeTimeSpent from "@ui/components/game/infiniteMode/InfiniteModeTimeSpent";
 import Layer from "../Layer";
 import InfiniteModeCurrency from "./InfiniteModeCurrency";
 import InfiniteModeRepeatableUpgrade from "./InfiniteModeRepeatableUpgrade";
+import InfiniteModeResetLayer from "./InfiniteModeResetLayer";
 
 type Props = {
   index: number;
 };
 
 function InfiniteModeLayer({ index }: Props) {
-  return (
-    <Layer>
+  const currencyStuff = (
+    <>
       <InfiniteModeCurrency index={index} />
       <InfiniteModeRepeatableUpgrade index={index} />
+    </>
+  );
+
+  return (
+    <Layer>
+      {index === 0 && <InfiniteModeTimeSpent />}
+      {index === 0 && currencyStuff}
+      <InfiniteModeResetLayer index={index} />
+      {index !== 0 && currencyStuff}
     </Layer>
   );
 }

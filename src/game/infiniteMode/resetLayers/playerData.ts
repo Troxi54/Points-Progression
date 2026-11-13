@@ -4,7 +4,6 @@ import { z } from "@zod/mini";
 export const InfiniteModeResetLayerPlayerDataSchema = z.omit(
   ResetLayerPlayerDataBaseSchema,
   {
-    everPerformed: true,
     isFirstReset: true,
     resetsPerSecond: true,
     offlineResetsPerSecond: true,

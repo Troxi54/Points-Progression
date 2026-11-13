@@ -1,20 +1,24 @@
+import { getCurrentGameTime } from "@core/utils/gameTime";
 import { getPlayerState } from "@game/player/store";
 import { isInfiniteModeUnlocked } from "./is";
 
 export function toggleInfiniteMode() {
-  const { player, setPlayer } = getPlayerState();
+  const { setPlayer } = getPlayerState();
 
-  const { infiniteMode } = player;
-  const { entered } = infiniteMode;
+  setPlayer((player) => {
+    const { infiniteMode } = player;
+    const { entered } = infiniteMode;
 
-  const unlocked = isInfiniteModeUnlocked(player);
+    const unlocked = isInfiniteModeUnlocked(player);
 
-  if (!entered && !unlocked) return;
+    if (!entered && !unlocked) return;
 
-  setPlayer({
-    infiniteMode: {
-      ...infiniteMode,
-      entered: !entered,
-    },
+    const newEntered = !entered;
+
+    infiniteMode.entered = newEntered;
+
+    if (newEntered && infiniteMode.firstEnteredDate == null) {
+      infiniteMode.firstEnteredDate = getCurrentGameTime();
+    }
   });
 }

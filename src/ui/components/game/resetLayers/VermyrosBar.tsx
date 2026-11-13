@@ -2,11 +2,11 @@ import { formatEffectOnCurrency } from "@core/format/effect";
 import { formatNumber } from "@core/format/number";
 import { hasNexusLevel } from "@game/features/nexus/utils/has";
 import NexusSign from "@ui/components/features/NexusSign";
-import ResetLayerProgressBar from "@ui/components/features/ResetLayer";
+import ResetLayer from "@ui/components/features/resetLayer/ResetLayer";
 
 function VermyrosBar() {
   return (
-    <ResetLayerProgressBar
+    <ResetLayer
       resetLayerId="vermyros"
       mode="animated"
       progressFillClassName="from-vermyros-1 via-vermyros-2 to-vermyros-1"

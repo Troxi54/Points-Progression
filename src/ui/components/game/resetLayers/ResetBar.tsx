@@ -6,11 +6,11 @@ import { hasNexusLevel } from "@game/features/nexus/utils/has";
 import { getRepeatableUpgradeLevel } from "@game/repeatableUpgrades/utils/get";
 import resetResetLayerConfig from "@game/resetLayers/data/layers/reset/config";
 import NexusSign from "@ui/components/features/NexusSign";
-import ResetLayerProgressBar from "@ui/components/features/ResetLayer";
+import ResetLayer from "@ui/components/features/resetLayer/ResetLayer";
 
 function ResetBar() {
   return (
-    <ResetLayerProgressBar
+    <ResetLayer
       resetLayerId="reset"
       progressFillClassName="bg-reset"
       labelParts={({ player, cachedPlayer }) => {

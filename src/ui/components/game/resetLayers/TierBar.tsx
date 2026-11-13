@@ -14,14 +14,14 @@ import {
 import { hasUpgradeById } from "@game/upgrades/utils/has";
 import CurrencyContent from "@ui/components/features/currency/CurrencyContent";
 import NexusSign from "@ui/components/features/NexusSign";
-import ResetLayerProgressBar from "@ui/components/features/ResetLayer";
+import ResetLayer from "@ui/components/features/resetLayer/ResetLayer";
 
 function TierBar() {
   const data = getResetLayerConfig("tier");
   const { goal, currency } = data;
 
   return (
-    <ResetLayerProgressBar
+    <ResetLayer
       resetLayerId="tier"
       progressFillClassName="bg-tier"
       customProgress={({ player, cachedPlayer }, currencyValue) => {

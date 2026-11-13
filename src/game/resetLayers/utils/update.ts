@@ -2,7 +2,7 @@ import type { MergedPlayer } from "@game/player/merged/types";
 import type { ResetLayerId } from "../ids";
 import { getCurrentGameTime } from "@core/utils/gameTime";
 import { objectAssign } from "@core/utils/object";
-import { calculateResetsPerSecond } from "./calculate";
+import { calculateResetLayerResetsPerSecond } from "./calculate";
 import { getResetLayerConfig, getResetLayerPlayerData } from "./get";
 import { setResetLayerPlayerData } from "./set";
 
@@ -12,10 +12,17 @@ export function updateOfflineResetLayer(
 ) {
   if (!getResetLayerConfig(resetLayerId).usesResetsCurrency) return;
 
-  const resetsPerSecond = calculateResetsPerSecond(mergedPlayer, resetLayerId);
+  const { cachedPlayer } = mergedPlayer;
+
+  const actualResetsPerSecond = calculateResetLayerResetsPerSecond(
+    mergedPlayer,
+    resetLayerId,
+  );
+
+  const offlineResetsPerSecond = actualResetsPerSecond * cachedPlayer.timeSpeed;
 
   setResetLayerPlayerData(mergedPlayer, resetLayerId, {
-    offlineResetsPerSecond: resetsPerSecond,
+    offlineResetsPerSecond,
   });
 }
 
@@ -33,7 +40,10 @@ export function updateCachedResetLayer(
   const currentDuration =
     startedDate === null ? null : currentTime - startedDate;
 
-  const resetsPerSecond = calculateResetsPerSecond(mergedPlayer, resetLayerId);
+  const resetsPerSecond = calculateResetLayerResetsPerSecond(
+    mergedPlayer,
+    resetLayerId,
+  );
 
   objectAssign(cachedPlayer.resetLayers[resetLayerId], {
     duration: currentDuration,

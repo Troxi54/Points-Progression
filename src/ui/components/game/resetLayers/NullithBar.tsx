@@ -1,10 +1,10 @@
 import { formatCurrencyEffect } from "@game/currencies/utils/format";
 import CurrencyContent from "@ui/components/features/currency/CurrencyContent";
-import ResetLayerProgressBar from "@ui/components/features/ResetLayer";
+import ResetLayer from "@ui/components/features/resetLayer/ResetLayer";
 
 function NullithBar() {
   return (
-    <ResetLayerProgressBar
+    <ResetLayer
       resetLayerId="nullith"
       mode="animated"
       animatedBarOptions={{

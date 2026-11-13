@@ -4,9 +4,10 @@ import { usePlayer } from "@ui/hooks/usePlayer/main";
 import CurrencyDisplay, {
   CurrencyDisplayOptions,
 } from "../currency/CurrencyDisplay";
-import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/create";
+import { createInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/create";
 import Paragraph from "@ui/components/base/Paragraph";
 import Container from "@ui/components/base/Container";
+import { capitalizeString } from "@core/utils/string";
 
 export interface CurrencyComponentProps extends CurrencyDisplayOptions {
   index: number;
@@ -44,7 +45,7 @@ function InfiniteModeCurrency({
   );
 
   const { currencyValue, currencyGain, currencyPassiveGain } = state;
-  const currencyName = formatInfiniteModeCurrencyName(index);
+  const currencyName = capitalizeString(createInfiniteModeCurrencyName(index));
 
   return (
     <Container>
