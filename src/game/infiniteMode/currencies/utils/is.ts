@@ -1,4 +1,4 @@
-import { MergedPlayer } from "@game/player/merged/types";
+import type { MergedPlayer } from "@game/player/merged/types";
 
 export function isInfiniteModeCurrencyUnlocked(
   mergedPlayer: MergedPlayer,
@@ -7,5 +7,9 @@ export function isInfiniteModeCurrencyUnlocked(
   const { player } = mergedPlayer;
   const { layers } = player.infiniteMode;
 
-  return index < layers.length;
+  if (index > layers.length) return false;
+
+  if (index === 0) return true;
+
+  return false;
 }

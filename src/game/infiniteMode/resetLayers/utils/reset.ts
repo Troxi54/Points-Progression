@@ -23,9 +23,12 @@ export function infiniteModeResetLayerResetFn(
   }
 
   const thisLayer = layers[index];
+  const thisResetLayer = thisLayer.resetLayer;
 
-  objectAssign(thisLayer.resetLayer, {
+  objectAssign(thisResetLayer, {
     everPerformed: true,
     startedDate: currentTime,
   });
+
+  thisResetLayer.firstResetDate ??= currentTime;
 }

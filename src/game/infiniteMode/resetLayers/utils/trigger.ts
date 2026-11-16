@@ -14,19 +14,30 @@ function performInfiniteModeResetLayer(
 
   const currentTime = getCurrentGameTime(mergedPlayer);
 
-  const playerData = player.infiniteMode.layers[index].resetLayer;
+  const layers = player.infiniteMode.layers;
+  const playerData = layers[index].resetLayer;
 
   const { startedDate } = playerData;
 
   //const sourceMergedPlayer = current(mergedPlayer);
   //const defaultMergedPlayer = getDefaultMergedPlayer();
 
-  let resetDuration = startedDate == null ? null : currentTime - startedDate;
-  if (index === 0 && resetDuration == null) {
+  let resetDuration: number | null;
+  if (startedDate != null) {
+    resetDuration = currentTime - startedDate;
+  } else if (index === 0) {
     const firstEnteredDate = player.infiniteMode.firstEnteredDate;
 
     resetDuration =
       firstEnteredDate == null ? null : currentTime - firstEnteredDate;
+  } else {
+    const previousLayerFirstResetData =
+      layers[index - 1]?.resetLayer.firstResetDate;
+
+    resetDuration =
+      previousLayerFirstResetData == null
+        ? null
+        : currentTime - previousLayerFirstResetData;
   }
 
   for (let i = 0; i <= index; i++) {
