@@ -7,7 +7,6 @@ import type {
   PartialFormatNumberOptions,
   Unit,
 } from "./types";
-import { arrayLastItem } from "@core/utils/array";
 import createDecimal, {
   decimalIsGreaterByOoM,
   isDecimal,
@@ -198,7 +197,7 @@ export function formatNumber(
       divided = divided.dividedBy(divider);
 
       if (index.greaterThanOrEqualTo(unitGroupLength)) {
-        if (unitGroup === arrayLastItem(notationGroups)) {
+        if (unitGroup === notationGroups.at(-1)) {
           return getScientific(abs, prefix, fullOptions.scientificPrecision);
         }
         continue;

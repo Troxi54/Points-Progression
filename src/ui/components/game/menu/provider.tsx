@@ -1,6 +1,5 @@
 import type { ChildrenProps } from "@core/types/react";
 import type { MenuId } from "./types";
-import { arrayLastItem } from "@core/utils/array";
 import { useEffect, useRef, useState } from "react";
 import { MenuContext } from "./context";
 
@@ -13,7 +12,7 @@ export default function MenuProvider({ children }: ChildrenProps) {
   }, [stack]);
 
   const isOpen = (menu: MenuId) => stack.includes(menu);
-  const isTop = (menu: MenuId) => arrayLastItem(stackRef.current) === menu;
+  const isTop = (menu: MenuId) => stackRef.current.at(-1) === menu;
 
   function open(menu: MenuId) {
     if (isOpen(menu)) return;
