@@ -1,6 +1,7 @@
 import type { PlayerLike } from "@game/player/types";
 import { hasNexusLevel } from "@game/features/nexus/utils/has";
 import { parsePlayerLike } from "@game/player/utils";
+import { infiniteModeEverPerformed } from "../resetLayers/utils/get";
 
 export function isInInfiniteMode(playerLike: PlayerLike): boolean {
   const player = parsePlayerLike(playerLike);
@@ -22,7 +23,7 @@ export function canUnlockInfiniteModeLayer(
 
   if (layer === 0) return true;
   if (layer === 1) {
-    return player.infiniteMode?.layers[0].resetLayer.everPerformed ?? false;
+    return infiniteModeEverPerformed(player, 0);
   }
 
   return false;

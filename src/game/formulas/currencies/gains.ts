@@ -10,10 +10,10 @@ import cappergyConfig from "@game/features/cappergy/config";
 import nuxarConfig from "@game/features/nuxar/config";
 import resetLayersConfig from "@game/resetLayers/config";
 import {
-  canPerform,
   everPerformed,
   getResetLayerConfig,
 } from "@game/resetLayers/utils/get";
+import { canPerform } from "@game/resetLayers/utils/is";
 import { hasUpgradeById } from "@game/upgrades/utils/has";
 import Decimal from "break_eternity.js";
 import formulas from "../data";

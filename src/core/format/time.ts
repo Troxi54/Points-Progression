@@ -91,6 +91,6 @@ export function formatBestRunTime(
   milliseconds: DecimalSource | null,
   formatOptions?: PartialFormatNumberOptions,
 ): string {
-  if (!milliseconds) return "No";
+  if (!milliseconds) return "none";
   return formatTime(milliseconds, formatOptions);
 }

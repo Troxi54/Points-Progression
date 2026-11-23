@@ -3,8 +3,8 @@ import { usePlayer } from "@ui/hooks/usePlayer/main";
 
 import { calculateInfiniteModeResetLayerGoal } from "@game/infiniteMode/resetLayers/utils/calculate";
 import { getInfiniteModeMainCurrency } from "@game/infiniteMode/currencies/utils/get";
-import { shouldInfiniteModeResetLayerProgressBarLock } from "@game/infiniteMode/resetLayers/utils/get";
-import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/create";
+import { shouldInfiniteModeResetLayerProgressBarLock } from "@game/infiniteMode/resetLayers/utils/is";
+import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
 import ResetLayerDisplay, {
   ResetLayerDisplayOptions,
 } from "../resetLayer/ResetLayerDisplay";

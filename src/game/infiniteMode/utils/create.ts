@@ -4,6 +4,7 @@ import type { Player } from "@game/player/schemas";
 import type { CachedInfiniteModeLayer } from "../cachedData";
 import { permuteIndex } from "@core/utils/permutation";
 import { randomIntFromSeed } from "@core/utils/random";
+import { capitalizeString } from "@core/utils/string";
 import { getDefaultCachedInfiniteModeLayer } from "../cachedData";
 import { infiniteModeConfig } from "../config";
 import {
@@ -38,6 +39,10 @@ export function createInfiniteModeLayerName(index: number): string {
     infiniteModeMiddles[middleIndex] +
     infiniteModeSuffixes[suffixIndex]
   );
+}
+
+export function formatInfiniteModeLayerName(index: number) {
+  return capitalizeString(createInfiniteModeLayerName(index));
 }
 
 export function createInfiniteModeLayerColor(index: number): RGB {

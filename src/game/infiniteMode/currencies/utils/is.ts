@@ -1,4 +1,5 @@
 import type { MergedPlayer } from "@game/player/merged/types";
+import { hasInfiniteModeUpgrade } from "@game/infiniteMode/upgrades/utils/has";
 
 export function isInfiniteModeCurrencyUnlocked(
   mergedPlayer: MergedPlayer,
@@ -11,5 +12,5 @@ export function isInfiniteModeCurrencyUnlocked(
 
   if (index === 0) return true;
 
-  return false;
+  return hasInfiniteModeUpgrade(player, index, 4);
 }

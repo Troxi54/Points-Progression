@@ -1,7 +1,7 @@
 import type { MergedPlayer } from "@game/player/merged/types";
 import { arrayLastIndex } from "@core/utils/array";
 import { getCurrentGameTime } from "@core/utils/gameTime";
-import { canPerformInfiniteModeResetLayer } from "./get";
+import { canPerformInfiniteModeResetLayer } from "./is";
 import { infiniteModeResetLayerResetFn } from "./reset";
 import { infiniteModeResetLayerRewardFn } from "./reward";
 

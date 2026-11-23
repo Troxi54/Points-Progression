@@ -1,9 +1,8 @@
 import type { MergedPlayer } from "@game/player/merged/types";
+import type { PlayerLike } from "@game/player/types";
 import { arrayLastIndex } from "@core/utils/array";
 import { getCurrentGameTime } from "@core/utils/gameTime";
-import { getInfiniteModeMainCurrency } from "@game/infiniteMode/currencies/utils/get";
-import resetLayersConfig from "@game/resetLayers/config";
-import { calculateInfiniteModeResetLayerGoal } from "./calculate";
+import { parsePlayerLike } from "@game/player/utils";
 
 export function getInfiniteModeHighestResetDuration(
   mergedPlayer: MergedPlayer,
@@ -29,38 +28,13 @@ export function getInfiniteModeHighestResetDuration(
   return result;
 }
 
-export function canPerformInfiniteModeResetLayer(
-  mergedPlayer: MergedPlayer,
-  index: number,
+export function infiniteModeEverPerformed(
+  playerLike: PlayerLike,
+  layerIndex: number,
 ): boolean {
-  const { player } = mergedPlayer;
+  const player = parsePlayerLike(playerLike);
 
-  const currencyValue = getInfiniteModeMainCurrency(player);
-  const goal = calculateInfiniteModeResetLayerGoal(index);
-
-  if (!currencyValue || currencyValue.lessThan(goal)) return false;
-
-  return true;
-}
-
-export function shouldInfiniteModeResetLayerProgressBarLock(
-  mergedPlayer: MergedPlayer,
-  index: number,
-): boolean {
-  const { player, cachedPlayer } = mergedPlayer;
-  if (!player.stableProgressBars) return false;
-
-  const container = cachedPlayer.infiniteMode.layers;
-
-  for (let i = index; i < container.length; i++) {
-    const data = container[i];
-
-    const { resetsPerSecond } = data.resetLayer;
-
-    if (resetsPerSecond >= resetLayersConfig.progressBarsStartLockingAt) {
-      return true;
-    }
-  }
-
-  return false;
+  return (
+    player.infiniteMode?.layers[layerIndex]?.resetLayer.everPerformed ?? false
+  );
 }

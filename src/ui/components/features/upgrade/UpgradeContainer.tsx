@@ -1,33 +1,19 @@
-import type { ClassName } from "@core/types/react";
 import type { UpgradeContainerConfig } from "@game/upgrades/types";
-import cn from "@core/utils/tailwind";
-import Container from "../base/Container";
 import Upgrade from "./Upgrade";
+import UpgradeContainerDisplay, {
+  UpgradeContainerDisplayProps,
+} from "./UpgradeContainerDisplay";
 
-interface props {
-  id?: string;
+interface Props extends UpgradeContainerDisplayProps {
   upgradeContainer: UpgradeContainerConfig;
-  className?: ClassName;
   start?: number;
   end?: number;
 }
 
-function UpgradeContainer({
-  id,
-  upgradeContainer,
-  className,
-  start,
-  end,
-}: props) {
+function UpgradeContainer({ upgradeContainer, start, end, ...props }: Props) {
   const startsAt = start ? start - 1 : 0;
   return (
-    <Container
-      id={id}
-      className={cn(
-        "items-center justify-evenly gap-[5%] overflow-x-auto bg-transparent px-[2em]",
-        className,
-      )}
-    >
+    <UpgradeContainerDisplay {...props}>
       {upgradeContainer.upgrades.slice(startsAt, end).map((upgrade, index) => {
         const upgradeNumber = index + startsAt + 1;
         return (
@@ -39,7 +25,7 @@ function UpgradeContainer({
           />
         );
       })}
-    </Container>
+    </UpgradeContainerDisplay>
   );
 }
 

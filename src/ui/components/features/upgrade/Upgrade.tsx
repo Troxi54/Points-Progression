@@ -2,12 +2,8 @@ import type {
   UpgradeConfig,
   UpgradeContainerConfig,
 } from "@game/upgrades/types";
-import type { CSSProperties } from "react";
-import { formatNumber } from "@core/format/number";
-import { formatWithPlural } from "@core/format/plural";
 import { mergeObjects } from "@core/utils/object";
 import { capitalizeString } from "@core/utils/string";
-import cn from "@core/utils/tailwind";
 import { formatCurrencyName } from "@game/currencies/utils/format";
 import { getPlayerState } from "@game/player/store";
 import { parseValueGetter } from "@game/player/utils";
@@ -20,18 +16,15 @@ import {
   hasUpgradeSelectionById,
 } from "@game/upgrades/utils/selector";
 import { usePlayer } from "@ui/hooks/usePlayer/main";
-import Button from "../base/Button";
-import Paragraph from "../base/Paragraph";
-import StatusText from "../base/StatusText";
+import UpgradeDisplay, { UpgradeDisplayOptions } from "./UpgradeDisplay";
 
-interface Props {
+interface Props extends UpgradeDisplayOptions {
   containerConfig: UpgradeContainerConfig;
   config: UpgradeConfig;
   upgradeNumber: number;
-  style?: CSSProperties;
 }
 
-function Upgrade({ containerConfig, config, upgradeNumber, style }: Props) {
+function Upgrade({ containerConfig, config, upgradeNumber, ...props }: Props) {
   const [containerUsePlayer, upgradeUsePlayer] = [
     containerConfig.playerSelector,
     config.playerSelector,
@@ -93,7 +86,7 @@ function Upgrade({ containerConfig, config, upgradeNumber, style }: Props) {
     });
   }
 
-  const isPurchased = hasUpgrade(mergedPlayer, containerId, upgradeNumber);
+  const purchased = hasUpgrade(mergedPlayer, containerId, upgradeNumber);
 
   const containerName =
     containerNameProperty === "auto" || containerNameProperty === undefined
@@ -108,45 +101,27 @@ function Upgrade({ containerConfig, config, upgradeNumber, style }: Props) {
 
   const currency = getUpgradeCurrency(config, containerConfig);
   const currencyName = formatCurrencyName(currency);
-  const fullCost = currencyName
-    ? formatWithPlural(cost, currencyName)
-    : `${formatNumber(cost)}`;
 
-  const forceShowValue = config.forceShow ?? containerConfig.forceShow ?? false;
-  const shouldForceShow = parseValueGetter(forceShowValue, mergedPlayer);
-
-  const shouldShow = shouldForceShow
-    ? true
-    : hasPreviousUpgrade(player, containerId, upgradeNumber, config);
-  const shouldRender = shouldShow && !(isPurchased && state.hideBoughtUpgrades);
-
-  const costInactive = isPurchased;
-  const costSuccess = state.canBuy || costInactive;
-
-  if (!shouldRender) return null;
+  const previousUpgrade = hasPreviousUpgrade(
+    player,
+    containerId,
+    upgradeNumber,
+    config,
+  );
 
   return (
-    <Button
-      className={cn(
-        "bg-button-bg max-w-[50em] min-w-[15em] flex-1 rounded-[0.25em] transition-[border-color,background-color]",
-        isPurchased &&
-          "bg-button-bought cursor-auto select-text hover:border-transparent",
-      )}
-      disabled={isPurchased}
+    <UpgradeDisplay
+      name={name}
+      description={description}
+      cost={cost}
+      currencyName={currencyName}
+      purchased={purchased}
+      canBuy={state.canBuy}
+      hasPreviousUpgrade={previousUpgrade}
+      forceShow={config.forceShow}
       onClick={buy}
-      aria-label={`Buy ${name}`}
-      style={style}
-    >
-      <Paragraph className="my-2">
-        {name}:{" "}
-        <StatusText
-          active={costSuccess}
-          customEnabledClassName={costInactive ? "" : undefined}
-          customNode={fullCost}
-        />{" "}
-        - <span className="text-upgrade-description">{description}</span>
-      </Paragraph>
-    </Button>
+      {...props}
+    />
   );
 }
 

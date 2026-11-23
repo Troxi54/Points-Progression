@@ -10,11 +10,11 @@ import { parseValueGetter } from "@game/player/utils";
 import { current } from "immer";
 import resetLayerConfigs from "../data";
 import {
-  canPerform,
   getResetLayerConfig,
   getResetLayerDimensionContainer,
   getResetLayerPlayerData,
 } from "./get";
+import { canPerform } from "./is";
 import { setResetLayerPlayerData } from "./set";
 
 function performResetLayer(

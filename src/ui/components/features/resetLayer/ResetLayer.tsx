@@ -7,12 +7,12 @@ import {
   getResetLayerCachedPlayerData,
   getResetLayerConfig,
   getResetLayerPlayerData,
-  shouldResetLayerProgressBarLock,
 } from "@game/resetLayers/utils/get";
 import { usePlayer } from "@ui/hooks/usePlayer/main";
 import ResetLayerDisplay, {
   ResetLayerDisplayOptions,
 } from "./ResetLayerDisplay";
+import { shouldResetLayerProgressBarLock } from "@game/resetLayers/utils/is";
 
 interface Props extends ResetLayerDisplayOptions {
   resetLayerId: ResetLayerId;

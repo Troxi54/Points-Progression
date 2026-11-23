@@ -3,8 +3,8 @@ import { mergeObjects } from "@core/utils/object";
 import { getPlayerState } from "@game/player/store";
 import { usePlayer } from "@ui/hooks/usePlayer/main";
 
-import { createInfiniteModeRepeatableUpgradeName } from "@game/infiniteMode/repeatableUpgrades/utils/create";
-import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/create";
+import { formatInfiniteModeRepeatableUpgradeName } from "@game/infiniteMode/repeatableUpgrades/utils/create";
+import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
 import { buyInfiniteModeRepeatableUpgradeMax } from "@game/infiniteMode/repeatableUpgrades/utils/buy";
 import RepeatableUpgradeDisplay, {
   RepeatableUpgradeDisplayOptions,
@@ -52,7 +52,7 @@ function InfiniteModeRepeatableUpgrade({
     });
   }
 
-  const name = createInfiniteModeRepeatableUpgradeName(index);
+  const name = formatInfiniteModeRepeatableUpgradeName(index);
   const currencyName = formatInfiniteModeCurrencyName(index);
 
   return (

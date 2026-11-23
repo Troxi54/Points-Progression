@@ -47,16 +47,16 @@ export function buyUpgrade(
 
   if (!enoughCurrencyValue) return;
 
-  const takesCurrencyProperty =
+  const spendCurrencyProperty =
     upgradeConfig.spendCurrency ?? containerConfig.spendCurrency;
-  const takesCurrency =
-    typeof takesCurrencyProperty === "function"
-      ? takesCurrencyProperty(mergedPlayer)
-      : takesCurrencyProperty === undefined
+  const spendCurrency =
+    typeof spendCurrencyProperty === "function"
+      ? spendCurrencyProperty(mergedPlayer)
+      : spendCurrencyProperty === undefined
         ? true
-        : takesCurrencyProperty;
+        : spendCurrencyProperty;
 
-  if (takesCurrency) {
+  if (spendCurrency) {
     player[currencyId] = currencyValue.minus(cost);
   }
 

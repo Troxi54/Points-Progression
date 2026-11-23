@@ -1,6 +1,7 @@
 import type { PlayerLike } from "@game/player/types";
 import type { UpgradeContainerId } from "../ids";
 import type { UpgradeId } from "../types";
+import { setWithFill } from "@core/utils/array";
 import { objectEntries } from "@core/utils/object";
 import { parsePlayerLike } from "@game/player/utils";
 import { splitUpgradeId } from "./id";
@@ -16,24 +17,12 @@ export function setUpgrade(
 
   if (!upgrades) return;
 
-  const index = upgradeNumber - 1;
-
   let container = upgrades[containerId];
   if (!container) {
     container = upgrades[containerId] = [];
   }
 
-  const length = container.length;
-  const emptyUpgrades = upgradeNumber - length;
-
-  if (emptyUpgrades > 0) {
-    const arrayToFill = Array.from<boolean>({ length: emptyUpgrades }).fill(
-      false,
-    );
-    container.push(...arrayToFill);
-  }
-
-  container[index] = value;
+  setWithFill(container, upgradeNumber - 1, value, false);
 }
 
 export function setUpgradeById(

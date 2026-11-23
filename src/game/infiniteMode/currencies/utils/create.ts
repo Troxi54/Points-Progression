@@ -1,5 +1,5 @@
-import { capitalizeString } from "@core/utils/string";
 import { createInfiniteModeLayerName } from "@game/infiniteMode/utils/create";
+import pluralize from "pluralize";
 import { infiniteModeCurrencyConfig } from "../config";
 
 export function createInfiniteModeCurrencyName(index: number) {
@@ -8,8 +8,12 @@ export function createInfiniteModeCurrencyName(index: number) {
   return `${createInfiniteModeLayerName(index)} Energy`;
 }
 
-export function formatInfiniteModeCurrencyName(index: number) {
-  if (index === 0) return "";
+export function createInfiniteModeCurrencyNamePlural(index: number) {
+  const name = createInfiniteModeCurrencyName(index);
 
-  return capitalizeString(createInfiniteModeCurrencyName(index));
+  if (index === 0) {
+    return pluralize(name);
+  }
+
+  return name;
 }
