@@ -40,7 +40,7 @@ function performInfiniteModeResetLayer(
         : currentTime - previousLayerFirstResetData;
   }
 
-  for (let i = 0; i <= index; i++) {
+  for (let i = index; i >= 0; i--) {
     infiniteModeResetLayerResetFn(mergedPlayer, i, currentTime);
   }
 

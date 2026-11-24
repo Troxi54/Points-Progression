@@ -4,6 +4,7 @@ import { hasUpgrade } from "@game/upgrades/utils/has";
 
 const vermyrosUpgrades = createUpgradeContainerConfig({
   id: "vermyros",
+  resetsBy: "nullith",
   playerSelector: ({ mergedPlayer }) => ({
     everPerformedNullith: everPerformed(mergedPlayer, "nullith"),
   }),
@@ -22,11 +23,13 @@ const vermyrosUpgrades = createUpgradeContainerConfig({
       description:
         "Enables passive Tier Reset generation, replaces Auto Tier toggle with Auto Tier Up toggle, and keeps 1st and 2nd Reset and Tier upgrades",
       cost: 1e90,
+      keeps: { reset: "all", tier: [1, 2] },
     },
     {
       id: "vermyros_3",
       description: "Keeps 3-6 Tier upgrades",
       cost: 1e96,
+      keeps: { tier: [3, 4, 5, 6] },
     },
     {
       id: "vermyros_4",

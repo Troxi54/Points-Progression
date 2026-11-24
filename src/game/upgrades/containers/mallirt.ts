@@ -5,6 +5,7 @@ import { hasUpgradeById } from "@game/upgrades/utils/has";
 const mallirtUpgrades = createUpgradeContainerConfig({
   id: "mallirt",
   dimensionId: "sliph",
+  resetsBy: "level",
   currency: "mallirtTotalDertoints",
   spendCurrency: ({ player }) => !hasUpgradeById(player, "level_1"),
   playerSelector: ({ mergedPlayer }) => ({
@@ -16,11 +17,13 @@ const mallirtUpgrades = createUpgradeContainerConfig({
       id: "mallirt_1",
       description: "Keeps 1-2 Dertoint upgrades",
       cost: 5.5e6,
+      keeps: { dertoint: [1, 2] },
     },
     {
       id: "mallirt_2",
       description: "Keeps 3-4 Dertoint upgrades",
       cost: 2.7e7,
+      keeps: { dertoint: [3, 4] },
     },
     {
       id: "mallirt_3",

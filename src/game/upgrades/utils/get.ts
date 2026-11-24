@@ -14,10 +14,22 @@ export function getUpgradeCurrency(
   return upgradeConfig.currency ?? containerData.currency ?? "points";
 }
 
+export function getUpgradeKeeps(
+  upgradeConfig: UpgradeConfig,
+): UpgradeConfig["keeps"] {
+  return upgradeConfig.keeps ?? null;
+}
+
 export function getUpgradeContainerDimensionId(
   upgradeContainerConfig: UpgradeContainerConfig,
 ): DimensionId {
   return upgradeContainerConfig.dimensionId ?? "normal";
+}
+
+export function getUpgradeContainerResetsBy(
+  upgradeContainerConfig: UpgradeContainerConfig,
+): UpgradeContainerConfig["resetsBy"] {
+  return upgradeContainerConfig.resetsBy ?? null;
 }
 
 export function getUpgradeContainerConfig(id: UpgradeContainerId) {

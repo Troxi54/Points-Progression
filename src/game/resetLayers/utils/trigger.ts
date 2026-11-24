@@ -44,7 +44,7 @@ function performResetLayer(
 
   const preventReset = parseValueGetter(data.preventReset, mergedPlayer);
   if (forceReset || !preventReset) {
-    for (let i = 0; i <= index; i++) {
+    for (let i = index; i >= 0; i--) {
       const layerData = resetLayerDimension[i];
       const { id } = layerData;
 

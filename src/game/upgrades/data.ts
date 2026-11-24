@@ -1,5 +1,4 @@
-import type { UpgradeContainerId } from "./ids";
-import type { UpgradeContainerConfig } from "./types";
+import type { UpgradeContainersConfig } from "./types";
 import dertointUpgrades from "./containers/dertoint";
 import levelUpgrades from "./containers/level";
 import mallirtUpgrades from "./containers/mallirt";
@@ -8,8 +7,9 @@ import resetUpgrades from "./containers/reset";
 import tierUpgrades from "./containers/tier";
 import vermyrosUpgrades from "./containers/vermyros";
 import xagyrosUpgrades from "./containers/xagyros";
+import { createUpgradesKeptByUpgrades } from "./utils/create";
 
-export const upgrades: Record<UpgradeContainerId, UpgradeContainerConfig> = {
+export const upgrades: UpgradeContainersConfig = {
   reset: resetUpgrades,
   tier: tierUpgrades,
   vermyros: vermyrosUpgrades,
@@ -19,3 +19,5 @@ export const upgrades: Record<UpgradeContainerId, UpgradeContainerConfig> = {
   level: levelUpgrades,
   xagyros: xagyrosUpgrades,
 };
+
+export const upgradesKeptByUpgrades = createUpgradesKeptByUpgrades(upgrades);

@@ -10,8 +10,10 @@ import {
   objectEntries,
   objectFromEntries,
 } from "@core/utils/object";
-import { hasUpgrade } from "@game/upgrades/utils/has";
-import { applyResetLayerUpgradeReset } from "@game/upgrades/utils/reset";
+import { upgradesKeptByUpgrades } from "@game/upgrades/data";
+import { getUpgradeContainerConfig } from "@game/upgrades/utils/get";
+import { hasOneOfUpgradesById, hasUpgrade } from "@game/upgrades/utils/has";
+import { createUpgradeId } from "@game/upgrades/utils/id";
 import getDefaultResetLayerConfig from "../default";
 import { setResetLayerPlayerData } from "./set";
 
@@ -61,18 +63,26 @@ export function createResetLayerConfig(
     )) {
       if (!upgradeContainer) continue;
 
-      const newUpgradeContainer = upgradeContainer.map((bought, index) => {
-        return bought && hasUpgrade(sourceMergedPlayer, containerId, index + 1);
+      const { resetsBy } = getUpgradeContainerConfig(containerId);
+      if (resetsBy !== resetLayerId) continue;
+
+      player.upgrades[containerId] = upgradeContainer.map((bought, index) => {
+        if (!bought) return false;
+
+        const upgradeNumber = index + 1;
+
+        if (!hasUpgrade(sourceMergedPlayer, containerId, upgradeNumber)) {
+          return false;
+        }
+
+        const upgradeId = createUpgradeId(containerId, upgradeNumber);
+        const keptByUpgrades = upgradesKeptByUpgrades[upgradeId];
+
+        if (!keptByUpgrades) return false;
+
+        return hasOneOfUpgradesById(mergedPlayer, keptByUpgrades);
       });
-
-      player.upgrades[containerId] = newUpgradeContainer;
     }
-
-    applyResetLayerUpgradeReset(
-      player,
-      sourceMergedPlayer.player,
-      resetLayerId,
-    );
   };
 
   return newResetLayer;

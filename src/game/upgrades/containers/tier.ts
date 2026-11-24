@@ -6,6 +6,7 @@ import { hasOneOfUpgrades } from "@game/upgrades/utils/has";
 
 const tierUpgrades = createUpgradeContainerConfig({
   id: "tier",
+  resetsBy: "vermyros",
   playerSelector: ({ mergedPlayer }) => ({
     everPerformedVermyros: everPerformed(mergedPlayer, "vermyros"),
   }),
@@ -21,11 +22,13 @@ const tierUpgrades = createUpgradeContainerConfig({
       description:
         "Prevents Reset upgrades from spending Points and keeps Reset Upgrade 1",
       cost: 1e27,
+      keeps: { reset: [1] },
     },
     {
       id: "tier_2",
       description: "Keeps Reset Upgrade 2",
       cost: 1e32,
+      keeps: { reset: [2] },
     },
     {
       id: "tier_3",

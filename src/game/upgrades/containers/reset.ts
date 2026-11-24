@@ -4,6 +4,7 @@ import { hasOneOfUpgrades } from "@game/upgrades/utils/has";
 
 const resetUpgrades = createUpgradeContainerConfig({
   id: "reset",
+  resetsBy: "tier",
   playerSelector: ({ mergedPlayer }) => ({
     everPerformedTier: everPerformed(mergedPlayer, "tier"),
   }),

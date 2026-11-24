@@ -14,18 +14,21 @@ const nullithUpgrades = createUpgradeContainerConfig({
       description:
         "Prevents converting Energy into Cores from resetting Energy Reactors and keeps all Reset, Tier, and 1-4 Vermyros upgrades",
       cost: "7.438e323",
+      keeps: { reset: "all", tier: "all", vermyros: [1, 2, 3, 4] },
     },
     {
       id: "nullith_3",
       description:
         "Keeps Amplivault Level and 5-8 Vermyros upgrades, and generates Cores equal to 0.1% of the Cores you could gain",
       cost: "1.905e375",
+      keeps: { vermyros: [5, 6, 7, 8] },
     },
     {
       id: "nullith_4",
       description:
         "Unlocks Nullifice and offline Nullith Resets, automates Core upgrade, keeps 9-10 Vermyros upgrades, and generates Cores equal to 1% of the Cores you could gain",
       cost: "9.064e435",
+      keeps: { vermyros: [9, 10] },
     },
     {
       id: "nullith_5",

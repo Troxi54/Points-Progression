@@ -2,6 +2,7 @@ import type { CurrencyId } from "@game/currencies/types";
 import type { DimensionId } from "@game/dimensions/ids";
 import type { MergedPlayer } from "@game/player/merged/types";
 import type { BooleanGetter } from "@game/player/types";
+import type { ResetLayerId } from "@game/resetLayers/ids";
 import type { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
 import type { DecimalSource } from "break_eternity.js";
 import type Decimal from "break_eternity.js";
@@ -11,6 +12,10 @@ export type UpgradeId<
   C extends UpgradeContainerId = UpgradeContainerId,
   N extends number = number,
 > = `${C}_${N}`;
+
+export type KeptUpgrades = Partial<
+  Record<UpgradeContainerId, readonly number[] | "all">
+>;
 
 export interface UpgradeConfig {
   id: UpgradeId;
@@ -32,6 +37,7 @@ export interface UpgradeConfig {
   currency?: CurrencyId;
   spendCurrency?: BooleanGetter;
   forceShow?: BooleanGetter;
+  keeps?: KeptUpgrades | null;
 }
 
 export interface BuiltUpgradeConfig extends UpgradeConfig {
@@ -41,6 +47,7 @@ export interface BuiltUpgradeConfig extends UpgradeConfig {
 export interface UpgradeContainerConfig {
   id: UpgradeContainerId;
   dimensionId?: DimensionId;
+  resetsBy?: ResetLayerId | null;
   name?: string | "auto" | ((state: MergedPlayer) => string);
   playerSelector?: PlayerSelectorFn;
   spendCurrency?: BooleanGetter;
@@ -48,6 +55,11 @@ export interface UpgradeContainerConfig {
   forceShow?: BooleanGetter;
   upgrades: UpgradeConfig[];
 }
+
+export type UpgradeContainersConfig = Record<
+  UpgradeContainerId,
+  UpgradeContainerConfig
+>;
 
 export interface BuiltUpgradeContainerConfig extends UpgradeContainerConfig {
   upgrades: BuiltUpgradeConfig[];

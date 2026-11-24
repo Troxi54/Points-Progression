@@ -68,6 +68,7 @@ export function hasUpgrades<T extends UpgradeCollection>(
 
   return result;
 }
+
 export function hasOneOfUpgrades<T extends UpgradeCollection>(
   playerLike: PlayerLike,
   upgrades: T,
@@ -84,6 +85,23 @@ export function hasOneOfUpgrades<T extends UpgradeCollection>(
 
   return false;
 }
+
+export function hasOneOfUpgradesById(
+  playerLike: PlayerLike,
+  upgrades: UpgradeId[],
+): boolean {
+  const player = parsePlayerLike(playerLike);
+  if (!player) return false;
+
+  for (const id of upgrades) {
+    if (hasUpgradeById(playerLike, id)) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 export function hasAllOfUpgrades<T extends UpgradeCollection>(
   playerLike: PlayerLike,
   upgrades: T,

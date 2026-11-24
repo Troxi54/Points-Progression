@@ -6,6 +6,7 @@ import { hasUpgradeById } from "@game/upgrades/utils/has";
 const dertointUpgrades = createUpgradeContainerConfig({
   id: "dertoint",
   dimensionId: "sliph",
+  resetsBy: "mallirt",
   currency: "dertoints",
   playerSelector: ({ mergedPlayer }) => ({
     everPerformedMallirt: everPerformed(mergedPlayer, "mallirt"),
