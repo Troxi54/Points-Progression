@@ -5,11 +5,10 @@ const gameConfig = {
   gameId: "points-progression",
   gameName: "Points Progression",
   gameVersion: {
-    major: 1,
-    minor: 2,
-    patch: 7,
+    major: 2,
+    minor: 0,
   } satisfies GameVersion,
-  dev: true,
+  dev: false,
   endgameAt: createDecimal("1e9075"),
 };
 
