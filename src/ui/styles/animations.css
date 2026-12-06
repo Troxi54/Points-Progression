@@ -1,10 +1,13 @@
+@property --gradient-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 @theme {
   @keyframes animated-gradient {
-    0% {
-      background-position: calc(
-          var(--gradient-step) / sin(var(--gradient-angle))
-        )
-        0;
+    to {
+      --gradient-progress: 1;
     }
   }
 

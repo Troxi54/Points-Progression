@@ -1,13 +1,18 @@
 import type { GameLoopPartState } from "../types";
 import { clamp, safeNumber } from "@core/utils/number";
+import { objectEntries } from "@core/utils/object";
 import offlineConfig from "@game/offline/config";
 import { calculateTicksForOfflineTime } from "@game/offline/utils/calculate";
+import { getCurrentTimeSlot } from "@game/offline/utils/get";
 import cachedPlayerConfig from "@game/player/cached/config";
 import { canAutoSave, savePlayer } from "@game/player/persistence/save";
 
 export default function gameLoopPostTick(state: GameLoopPartState) {
   const { mergedPlayer, currentTime } = state;
   const { player, cachedPlayer } = mergedPlayer;
+
+  const timeSlot = getCurrentTimeSlot(mergedPlayer);
+  if (!timeSlot) return;
 
   if (cachedPlayer.offlineProgress) {
     const { offlineProgressFullTime } = cachedPlayer;
@@ -36,10 +41,10 @@ export default function gameLoopPostTick(state: GameLoopPartState) {
 
     const offlineDeltaTime = currentTime - cachedPlayer.offlineProgressLastTick;
 
-    player.offlineOffset += offlineDeltaTime;
+    timeSlot.timeOffset += offlineDeltaTime;
     cachedPlayer.offlineProgressLastTick = currentTime;
 
-    player.unspentOfflineTime =
+    timeSlot.unspentOfflineTime =
       (1 -
         clamp(
           cachedPlayer.offlineProgressTicksCompleted / ticksOnTrigger,
@@ -48,7 +53,7 @@ export default function gameLoopPostTick(state: GameLoopPartState) {
         )) *
       offlineProgressFullTime;
   } else {
-    player.unspentOfflineTime = 0;
+    timeSlot.unspentOfflineTime = 0;
   }
 
   const instantTPS = safeNumber(
@@ -64,7 +69,17 @@ export default function gameLoopPostTick(state: GameLoopPartState) {
       (instantTPS - cachedPlayer.ticksPerSecond) * cachedPlayerConfig.TPSSmooth;
   }
 
-  player.lastTick = currentTime;
+  if (!player.offlineProgressWorks) {
+    for (const [id, slot] of objectEntries(player.timeSlots)) {
+      if (!slot || id === cachedPlayer.timeSlotId) continue;
+
+      slot.lastTick = currentTime;
+      slot.timeOffset += state.deltaTimeMs;
+    }
+  }
+
+  timeSlot.lastTick = currentTime;
+
   cachedPlayer.lastTickSession = currentTime;
 
   if (canAutoSave(mergedPlayer, currentTime)) {

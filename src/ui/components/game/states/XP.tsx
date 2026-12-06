@@ -5,7 +5,7 @@ import { formatCurrency } from "@game/currencies/utils/format";
 import { getCachedCurrencyPropSelection } from "@game/currencies/utils/selector";
 import ProgressBar from "@ui/components/base/ProgressBar";
 import CurrencyContent from "@ui/components/features/currency/CurrencyContent";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 
 function XPState() {
   const { XP, cachedCurrency_XP_gain, XPForThisLevel, XPForNextLevel } =

@@ -10,13 +10,13 @@ import Select from "@ui/components/base/Select";
 import Stack from "@ui/components/base/Stack";
 import StatusText from "@ui/components/base/StatusText";
 import Tooltip from "@ui/components/base/Tooltip";
-import { useMenu } from "@ui/hooks/useMenu";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 import { useEffect, useState } from "react";
 import Overlay from "../overlay";
+import { getMenu } from "../store";
 
 const SettingsMenu = () => {
-  const { open } = useMenu();
+  const { open } = getMenu();
 
   const state = usePlayerFields({
     player: [

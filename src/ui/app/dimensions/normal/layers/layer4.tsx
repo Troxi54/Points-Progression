@@ -18,7 +18,7 @@ import NullithUpgrades2 from "@ui/components/game/upgrades/NullithUpgrades2";
 import NullithUpgrades3 from "@ui/components/game/upgrades/NullithUpgrades3";
 import NullithUpgrades4 from "@ui/components/game/upgrades/NullithUpgrades4";
 import NullithUpgrades5 from "@ui/components/game/upgrades/NullithUpgrades5";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 
 function NormalDimensionLayer4() {
   const state = usePlayerFields(

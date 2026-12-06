@@ -3,7 +3,7 @@ import { formatNumber, integerCommaFormat } from "@core/format/number";
 import { numberNotationUnitLogs } from "@core/format/units";
 import Paragraph from "@ui/components/base/Paragraph";
 import Pow from "@ui/components/base/Pow";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 import Decimal from "break_eternity.js";
 
 function MenuInfoNotationPage() {

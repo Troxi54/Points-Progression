@@ -2,12 +2,11 @@ import type { FormatNumberType } from "@core/format/types";
 import type { ClassName } from "@core/types/react";
 import type { BooleanGetter, ValueGetter } from "@game/player/types";
 import type Decimal from "break_eternity.js";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { parseNumberFormat } from "@core/format/number";
 import { arrayLastIndex, isEmpty } from "@core/utils/array";
 import { getPlayerState } from "@game/player/store";
 import { parseValueGetter } from "@game/player/utils";
-import { plural } from "pluralize";
 
 interface EffectNode {
   className?: string;
@@ -23,10 +22,9 @@ interface CurrencyDisplayData {
   passiveGainWorks: ValueGetter<boolean>;
 }
 
-export interface CurrencyDisplayOptions {
+export interface CurrencyDisplayOptions extends ComponentProps<"span"> {
   customGainNode?: ValueGetter<ReactNode, [Decimal]>;
   passiveGainPriority?: BooleanGetter;
-  children?: ValueGetter<ReactNode>;
   effectClassName?: ClassName;
   effectNodes?: EffectNode[];
   preEffectChildren?: ValueGetter<ReactNode>;
@@ -52,15 +50,14 @@ function CurrencyDisplay({
   preEffectChildren,
   textClassName,
   mainTextClassName,
-  children,
   formatType,
   setMode,
+  children,
+  ...props
 }: CurrencyDisplayProps) {
   const { mergedPlayer } = getPlayerState();
 
   passiveGainWorks = parseValueGetter(passiveGainWorks, mergedPlayer);
-
-  const currencyNamePlural = plural(name);
 
   const formattedValue = parseNumberFormat(value, formatType);
 
@@ -98,9 +95,9 @@ function CurrencyDisplay({
   const processedEffectClassName = effectClassName ?? "text-effect";
 
   return (
-    <span className={textClassName}>
+    <span className={textClassName} {...props}>
       <span className={mainTextClassName}>
-        {currencyNamePlural}: {formattedValue}
+        {name}: {formattedValue}
         {gainNode}
         {passiveGainNode}
         {parseValueGetter(preEffectChildren, mergedPlayer)}
@@ -123,7 +120,7 @@ function CurrencyDisplay({
           })}
         </span>
       )}
-      {parseValueGetter(children, mergedPlayer)}
+      {children}
     </span>
   );
 }

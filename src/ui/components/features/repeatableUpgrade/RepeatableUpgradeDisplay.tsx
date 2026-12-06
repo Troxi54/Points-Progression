@@ -4,19 +4,19 @@ import type Decimal from "break_eternity.js";
 import type { ReactNode } from "react";
 import { formatEffect } from "@core/format/effect";
 import { integerFormat } from "@core/format/number";
-import { formatWithPlural } from "@core/format/plural";
 import cn from "@core/utils/tailwind";
 import { getPlayerState } from "@game/player/store";
 import { parseValueGetter } from "@game/player/utils";
 import Button, { ButtonProps } from "../../base/Button";
 import Text from "../../base/Text";
+import { isFunction } from "@core/utils/function";
 
 interface RepeatableUpgradeDisplayData {
   upgradeName: string;
   level: Decimal;
   bulk: Decimal;
   isMaxed: boolean;
-  cost: Decimal;
+  cost: string;
   effect: Decimal;
   currencyName: string;
   affects: string;
@@ -26,7 +26,8 @@ export interface RepeatableUpgradeDisplayOptions extends ButtonProps {
   textClassName?: ClassName;
   textChildren?: ValueGetter<ReactNode>;
   effectClassName?: ClassName;
-  effectChildren?: (effect: Decimal, affects: string) => ReactNode;
+  effectChildren?:
+    ReactNode | ((effect: Decimal, affects: string) => ReactNode);
 }
 
 export interface RepeatableUpgradeDisplayProps
@@ -50,8 +51,6 @@ function RepeatableUpgradeDisplay({
 }: RepeatableUpgradeDisplayProps) {
   const { mergedPlayer } = getPlayerState();
 
-  const fullCost = formatWithPlural(cost, currencyName);
-
   const isThereABulk = bulk?.greaterThanOrEqualTo(1);
   const shouldLevelRender = level?.greaterThanOrEqualTo(1) || isThereABulk;
 
@@ -60,7 +59,9 @@ function RepeatableUpgradeDisplay({
   const effectNode =
     effectChildren === undefined
       ? formatEffect(effect, affects)
-      : effectChildren(effect, affects);
+      : isFunction(effectChildren)
+        ? effectChildren(effect, affects)
+        : effectChildren;
 
   return (
     <Button
@@ -69,7 +70,7 @@ function RepeatableUpgradeDisplay({
       {...props}
     >
       <Text className={cn("transition-colors duration-250", textClassName)}>
-        Upgrade: {isMaxed ? "Maxed" : fullCost}
+        Upgrade: {isMaxed ? "Maxed" : cost}
         {shouldLevelRender && (
           <>
             {" "}

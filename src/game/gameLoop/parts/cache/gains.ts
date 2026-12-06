@@ -14,9 +14,9 @@ export default function gameLoopUpdateGains(state: GameLoopPartState) {
     updateInfiniteModeCurrencyGains(mergedPlayer);
   } else {
     updateCurrencyGains(mergedPlayer);
-  }
 
-  updateRelated(state);
+    updateRelated(state);
+  }
 
   cachedPlayer.gameProgress = formulas.gameProgress(mergedPlayer);
 }

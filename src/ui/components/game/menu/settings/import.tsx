@@ -5,13 +5,13 @@ import Button from "@ui/components/base/Button";
 import Heading from "@ui/components/base/Heading";
 import Stack from "@ui/components/base/Stack";
 import Tooltip from "@ui/components/base/Tooltip";
-import { useMenu } from "@ui/hooks/useMenu";
 import { useRef } from "react";
 import Overlay from "../overlay";
 import { showPrompt } from "../prompt/service";
+import { getMenu } from "../store";
 
 function ImportMenu() {
-  const { closeAll } = useMenu();
+  const { closeAll } = getMenu();
   const closeMenu = () => closeAll();
 
   async function fromText() {

@@ -1,5 +1,5 @@
 import InfiniteModeLayer from "@ui/components/features/infiniteMode/InfiniteModeLayer";
-import { usePlayer } from "@ui/hooks/usePlayer/main";
+import { usePlayer } from "@ui/hooks/usePlayer";
 
 function InfiniteMode() {
   const { layersToRender } = usePlayer((state) => ({

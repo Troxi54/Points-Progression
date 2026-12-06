@@ -11,10 +11,11 @@ import {
   getCachedRepeatableUpgradePropsSelection,
   getRepeatableUpgradeLevelSelection,
 } from "@game/repeatableUpgrades/utils/selector";
-import { usePlayer } from "@ui/hooks/usePlayer/main";
+import { usePlayer } from "@ui/hooks/usePlayer";
 import RepeatableUpgradeDisplay, {
   RepeatableUpgradeDisplayOptions,
 } from "./RepeatableUpgradeDisplay";
+import { formatWithPlural } from "@core/format/plural";
 
 interface Props<
   T extends RepeatableUpgradeId,
@@ -84,13 +85,15 @@ function RepeatableUpgrade<T extends RepeatableUpgradeId>({
     ? formatCurrencyName(affects)
     : affects;
 
+  const formattedCost = formatWithPlural(cost, currencyName);
+
   return (
     <RepeatableUpgradeDisplay
       upgradeName={computedName}
       level={level}
       bulk={bulk}
       isMaxed={isMaxed}
-      cost={cost}
+      cost={formattedCost}
       effect={effect}
       currencyName={currencyName}
       affects={affectText}

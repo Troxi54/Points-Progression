@@ -1,14 +1,35 @@
 import createDecimal from "@core/utils/decimal";
 import Decimal from "break_eternity.js";
+import {
+  createInfiniteModeRepeatableUpgradeLossCoefficient,
+  createInfiniteModeRepeatableUpgradeScaling,
+} from "./gameplay";
 
-export function calculateInfiniteModeRepeatableUpgradeStartCost(index: number) {
-  return Decimal.multiply(10, Decimal.pow(2, index));
+export function calculateInfiniteModeRepeatableUpgradeStartCost() {
+  return createDecimal(10);
 }
 
-export function calculateInfiniteModeRepeatableUpgradeCostScaling() {
-  return createDecimal(1.2);
+export function calculateInfiniteModeRepeatableUpgradeCostScaling(
+  index: number,
+) {
+  const scaling = createInfiniteModeRepeatableUpgradeScaling(index);
+  const lossCoefficient =
+    createInfiniteModeRepeatableUpgradeLossCoefficient(index);
+
+  return scaling.multiply(lossCoefficient);
 }
 
-export function calculateInfiniteModeRepeatableUpgradeEffect(level: Decimal) {
-  return Decimal.pow(1.125, level);
+export function createInfiniteModeRepeatableUpgradeEffectScaling(
+  index: number,
+) {
+  return createInfiniteModeRepeatableUpgradeScaling(index);
+}
+
+export function calculateInfiniteModeRepeatableUpgradeEffect(
+  index: number,
+  level: Decimal,
+) {
+  const effectScaling = createInfiniteModeRepeatableUpgradeEffectScaling(index);
+
+  return Decimal.pow(effectScaling, level);
 }

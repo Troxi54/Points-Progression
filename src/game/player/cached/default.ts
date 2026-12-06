@@ -1,6 +1,7 @@
 import type { CachedCurrency } from "@game/currencies/cachedData";
 import type { CurrencyId } from "@game/currencies/types";
 import type { CachedInfiniteModeLayer } from "@game/infiniteMode/cachedData";
+import type { TimeSlotId } from "@game/offline/ids";
 import type { CachedRepeatableUpgrade } from "@game/repeatableUpgrades/cachedData";
 import type { RepeatableUpgradeId } from "@game/repeatableUpgrades/ids";
 import type { CachedResetLayer } from "@game/resetLayers/cachedData";
@@ -29,6 +30,7 @@ export function getDefaultCachedPlayer() {
 
     ticksPerSecond: 0,
 
+    timeSlotId: "main" as TimeSlotId,
     offlineProgress: false,
     offlineProgressFullTime: 0,
     offlineProgressTicksOnTrigger: 0,
@@ -39,7 +41,9 @@ export function getDefaultCachedPlayer() {
 
     infiniteMode: {
       unlocked: false,
+      everEntered: false,
       highestResetDuration: 0,
+      highestResetLayerIndex: 0,
       resetsAccumulator: 0,
       layers: [] as CachedInfiniteModeLayer[],
     },

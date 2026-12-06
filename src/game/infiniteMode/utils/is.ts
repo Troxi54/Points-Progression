@@ -1,7 +1,8 @@
 import type { PlayerLike } from "@game/player/types";
-import { hasNexusLevel } from "@game/features/nexus/utils/has";
 import { parsePlayerLike } from "@game/player/utils";
+import { hasUpgradeById } from "@game/upgrades/utils/has";
 import { infiniteModeEverPerformed } from "../resetLayers/utils/get";
+import { hasInfiniteModeUpgrade } from "../upgrades/utils/has";
 
 export function isInInfiniteMode(playerLike: PlayerLike): boolean {
   const player = parsePlayerLike(playerLike);
@@ -12,7 +13,13 @@ export function isInInfiniteMode(playerLike: PlayerLike): boolean {
 export function isInfiniteModeUnlocked(playerLike: PlayerLike): boolean {
   const player = parsePlayerLike(playerLike);
 
-  return hasNexusLevel(player, 1);
+  return hasUpgradeById(player, "nullith_8");
+}
+
+export function everEnteredInfiniteMode(playerLike: PlayerLike): boolean {
+  const player = parsePlayerLike(playerLike);
+
+  return player.infiniteMode?.firstEnteredDate != null;
 }
 
 export function canUnlockInfiniteModeLayer(
@@ -26,5 +33,5 @@ export function canUnlockInfiniteModeLayer(
     return infiniteModeEverPerformed(player, 0);
   }
 
-  return false;
+  return hasInfiniteModeUpgrade(player, layer - 1, 4);
 }

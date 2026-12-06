@@ -1,6 +1,6 @@
 import { assert } from "vitest";
 import { infiniteModeTotalNameCombinations } from "./names";
-import { createInfiniteModeLayerName } from "./utils/create";
+import { createInfiniteModeLayerName } from "./utils/name";
 
 const names = new Set<string>();
 

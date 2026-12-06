@@ -8,13 +8,13 @@ import Heading from "@ui/components/base/Heading";
 import Paragraph from "@ui/components/base/Paragraph";
 import ProgressBar from "@ui/components/base/ProgressBar";
 import Stack from "@ui/components/base/Stack";
-import { useMenu } from "@ui/hooks/useMenu";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 import { useEffect, useEffectEvent } from "react";
 import Overlay from "../overlay";
+import { getMenu } from "../store";
 
 function OfflineMenu() {
-  const { close, openExclusive } = useMenu();
+  const { close, openExclusive } = getMenu();
 
   const {
     offlineProgress,

@@ -10,9 +10,9 @@ interface Props extends CurrencyComponentProps {
   ref?: Ref<HTMLDivElement>;
 }
 
-function Currency(props: Props) {
+function Currency({ containerClassName, ref, ...props }: Props) {
   return (
-    <Container className={props.containerClassName} ref={props.ref}>
+    <Container className={containerClassName} ref={ref}>
       <Paragraph>
         <CurrencyContent {...props} />
       </Paragraph>

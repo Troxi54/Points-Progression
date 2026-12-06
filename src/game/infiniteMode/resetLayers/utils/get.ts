@@ -1,4 +1,5 @@
 import type { MergedPlayer } from "@game/player/merged/types";
+import type { Player } from "@game/player/schemas";
 import type { PlayerLike } from "@game/player/types";
 import { arrayLastIndex } from "@core/utils/array";
 import { getCurrentGameTime } from "@core/utils/gameTime";
@@ -26,6 +27,16 @@ export function getInfiniteModeHighestResetDuration(
   result ??= getCurrentGameTime() - (player.infiniteMode.firstEnteredDate ?? 0);
 
   return result;
+}
+
+export function getInfiniteModeHighestResetLayerIndex(player: Player): number {
+  const { layers } = player.infiniteMode;
+
+  for (let i = arrayLastIndex(layers); i >= 0; i--) {
+    if (infiniteModeEverPerformed(player, i)) return i;
+  }
+
+  return -1;
 }
 
 export function infiniteModeEverPerformed(

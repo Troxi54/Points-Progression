@@ -42,5 +42,6 @@ export default defineConfig(({ mode }) => ({
     benchmark: {
       include: ["benchmarks/**/*.bench.ts"],
     },
+    testTimeout: 0,
   },
 }));

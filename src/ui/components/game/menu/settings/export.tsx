@@ -5,11 +5,11 @@ import {
 import Button from "@ui/components/base/Button";
 import Heading from "@ui/components/base/Heading";
 import Stack from "@ui/components/base/Stack";
-import { useMenu } from "@ui/hooks/useMenu";
 import Overlay from "../overlay";
+import { getMenu } from "../store";
 
 const ExportMenu = () => {
-  const { close } = useMenu();
+  const { close } = getMenu();
   const closeMenu = () => close("settings/export");
 
   async function exportText() {

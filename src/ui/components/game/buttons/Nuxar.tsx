@@ -6,7 +6,7 @@ import nuxarConfig from "@game/features/nuxar/config";
 import { triggerNuxar } from "@game/features/nuxar/utils";
 import Button from "@ui/components/base/Button";
 import CurrencyContent from "@ui/components/features/currency/CurrencyContent";
-import { usePlayer } from "@ui/hooks/usePlayer/main";
+import { usePlayer } from "@ui/hooks/usePlayer";
 import Paragraph from "../../base/Paragraph";
 
 function Nuxar() {

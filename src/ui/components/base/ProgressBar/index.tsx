@@ -1,29 +1,49 @@
-import type { ChildrenProps } from "@core/types/react";
-import type { CSSProperties } from "react";
-import type { ProgressBarProps } from "./types";
+import type { ClassName } from "@core/types/react";
+import type { CSSProperties, ReactNode } from "react";
 import { clamp } from "@core/utils/number";
 import { mergeObjects } from "@core/utils/object";
 import cn from "@core/utils/tailwind";
 import { Fragment } from "react";
-import Container from "../Container";
+import Container, { ContainerProps } from "../Container";
 import Paragraph from "../Paragraph";
 import progressBarConfig from "./config";
 
-interface Props extends ProgressBarProps, ChildrenProps {
+export interface AnimatedBarOptions {
+  gradientStep: string;
+  gradientAngle: string;
+  animationDuration: string;
+}
+
+interface ProgressBarData {
   progress: number;
 }
+
+export interface ProgressBarOptions extends ContainerProps {
+  mode?: "static" | "animated";
+  glow?: boolean;
+  containerClassName?: ClassName;
+  progressBarClassName?: ClassName;
+  progressFillClassName?: ClassName;
+  backgroundClassName?: ClassName;
+  animatedBarOptions?: Partial<AnimatedBarOptions>;
+  labelParts?: ReactNode[] | null;
+}
+
+type ProgressBarProps = ProgressBarData & ProgressBarOptions;
 
 function ProgressBar({
   progress,
   children,
   mode,
+  glow,
   containerClassName,
   progressBarClassName,
   progressFillClassName,
   backgroundClassName,
   animatedBarOptions,
   labelParts,
-}: Props) {
+  ...props
+}: ProgressBarProps) {
   const barMode = mode ?? "static";
   const fullBarOptions = mergeObjects(
     progressBarConfig.defaultAnimatedBarOptions,
@@ -33,9 +53,32 @@ function ProgressBar({
 
   const processedProgress = clamp(progress, 0, 1);
 
+  const clipPathProgress = (1 - progress) * 100;
+
+  const fillClassName = cn(
+    "absolute size-full",
+    barMode === "animated" && "animated-gradient",
+    progressFillClassName,
+  );
+  const fillStyle = {
+    clipPath: `inset(0 ${clipPathProgress}% 0 0)`,
+    "--gradient-step": fullBarOptions.gradientStep,
+    "--gradient-angle": fullBarOptions.gradientAngle,
+  } as CSSProperties;
+
   return (
-    <Container className={cn("relative w-full", containerClassName)}>
-      <Paragraph className="z-1 px-[0.5em]">
+    <Container
+      className={cn(
+        "relative isolate w-full",
+        barMode === "animated" && "gradient-animation",
+        containerClassName,
+      )}
+      style={{
+        animationDuration: fullBarOptions.animationDuration,
+      }}
+      {...props}
+    >
+      <Paragraph className="relative z-3 px-[0.5em]">
         {children}
         {labelParts?.map((part, index) => (
           <Fragment key={index}>
@@ -44,45 +87,37 @@ function ProgressBar({
           </Fragment>
         ))}
       </Paragraph>
+
+      <div
+        className={cn(
+          "absolute inset-0 z-0",
+          progressBarClassName,
+          bgClassName,
+        )}
+      />
+
+      {glow && (
+        <div
+          className={cn("blur-[10px]", fillClassName)}
+          style={{
+            ...fillStyle,
+            ...{
+              clipPath: `inset(-20px ${clipPathProgress}% -20px 0)`,
+            },
+          }}
+        />
+      )}
       <Container
         role="progressbar"
         aria-valuenow={processedProgress * 100}
         aria-valuemin={0}
         aria-valuemax={100}
         className={cn(
-          "absolute h-full w-full overflow-hidden",
+          "absolute inset-0 z-2 overflow-hidden",
           progressBarClassName,
-          bgClassName,
         )}
       >
-        {barMode === "static" ? (
-          <div
-            className={cn(
-              "absolute size-full origin-left",
-              progressFillClassName,
-            )}
-            style={{ transform: `scaleX(${processedProgress})` }}
-          />
-        ) : (
-          <div
-            className={cn(
-              "animated-gradient absolute size-full",
-              progressFillClassName,
-            )}
-            style={
-              {
-                animationDuration: fullBarOptions.animationDuration,
-                "--gradient-step": fullBarOptions.gradientStep,
-                "--gradient-angle": fullBarOptions.gradientAngle,
-              } as CSSProperties
-            }
-          >
-            <div
-              className={cn("absolute size-full origin-right", bgClassName)}
-              style={{ transform: `scaleX(${1 - processedProgress})` }}
-            />
-          </div>
-        )}
+        <div className={fillClassName} style={fillStyle} />
       </Container>
     </Container>
   );

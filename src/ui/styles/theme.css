@@ -79,7 +79,7 @@
   --color-point-upgrade-accent-hover: #fff598;
   --color-point-upgrade-effect: rgb(148, 148, 98);
 
-  --color-reset: oklch(72.935% 0.18687 143.382);
+  --color-reset: rgb(81, 196, 81);
   --color-reset-effect: oklch(61.23% 0.08937 143.958);
 
   --color-tier: #008cff;
@@ -90,7 +90,7 @@
   --color-ampliflux-bg: #08113a;
   --color-ampliflux-upgrade-bg: #16192d;
   --color-ampliflux-upgrade-hover: #99aaff;
-  --color-ampliflux-upgrade-effect: rgb(98, 106, 147);
+  --color-ampliflux-upgrade-effect: #626a93;
 
   --color-vermyros: #ff0000;
   --color-vermyte: var(--color-vermyros);

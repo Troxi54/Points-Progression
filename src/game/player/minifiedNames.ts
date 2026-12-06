@@ -1,4 +1,4 @@
-import type { Player } from "./schemas";
+import type { PlayerBase } from "./schemas";
 import {
   createUniqueObject,
   objectEntries,
@@ -69,7 +69,8 @@ export const minifiedPlayerMap = createUniqueObject({
   beneflux: 60,
   everLeftAntinefit: 61,
   infiniteMode: 62,
-} as const satisfies Record<keyof Player, number>);
+  timeSlots: 63,
+} as const satisfies Record<keyof PlayerBase, number>);
 
 export type MinifiedPlayerMap = typeof minifiedPlayerMap;
 

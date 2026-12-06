@@ -9,7 +9,7 @@ import Points from "@ui/components/game/states/Points";
 import TimeSpent from "@ui/components/game/states/TimeSpent";
 import AutoResetButton from "@ui/components/game/toggles/AutoResetButton";
 import ResetUpgrades from "@ui/components/game/upgrades/ResetUpgrades";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 
 function NormalDimensionLayer1() {
   const state = usePlayerFields(

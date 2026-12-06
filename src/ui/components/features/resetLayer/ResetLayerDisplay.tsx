@@ -7,9 +7,10 @@ import { calculateTimeForRequirement } from "@core/utils/gameTime";
 import { calculateProgress } from "@core/utils/progress";
 import { getPlayerState } from "@game/player/store";
 import { parseValueGetter } from "@game/player/utils";
-import ProgressBar from "@ui/components/base/ProgressBar";
+import ProgressBar, {
+  ProgressBarOptions,
+} from "@ui/components/base/ProgressBar";
 import progressBarConfig from "@ui/components/base/ProgressBar/config";
-import { ProgressBarProps } from "@ui/components/base/ProgressBar/types";
 
 type ResetLayerDisplayData = {
   currencyValue: Decimal;
@@ -21,7 +22,7 @@ type ResetLayerDisplayData = {
 };
 
 export interface ResetLayerDisplayOptions extends Omit<
-  ProgressBarProps,
+  ProgressBarOptions,
   "labelParts"
 > {
   customProgress?: ValueGetter<number, [Decimal]>;

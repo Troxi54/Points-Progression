@@ -8,7 +8,7 @@ import {
   getResetLayerConfig,
   getResetLayerPlayerData,
 } from "@game/resetLayers/utils/get";
-import { usePlayer } from "@ui/hooks/usePlayer/main";
+import { usePlayer } from "@ui/hooks/usePlayer";
 import ResetLayerDisplay, {
   ResetLayerDisplayOptions,
 } from "./ResetLayerDisplay";

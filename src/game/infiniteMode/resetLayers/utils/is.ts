@@ -1,5 +1,8 @@
 import type { MergedPlayer } from "@game/player/merged/types";
+import type { PlayerLike } from "@game/player/types";
 import { getInfiniteModeMainCurrency } from "@game/infiniteMode/currencies/utils/get";
+import { createInfiniteModeUpgradeVariantIndex } from "@game/infiniteMode/upgrades/utils/create";
+import { hasInfiniteModeUpgrade } from "@game/infiniteMode/upgrades/utils/has";
 import resetLayersConfig from "@game/resetLayers/config";
 import { calculateInfiniteModeResetLayerGoal } from "./calculate";
 
@@ -37,4 +40,27 @@ export function shouldInfiniteModeResetLayerProgressBarLock(
   }
 
   return false;
+}
+
+export function shouldInfiniteModeMaintainResetLayerBestRunTime(
+  playerLike: PlayerLike,
+  layerIndex: number,
+): boolean {
+  const nextLayer = layerIndex + 1;
+
+  const upgradeVariantIndex = createInfiniteModeUpgradeVariantIndex(nextLayer);
+
+  const upgradeNumberNeeded = [4, 3, 2][upgradeVariantIndex];
+
+  return hasInfiniteModeUpgrade(playerLike, nextLayer, upgradeNumberNeeded);
+}
+
+export function shouldInfiniteModeDisableResetLayerAuto(
+  playerLike: PlayerLike,
+  layerIndex: number,
+) {
+  return shouldInfiniteModeMaintainResetLayerBestRunTime(
+    playerLike,
+    layerIndex,
+  );
 }

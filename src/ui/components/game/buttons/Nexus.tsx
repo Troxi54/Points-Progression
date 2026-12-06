@@ -8,7 +8,7 @@ import { parseValueGetter } from "@game/player/utils";
 import Button from "@ui/components/base/Button";
 import Container from "@ui/components/base/Container";
 import StatusText from "@ui/components/base/StatusText";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 import Paragraph from "../../base/Paragraph";
 
 function Nexus() {

@@ -1,12 +1,12 @@
 import type { PartialPlayer } from "@game/player/types";
 import type { Player } from "../schemas";
 import { objectEntries } from "@core/utils/object";
-import { PlayerSchema } from "@game/player/schemas";
+import { PlayerBaseSchema, PlayerSchema } from "@game/player/schemas";
 import { getResetLayerConfig } from "@game/resetLayers/utils/get";
 import { z } from "@zod/mini";
 
 export function normalizePlayer(player: PartialPlayer): Player {
-  return z.looseObject(PlayerSchema.shape).parse(player);
+  return z.looseObject(PlayerBaseSchema.shape).parse(player);
 }
 
 function sanitizeResetLayers(player: Player) {

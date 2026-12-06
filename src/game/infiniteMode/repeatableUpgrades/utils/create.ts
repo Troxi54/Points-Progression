@@ -1,7 +1,6 @@
 import type { RepeatableUpgradeBaseConfig } from "@game/repeatableUpgrades/types";
 import { capitalizeString } from "@core/utils/string";
-import { createInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/create";
-import Decimal from "break_eternity.js";
+import { createInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/name";
 import {
   calculateInfiniteModeRepeatableUpgradeCostScaling,
   calculateInfiniteModeRepeatableUpgradeEffect,
@@ -17,12 +16,13 @@ export function createInfiniteModeRepeatableUpgradeConfig(
 ): RepeatableUpgradeBaseConfig {
   return {
     condition: true,
-    startCost: calculateInfiniteModeRepeatableUpgradeStartCost(index),
-    costScaling: calculateInfiniteModeRepeatableUpgradeCostScaling(),
+    startCost: calculateInfiniteModeRepeatableUpgradeStartCost(),
+    costScaling: calculateInfiniteModeRepeatableUpgradeCostScaling(index),
     spendCurrency: (mergedPlayer) =>
       shouldInfiniteModeRepeatableUpgradeSpendCurrency(mergedPlayer, index),
-    effectFormula: (lvl) => calculateInfiniteModeRepeatableUpgradeEffect(lvl),
-    maxLevel: Decimal.dInf,
+    effectFormula: (lvl) =>
+      calculateInfiniteModeRepeatableUpgradeEffect(index, lvl),
+    maxLevel: null,
     autobuy: (mergedPlayer) =>
       shouldAutoBuyInfiniteModeRepeatableUpgrade(mergedPlayer, index),
   };

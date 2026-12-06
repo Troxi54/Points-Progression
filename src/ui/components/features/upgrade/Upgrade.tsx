@@ -15,7 +15,7 @@ import {
   hasUpgradeSelection,
   hasUpgradeSelectionById,
 } from "@game/upgrades/utils/selector";
-import { usePlayer } from "@ui/hooks/usePlayer/main";
+import { usePlayer } from "@ui/hooks/usePlayer";
 import UpgradeDisplay, { UpgradeDisplayOptions } from "./UpgradeDisplay";
 
 interface Props extends UpgradeDisplayOptions {

@@ -2,7 +2,7 @@ import cn from "@core/utils/tailwind";
 import Container from "@ui/components/base/Container";
 import Heading from "@ui/components/base/Heading";
 import Paragraph from "@ui/components/base/Paragraph";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 import XagyrosStateComponent from "./XagyrosState";
 
 function XagyrosStatesComponent() {

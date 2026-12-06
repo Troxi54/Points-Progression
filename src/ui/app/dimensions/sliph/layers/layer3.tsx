@@ -6,7 +6,7 @@ import XagyrosStatesComponent from "@ui/components/game/buttons/xagyros/XagyrosS
 import XagyrosBar from "@ui/components/game/resetLayers/XagyrosBar";
 import AutoXagyrosButton from "@ui/components/game/toggles/AutoXagyrosButton";
 import XagyrosUpgrades from "@ui/components/game/upgrades/XagyrosUpgrades";
-import { usePlayer } from "@ui/hooks/usePlayer/main";
+import { usePlayer } from "@ui/hooks/usePlayer";
 
 function SliphDimensionLayer3() {
   const state = usePlayer((state) => {

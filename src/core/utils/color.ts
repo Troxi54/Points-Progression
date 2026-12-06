@@ -1,22 +1,27 @@
-import { RGB } from "@core/types/color";
+import type { Colordx } from "@colordx/core";
 
-export function RGBToString({ r, g, b }: RGB): string {
-  return `rgb(${r}, ${g}, ${b})`;
+export function createColorGradient(
+  colors: Colordx[],
+  angle: number = 90,
+): string | undefined {
+  if (colors.length === 0) return undefined;
+
+  return `linear-gradient(${angle}deg, ${colors.map((color) => color.toHex()).join(", ")})`;
 }
 
-export function RGBToHex({ r, g, b }: RGB): string {
-  return `#${[r, g, b]
-    .map((channel) => Math.round(channel).toString(16).padStart(2, "0"))
-    .join("")}`;
-}
+export function preserveColorBrightness(
+  original: Colordx,
+  modified: Colordx,
+): Colordx {
+  const { r, g, b } = original.toRgb();
+  const brightness = Math.max(r, g, b);
 
-export function adjustRGB(color: RGB, amount: number): RGB {
-  const adjust = (channel: number) =>
-    Math.max(0, Math.min(255, Math.round(channel + amount)));
+  const { r: nextR, g: nextG, b: nextB } = modified.toRgb();
+  const nextBrightness = Math.max(nextR, nextG, nextB);
 
-  return {
-    r: adjust(color.r),
-    g: adjust(color.g),
-    b: adjust(color.b),
-  };
+  const difference = brightness - nextBrightness;
+
+  return difference > 0
+    ? modified.lighten(difference / 255, { space: "oklch" })
+    : modified;
 }

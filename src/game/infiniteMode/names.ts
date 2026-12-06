@@ -10,6 +10,7 @@ export const infiniteModePrefixes = [
   "duo",
   "bi",
   "neo",
+  "tera",
 ];
 export const infiniteModeMiddles = [
   "myro",

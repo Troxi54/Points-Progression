@@ -35,6 +35,6 @@ export function updateInfiniteModeResetLayerBestRunEffects(
 ) {
   mergedPlayer.player.infiniteMode.layers.forEach((layer, index) => {
     mergedPlayer.cachedPlayer.infiniteMode.layers[index].bestRunEffect =
-      calculateInfiniteModeResetLayerBestRunEffect(layer.bestRun);
+      calculateInfiniteModeResetLayerBestRunEffect(layer.bestRun, index);
   });
 }

@@ -1,6 +1,7 @@
 import type { MergedPlayer } from "@game/player/merged/types";
 import createDecimal from "@core/utils/decimal";
 import { objectAssign } from "@core/utils/object";
+import { shouldInfiniteModeUpgradeBeKept } from "@game/infiniteMode/upgrades/utils/is";
 
 export function infiniteModeResetLayerResetFn(
   { player }: MergedPlayer,
@@ -19,7 +20,18 @@ export function infiniteModeResetLayerResetFn(
 
   if (index !== 0) {
     targetLayer.bestRun = null;
-    targetLayer.upgrades = [];
+
+    targetLayer.upgrades = targetLayer.upgrades.map((upgrade, index) => {
+      if (!upgrade) return false;
+
+      const upgradeNumber = index + 1;
+
+      return shouldInfiniteModeUpgradeBeKept(
+        player,
+        targetIndex,
+        upgradeNumber,
+      );
+    });
   }
 
   const thisLayer = layers[index];

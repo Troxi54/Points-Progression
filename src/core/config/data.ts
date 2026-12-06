@@ -2,6 +2,7 @@ import type { GameVersion } from "@core/schemas/version";
 import createDecimal from "@core/utils/decimal";
 
 const gameConfig = {
+  gameId: "points-progression",
   gameName: "Points Progression",
   gameVersion: {
     major: 1,

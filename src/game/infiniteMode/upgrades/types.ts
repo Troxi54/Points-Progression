@@ -6,10 +6,13 @@ export interface InfiniteModeUpgradeConfig {
   description: ValueGetter<string, [layer: number]>;
 }
 
-export type InfiniteModeUpgradeConfigs = InfiniteModeUpgradeConfig[];
-
 export interface InfiniteModeUpgradeContainerConfig {
-  firstLayer: InfiniteModeUpgradeConfigs;
-  secondLayer: InfiniteModeUpgradeConfigs;
-  otherLayers: InfiniteModeUpgradeConfigs;
+  variants: Partial<InfiniteModeUpgradeConfig>[][];
+  sharedProperties?: Record<number, Partial<InfiniteModeUpgradeConfig>>;
+}
+
+export interface InfiniteModeUpgradeContainersConfig {
+  firstLayer: InfiniteModeUpgradeContainerConfig;
+  secondLayer: InfiniteModeUpgradeContainerConfig;
+  otherLayers: InfiniteModeUpgradeContainerConfig;
 }

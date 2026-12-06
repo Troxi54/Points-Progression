@@ -18,7 +18,7 @@ import AutoVermyrosButton from "@ui/components/game/toggles/AutoVermyrosButton";
 import VermyrosUpgrades from "@ui/components/game/upgrades/VermyrosUpgrades";
 import VermyrosUpgrades2 from "@ui/components/game/upgrades/VermyrosUpgrades2";
 import VermyrosUpgrades3 from "@ui/components/game/upgrades/VermyrosUpgrades3";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 
 function NormalDimensionLayer3() {
   const state = usePlayerFields(

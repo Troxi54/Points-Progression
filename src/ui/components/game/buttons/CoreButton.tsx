@@ -4,7 +4,7 @@ import { getCachedCurrencyPropSelection } from "@game/currencies/utils/selector"
 import coreConfig from "@game/features/cores/config";
 import { convertEnergyIntoCores } from "@game/features/cores/utils";
 import Button from "@ui/components/base/Button";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 import Paragraph from "../../base/Paragraph";
 
 function CoreButton() {

@@ -1,13 +1,13 @@
 import type { GameLoopPartState } from "@game/gameLoop/types";
 import { syncCachedCurrencies } from "@game/currencies/utils/sync";
 import {
-  syncCachedInfiniteModeLayers,
-  unlockInfiniteModeLayers,
-} from "@game/infiniteMode/utils/create";
-import { isInfiniteModeUnlocked } from "@game/infiniteMode/utils/is";
+  everEnteredInfiniteMode,
+  isInfiniteModeUnlocked,
+} from "@game/infiniteMode/utils/is";
+import { syncCachedInfiniteModeLayers } from "@game/infiniteMode/utils/sync";
+import { unlockInfiniteModeLayers } from "@game/infiniteMode/utils/unlock";
 import { syncCachedRepeatableUpgrades } from "@game/repeatableUpgrades/utils/sync";
 import { syncCachedResetLayers } from "@game/resetLayers/utils/sync";
-//import { getInfiniteModeLayerCountToRender } from "@game/features/infiniteMode/utils/get";
 
 export function gameLoopUpdateStates(state: GameLoopPartState) {
   const { mergedPlayer } = state;
@@ -18,6 +18,7 @@ export function gameLoopUpdateStates(state: GameLoopPartState) {
   syncCachedResetLayers(cachedPlayer);
 
   cachedPlayer.infiniteMode.unlocked = isInfiniteModeUnlocked(mergedPlayer);
+  cachedPlayer.infiniteMode.everEntered = everEnteredInfiniteMode(mergedPlayer);
 
   unlockInfiniteModeLayers(mergedPlayer.player);
   syncCachedInfiniteModeLayers(mergedPlayer);

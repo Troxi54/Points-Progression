@@ -2,7 +2,7 @@ import cn from "@core/utils/tailwind";
 import { isDimension } from "@game/dimensions/utils/compare";
 import { toggleSliph } from "@game/features/sliph/utils";
 import Button from "@ui/components/base/Button";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 import Paragraph from "../../base/Paragraph";
 
 function SliphToggle() {

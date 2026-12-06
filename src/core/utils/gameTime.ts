@@ -2,6 +2,7 @@ import type { MergedPlayer } from "@game/player/merged/types";
 import type { DecimalSource } from "break_eternity.js";
 import type Decimal from "break_eternity.js";
 import { calculateTicksForOfflineTime } from "@game/offline/utils/calculate";
+import { getCurrentTimeSlot } from "@game/offline/utils/get";
 import { getPlayerState } from "@game/player/store";
 import createDecimal from "./decimal";
 import { fixTime, getCurrentTime } from "./time";
@@ -27,24 +28,26 @@ export function getCurrentGameTime(
   mergedPlayer: MergedPlayer = getPlayerState().mergedPlayer,
   currentTime: number = getCurrentTime(),
 ): number {
-  const { player, cachedPlayer } = mergedPlayer;
+  const { cachedPlayer } = mergedPlayer;
   const {
     offlineProgressStartedDate,
     offlineProgressTicksCompleted,
     offlineProgressFullTime,
   } = cachedPlayer;
-  const { offlineOffset } = player;
+
+  const timeSlot = getCurrentTimeSlot(mergedPlayer);
+  const timeOffset = timeSlot?.timeOffset ?? 0;
 
   if (!cachedPlayer.offlineProgress || offlineProgressStartedDate == null)
-    return currentTime - offlineOffset;
+    return currentTime - timeOffset;
 
   if (!Number.isFinite(offlineProgressStartedDate)) {
-    return currentTime - offlineOffset;
+    return currentTime - timeOffset;
   }
 
   const ticksOnTrigger = calculateTicksForOfflineTime(offlineProgressFullTime);
   if (!Number.isFinite(ticksOnTrigger) || ticksOnTrigger <= 0) {
-    return currentTime - offlineOffset;
+    return currentTime - timeOffset;
   }
 
   const offlineProgress = (offlineProgressTicksCompleted ?? 0) / ticksOnTrigger;

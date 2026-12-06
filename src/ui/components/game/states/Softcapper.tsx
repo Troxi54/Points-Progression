@@ -6,7 +6,7 @@ import Container from "@ui/components/base/Container";
 import Heading from "@ui/components/base/Heading";
 import Paragraph from "@ui/components/base/Paragraph";
 import Pow from "@ui/components/base/Pow";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 
 function Softcapper() {
   const state = usePlayerFields(

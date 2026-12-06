@@ -1,9 +1,9 @@
 import Button from "@ui/components/base/Button";
 import InfoIcon from "@ui/components/base/icons/Info";
-import { useMenu } from "@ui/hooks/useMenu";
+import { getMenu } from "../store";
 
 const InfoButton = () => {
-  const { open, isOpen } = useMenu();
+  const { open, isOpen } = getMenu();
 
   return (
     <Button

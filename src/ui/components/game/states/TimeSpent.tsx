@@ -3,7 +3,7 @@ import { formatTime } from "@core/format/time";
 import { everPerformedResetLayers } from "@game/resetLayers/utils/selector";
 import Container from "@ui/components/base/Container";
 import Paragraph from "@ui/components/base/Paragraph";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 
 function TimeSpent() {
   const state = usePlayerFields(

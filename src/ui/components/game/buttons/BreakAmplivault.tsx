@@ -1,7 +1,7 @@
 import { breakAmplivault } from "@game/features/amplivault/utils";
 import Button from "@ui/components/base/Button";
 import Container from "@ui/components/base/Container";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 import Heading from "../../base/Heading";
 import Paragraph from "../../base/Paragraph";
 

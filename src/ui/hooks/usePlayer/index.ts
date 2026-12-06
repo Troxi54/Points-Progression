@@ -11,62 +11,13 @@ import type {
   UsePlayerFieldsOptions,
   UsePlayerOptions,
 } from "./types";
-import { isDecimal } from "@core/utils/decimal";
-import {
-  assignKey,
-  isObject,
-  mergeObjects,
-  objectKeys,
-} from "@core/utils/object";
+import { assignKey, mergeObjects } from "@core/utils/object";
 import { usePlayerStore } from "@game/player/store";
-import { useStoreWithEqualityFn } from "zustand/traditional";
+import { useStore } from "../useStore";
 
 const usePlayerDefaultOptions: UsePlayerOptions = {
   useFormat: false,
 };
-
-function storeComparer<T, O>(a: T, b: O): boolean {
-  const isAObject = isObject(a);
-  const isBObject = isObject(b);
-
-  if (!isAObject || !isBObject) {
-    return Object.is(a, b);
-  }
-
-  if (isDecimal(a) && isDecimal(b)) {
-    return a.equals(b);
-  }
-
-  const bothObjects = isAObject && isBObject;
-  if (bothObjects) {
-    const keysA = objectKeys(a);
-    const keysB = objectKeys(b);
-
-    if (keysA.length !== keysB.length) {
-      return false;
-    }
-
-    for (const keyA of keysA) {
-      if (!(keyA in b)) return false;
-
-      const valueA = a[keyA];
-      const valueB = b[keyA as unknown as keyof typeof b];
-
-      if (isDecimal(valueA) && isDecimal(valueB) && valueA.notEquals(valueB)) {
-        return false;
-      }
-
-      const bothValuesAreObjects = isObject(valueA) && isObject(valueB);
-      if (bothValuesAreObjects) continue;
-
-      if (!Object.is(valueA, valueB)) {
-        return false;
-      }
-    }
-  }
-
-  return true;
-}
 
 export function usePlayer<T>(
   selector: PlayerStoreSelectorGeneric<T>,
@@ -85,7 +36,7 @@ export function usePlayer<T>(
       : baseSelector;
   };
 
-  return useStoreWithEqualityFn(usePlayerStore, fullSelector, storeComparer);
+  return useStore(usePlayerStore, fullSelector);
 }
 
 export function usePlayerFields<

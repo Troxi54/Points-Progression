@@ -1,5 +1,5 @@
 import { getPlayerState } from "@game/player/store";
-import resetGame from "@main/resetGame";
+import { refreshGame } from "@main/update";
 import { loadPlayer } from "./load";
 
 export function importPlayer(str?: string) {
@@ -9,5 +9,5 @@ export function importPlayer(str?: string) {
   const { setPlayer } = getPlayerState();
   setPlayer(loaded);
 
-  resetGame();
+  refreshGame();
 }

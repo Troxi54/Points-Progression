@@ -11,6 +11,11 @@ import {
   getDefaultInfiniteModePlayerData,
   InfiniteModePlayerDataSchema,
 } from "@game/infiniteMode/playerData";
+import { TimeSlotIdSchema } from "@game/offline/ids";
+import {
+  getDefaultTimeSlotPlayerData,
+  TimeSlotPlayerDataSchema,
+} from "@game/offline/playerData";
 import { RepeatableUpgradeIdSchema } from "@game/repeatableUpgrades/ids";
 import { ResetLayerIdSchema } from "@game/resetLayers/ids";
 import {
@@ -20,9 +25,21 @@ import {
 import { UpgradeContainerIdSchema } from "@game/upgrades/ids";
 import { z } from "@zod/mini";
 
-export const PlayerSchema = z.object({
+export const PlayerBaseSchema = z.object({
   gameVersion: z.catch(GameVersionSchema, () =>
     copyObject(gameConfig.gameVersion),
+  ),
+
+  timeSlots: z.catch(
+    z.intersection(
+      z.partialRecord(TimeSlotIdSchema, TimeSlotPlayerDataSchema),
+      z.object({
+        main: TimeSlotPlayerDataSchema,
+      }),
+    ),
+    () => ({
+      main: getDefaultTimeSlotPlayerData(),
+    }),
   ),
 
   lastTick: z.catch(z.number(), () => getCurrentTime()),
@@ -91,7 +108,7 @@ export const PlayerSchema = z.object({
   madeNullithResets: DecimalWithDefaultSchema,
   reachedBreakAmplivault: z.catch(z.boolean(), false),
   amplivaultBroken: z.catch(z.boolean(), false),
-  nullionInput: z.catch(z.string(), ""),
+  nullionInput: z.catch(z.string(), "50%"),
   nullions: DecimalWithDefaultSchema,
   everEnteredSliph: z.catch(z.boolean(), false),
   dertoints: DecimalWithDefaultSchema,
@@ -124,13 +141,32 @@ export const PlayerSchema = z.object({
   beneflux: DecimalWithDefaultSchema,
 });
 
+export const PlayerSchema = z.pipe(
+  PlayerBaseSchema,
+  z.transform(
+    ({ lastTick, offlineOffset, unspentOfflineTime, timeSlots, ...player }) => {
+      return {
+        ...player,
+        timeSlots: {
+          ...timeSlots,
+          main: {
+            ...timeSlots.main,
+            lastTick,
+            timeOffset: offlineOffset,
+            unspentOfflineTime,
+          },
+        },
+      };
+    },
+  ),
+);
+
+export type PlayerBase = z.infer<typeof PlayerBaseSchema>;
+
 export type Player = z.infer<typeof PlayerSchema>;
 
 export function getDefaultPlayer(): Player {
   return PlayerSchema.parse({});
 }
 
-export const requiredPlayerProps = new Set<keyof Player>([
-  "gameVersion",
-  "lastTick",
-]);
+export const requiredPlayerProps = new Set<keyof Player>(["gameVersion"]);

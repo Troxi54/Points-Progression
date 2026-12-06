@@ -1,6 +1,7 @@
 import type { MergedPlayer } from "@game/player/merged/types";
 import { getInfiniteModeMainCurrency } from "@game/infiniteMode/currencies/utils/get";
 import { calculateInfiniteModeUpgradeCost } from "./calculate";
+import { getInfiniteModeUpgradeConfigs } from "./get";
 import { hasInfiniteModePreviousUpgrade, hasInfiniteModeUpgrade } from "./has";
 import { shouldInfiniteModeUpgradeSpendCurrency } from "./is";
 import { setInfiniteModeUpgrade } from "./set";
@@ -9,7 +10,7 @@ export function buyInfiniteModeUpgrade(
   mergedPlayer: MergedPlayer,
   layerIndex: number,
   upgradeNumber: number,
-) {
+): boolean | undefined {
   const { player } = mergedPlayer;
 
   const isPurchased = hasInfiniteModeUpgrade(player, layerIndex, upgradeNumber);
@@ -38,4 +39,19 @@ export function buyInfiniteModeUpgrade(
   }
 
   setInfiniteModeUpgrade(player, layerIndex, upgradeNumber, true);
+
+  return true;
+}
+
+export function buyAllInfiniteModeUpgradesOfLayer(
+  mergedPlayer: MergedPlayer,
+  layerIndex: number,
+) {
+  const configs = getInfiniteModeUpgradeConfigs(layerIndex);
+
+  for (const i of configs.keys()) {
+    const upgradeNumber = i + 1;
+
+    buyInfiniteModeUpgrade(mergedPlayer, layerIndex, upgradeNumber);
+  }
 }

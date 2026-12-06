@@ -20,3 +20,7 @@ export function setWithFill<T>(array: T[], index: number, value: T, fill: T) {
   }
   array[index] = value;
 }
+
+export function loopArray<T>(array: T[]): T[] {
+  return array.length > 0 ? [...array, array[0]] : array;
+}

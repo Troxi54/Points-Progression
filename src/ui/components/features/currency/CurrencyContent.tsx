@@ -3,9 +3,9 @@ import type { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
 import type Decimal from "break_eternity.js";
 import { isDecimal } from "@core/utils/decimal";
 import { mergeObjects, objectEntries } from "@core/utils/object";
-import { formatCurrencyNameEmptyless } from "@game/currencies/utils/format";
+import { formatCurrencyNameEmptylessPlural } from "@game/currencies/utils/format";
 import { getCurrencyConfig } from "@game/currencies/utils/get";
-import { usePlayer } from "@ui/hooks/usePlayer/main";
+import { usePlayer } from "@ui/hooks/usePlayer";
 import CurrencyDisplay, { CurrencyDisplayOptions } from "./CurrencyDisplay";
 
 export interface CurrencyComponentProps extends CurrencyDisplayOptions {
@@ -56,7 +56,7 @@ function CurrencyContent({
   );
 
   const { currencyValue, currencyGain, currencyPassiveGain } = state;
-  const currencyName = formatCurrencyNameEmptyless(currencyId);
+  const currencyName = formatCurrencyNameEmptylessPlural(currencyId);
 
   return (
     <CurrencyDisplay

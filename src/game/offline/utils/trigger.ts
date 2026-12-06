@@ -4,15 +4,20 @@ import { getCurrentTime } from "@core/utils/time";
 import { getPlayerState } from "@game/player/store";
 import offlineConfig from "../config";
 import { calculateTicksForOfflineTime } from "./calculate";
+import { getCurrentTimeSlot } from "./get";
 
 export function triggerOfflineProgress(): void {
   const currentTime = getCurrentTime();
 
-  const { player, cachedPlayer, setCachedPlayer } = getPlayerState();
+  const { player, cachedPlayer, mergedPlayer, setCachedPlayer } =
+    getPlayerState();
 
-  const { lastTick, unspentOfflineTime } = player;
+  const timeSlot = getCurrentTimeSlot(mergedPlayer);
+  if (!timeSlot) return;
 
-  let deltaTime = Math.max(currentTime - lastTick, 0);
+  const { lastTick, timeOffset, unspentOfflineTime } = timeSlot;
+
+  let deltaTime = Math.max(currentTime - timeSlot.lastTick, 0);
   if (!Number.isFinite(deltaTime) || deltaTime <= 0) return;
 
   if (!player.offlineProgressWorks) {
@@ -23,7 +28,7 @@ export function triggerOfflineProgress(): void {
     if (deltaTime < offlineConfig.minimumTime) return;
   }
 
-  let startedDate = lastTick - player.offlineOffset;
+  let startedDate = lastTick - timeOffset;
 
   if (unspentOfflineTime > 0) {
     deltaTime += unspentOfflineTime;
@@ -44,22 +49,26 @@ export function triggerOfflineProgress(): void {
 }
 
 export function skipOfflineProgress(): void {
-  const { cachedPlayer, setMergedPlayer } = getPlayerState();
+  const { setMergedPlayer } = getPlayerState();
 
-  const { offlineProgressFullTime, offlineProgressTicksCompleted } =
-    cachedPlayer;
-  const fullTime = safeNumber(offlineProgressFullTime);
+  setMergedPlayer((mergedPlayer) => {
+    const timeSlot = getCurrentTimeSlot(mergedPlayer);
+    if (!timeSlot) return;
 
-  const ticksOnTrigger = calculateTicksForOfflineTime(fullTime);
-  if (!Number.isFinite(ticksOnTrigger) || ticksOnTrigger <= 0) return;
+    const { cachedPlayer } = mergedPlayer;
+    const { offlineProgressFullTime, offlineProgressTicksCompleted } =
+      cachedPlayer;
+    const fullTime = safeNumber(offlineProgressFullTime);
 
-  const completedTicks = safeNumber(offlineProgressTicksCompleted);
-  const remainingProgress = 1 - completedTicks / ticksOnTrigger;
-  const remainingTime = Math.max(remainingProgress, 0) * fullTime;
+    const ticksOnTrigger = calculateTicksForOfflineTime(fullTime);
+    if (!Number.isFinite(ticksOnTrigger) || ticksOnTrigger <= 0) return;
 
-  setMergedPlayer(({ player, cachedPlayer }) => {
-    objectAssign(player, {
-      offlineOffset: player.offlineOffset + remainingTime,
+    const completedTicks = safeNumber(offlineProgressTicksCompleted);
+    const remainingProgress = 1 - completedTicks / ticksOnTrigger;
+    const remainingTime = Math.max(remainingProgress, 0) * fullTime;
+
+    objectAssign(timeSlot, {
+      timeOffset: timeSlot.timeOffset + remainingTime,
       unspentOfflineTime: 0,
     });
 
@@ -70,17 +79,30 @@ export function skipOfflineProgress(): void {
 export function handleVisibilityChangeOffline(): void {
   const currentTime = getCurrentTime();
 
-  const { player, setPlayer } = getPlayerState();
+  const { setMergedPlayer } = getPlayerState();
 
-  const { lastTick, offlineOffset, offlineProgressWorks } = player;
+  setMergedPlayer((mergedPlayer) => {
+    const { player } = mergedPlayer;
 
-  const deltaTime = Math.max(currentTime - lastTick, 0);
-  if (!Number.isFinite(deltaTime) || deltaTime <= 0) return;
+    if (player.offlineProgressWorks || document.hidden) return;
 
-  if (offlineProgressWorks || document.hidden) return;
+    const currentTimeSlot = getCurrentTimeSlot(mergedPlayer);
 
-  setPlayer({
-    lastTick: currentTime,
-    offlineOffset: offlineOffset + deltaTime,
+    if (!currentTimeSlot) return;
+
+    const { lastTick } = currentTimeSlot;
+
+    const deltaTime = Math.max(currentTime - lastTick, 0);
+
+    if (!deltaTime) return;
+
+    for (const slot of Object.values(player.timeSlots)) {
+      if (!slot) continue;
+
+      objectAssign(slot, {
+        lastTick: currentTime,
+        timeOffset: slot.timeOffset + deltaTime,
+      });
+    }
   });
 }

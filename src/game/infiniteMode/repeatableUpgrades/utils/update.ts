@@ -34,7 +34,7 @@ export function updateInfiniteModeCachedRepeatableUpgrade(
   const newRepeatableUpgrade: CachedRepeatableUpgrade = {
     cost,
     bulk,
-    effect: calculateInfiniteModeRepeatableUpgradeEffect(level),
+    effect: calculateInfiniteModeRepeatableUpgradeEffect(index, level),
     maxed: maxLevel ? level.greaterThanOrEqualTo(maxLevel) : false,
   };
 

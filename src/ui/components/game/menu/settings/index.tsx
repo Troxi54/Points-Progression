@@ -1,9 +1,9 @@
 import Button from "@ui/components/base/Button";
 import SettingsIcon from "@ui/components/base/icons/Settings";
-import { useMenu } from "@ui/hooks/useMenu";
+import { getMenu } from "../store";
 
 const SettingsButton = () => {
-  const { open, isOpen } = useMenu();
+  const { open, isOpen } = getMenu();
 
   return (
     <Button

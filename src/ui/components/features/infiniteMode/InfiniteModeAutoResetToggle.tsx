@@ -4,9 +4,9 @@ import { mergeObjects } from "@core/utils/object";
 import { capitalizeString } from "@core/utils/string";
 import { getPlayerState } from "@game/player/store";
 import { parseValueGetter } from "@game/player/utils";
-import { usePlayer } from "@ui/hooks/usePlayer/main";
+import { usePlayer } from "@ui/hooks/usePlayer";
 
-import { createInfiniteModeLayerName } from "@game/infiniteMode/utils/create";
+import { createInfiniteModeLayerName } from "@game/infiniteMode/utils/name";
 import AutoResetToggleDisplay, {
   AutoResetToggleDisplayOptions,
 } from "../autoResetToggle/AutoResetToggleDisplay";

@@ -50,7 +50,7 @@ const nullithUpgrades = createUpgradeContainerConfig({
     {
       id: "nullith_8",
       description:
-        "Unlocks Nexus and generates Nullions equal to 1% of your Nullith Reset generation",
+        "Unlocks Nexus and generates Nullions equal to 1% of your Nullith Reset generation. Also unlocks Infinite Mode (optional side content)",
       cost: "1e1250",
     },
     {

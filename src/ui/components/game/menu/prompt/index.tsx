@@ -3,13 +3,13 @@ import Heading from "@ui/components/base/Heading";
 import Input from "@ui/components/base/Input";
 import Paragraph from "@ui/components/base/Paragraph";
 import Stack from "@ui/components/base/Stack";
-import { useMenu } from "@ui/hooks/useMenu";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import Overlay from "../overlay";
 import { resolvePrompt, usePromptState } from "./service";
+import { getMenu } from "../store";
 
 function PromptRoot() {
-  const { open, close, isOpen } = useMenu();
+  const { open, close, isOpen } = getMenu();
 
   const config = usePromptState();
   const menuOpen = isOpen("prompt");

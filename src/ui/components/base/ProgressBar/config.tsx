@@ -1,4 +1,4 @@
-import type { AnimatedBarOptions } from "./types";
+import { AnimatedBarOptions } from ".";
 
 const progressBarConfig = {
   labelSeparator: <>&emsp;|&emsp;</>,
@@ -6,7 +6,7 @@ const progressBarConfig = {
     gradientStep: "200px",
     gradientAngle: "90deg",
     animationDuration: "2s",
-  } as AnimatedBarOptions,
+  } satisfies AnimatedBarOptions,
 };
 
 export default progressBarConfig;

@@ -25,7 +25,8 @@ const currencyGainFormulas: GainFormulaContainer = {
       return cachedPlayer.runEffect
         .multiply(cachedPlayer.bestPointsOfRunEffect)
         .multiply(cachedPlayer.tierEffect)
-        .multiply(cachedPlayer.bestVermytesPointsEffect);
+        .multiply(cachedPlayer.bestVermytesPointsEffect)
+        .multiply("1e1000");
     },
   },
   madeTierTimes: {

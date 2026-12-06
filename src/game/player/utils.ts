@@ -9,7 +9,7 @@ import type { MergedPlayer, PartialMergedPlayer } from "./merged/types";
 import type { Player } from "./schemas";
 import type { PlayerState } from "./store/types";
 import type { PartialPlayer, PlayerLike, ValueGetter } from "./types";
-import resetGame from "@main/resetGame";
+import { refreshGame } from "@main/update";
 import { getDefaultCachedPlayer } from "./cached/default";
 import { loadPlayerFromData } from "./persistence/load";
 import { getDefaultPlayer } from "./schemas";
@@ -26,7 +26,7 @@ export function resetPlayerData() {
 
 export function resetPlayerDataAndGame() {
   resetPlayerData();
-  resetGame();
+  refreshGame();
 }
 
 export function parsePlayerLike<T extends PlayerLike>(

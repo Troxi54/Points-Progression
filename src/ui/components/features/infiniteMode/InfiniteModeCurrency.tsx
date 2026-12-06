@@ -1,13 +1,24 @@
 import type { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
 import { mergeObjects } from "@core/utils/object";
-import { usePlayer } from "@ui/hooks/usePlayer/main";
+import { usePlayer } from "@ui/hooks/usePlayer";
 import CurrencyDisplay, {
   CurrencyDisplayOptions,
 } from "../currency/CurrencyDisplay";
-import { createInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/create";
 import Paragraph from "@ui/components/base/Paragraph";
 import Container from "@ui/components/base/Container";
-import { capitalizeString } from "@core/utils/string";
+import {
+  formatInfiniteModeCurrencyName,
+  formatInfiniteModeCurrencyNamePlural,
+} from "@game/infiniteMode/currencies/utils/format";
+import { formatEffectSingular } from "@core/format/effect";
+import { createColorGradient } from "@core/utils/color";
+import {
+  createInfiniteModeCurrencyBackgroundColors,
+  createInfiniteModeCurrencyColors,
+  createInfiniteModeCurrencyEffectColors,
+} from "@game/infiniteMode/currencies/utils/color";
+import cn from "@core/utils/tailwind";
+import { CSSProperties } from "react";
 
 export interface CurrencyComponentProps extends CurrencyDisplayOptions {
   index: number;
@@ -45,10 +56,22 @@ function InfiniteModeCurrency({
   );
 
   const { currencyValue, currencyGain, currencyPassiveGain } = state;
-  const currencyName = capitalizeString(createInfiniteModeCurrencyName(index));
+  const currencyName = formatInfiniteModeCurrencyNamePlural(index);
+
+  const notFirstLayer = index > 0;
 
   return (
-    <Container>
+    <Container
+      style={
+        notFirstLayer
+          ? {
+              backgroundImage: createColorGradient(
+                createInfiniteModeCurrencyBackgroundColors(index),
+              ),
+            }
+          : {}
+      }
+    >
       <Paragraph>
         <CurrencyDisplay
           name={currencyName}
@@ -56,6 +79,33 @@ function InfiniteModeCurrency({
           gain={currencyGain}
           passiveGain={currencyPassiveGain}
           passiveGainWorks
+          mainTextClassName={cn(
+            notFirstLayer &&
+              "text-gradient [background-image:var(--main-text)]",
+          )}
+          effectClassName="text-gradient [background-image:var(--effect)]"
+          style={
+            notFirstLayer
+              ? ({
+                  "--main-text": createColorGradient(
+                    createInfiniteModeCurrencyColors(index),
+                  ),
+                  "--effect": createColorGradient(
+                    createInfiniteModeCurrencyEffectColors(index),
+                  ),
+                } as CSSProperties)
+              : {}
+          }
+          effectNodes={[
+            {
+              node: () =>
+                formatEffectSingular(
+                  state.currencyEffect,
+                  formatInfiniteModeCurrencyName(index - 1),
+                ),
+              works: index > 0,
+            },
+          ]}
           {...props}
         />
       </Paragraph>

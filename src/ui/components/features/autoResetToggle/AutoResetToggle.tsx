@@ -11,7 +11,7 @@ import {
 } from "@game/resetLayers/utils/get";
 import { getResetLayerPlayerSelection } from "@game/resetLayers/utils/selector";
 import { toggleResetLayerAuto } from "@game/resetLayers/utils/set";
-import { usePlayer } from "@ui/hooks/usePlayer/main";
+import { usePlayer } from "@ui/hooks/usePlayer";
 import AutoResetToggleDisplay, {
   AutoResetToggleDisplayOptions,
 } from "./AutoResetToggleDisplay";

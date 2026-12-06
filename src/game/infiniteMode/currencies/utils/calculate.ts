@@ -1,6 +1,11 @@
 import type { MergedPlayer } from "@game/player/merged/types";
 import createDecimal from "@core/utils/decimal";
+import { infiniteModeRepeatableUpgradesConfig } from "@game/infiniteMode/repeatableUpgrades/config";
 import { calculateInfiniteModeRepeatableUpgradeEffect } from "@game/infiniteMode/repeatableUpgrades/utils/calculate";
+import {
+  createInfiniteModeRepeatableUpgradeLossCoefficient,
+  createInfiniteModeRepeatableUpgradeScaling,
+} from "@game/infiniteMode/repeatableUpgrades/utils/gameplay";
 import { calculateInfiniteModeResetLayerBestRunEffect } from "@game/infiniteMode/resetLayers/utils/calculate";
 import Decimal from "break_eternity.js";
 
@@ -8,24 +13,37 @@ export function calculateInfiniteModeCurrencyGain(
   { player }: MergedPlayer,
   index: number,
 ) {
-  const layer = player.infiniteMode.layers[index];
+  const { layers } = player.infiniteMode;
+  const layer = layers[index];
 
   const repeatableUpgradeLvl = layer.repeatableUpgradeLvl;
 
+  const repeatableUpgradeMultiplier =
+    calculateInfiniteModeRepeatableUpgradeEffect(index, repeatableUpgradeLvl);
+
   let bestRunMultiplier = createDecimal(1);
   if (index === 0) {
-    player.infiniteMode.layers.forEach((layer) => {
+    layers.forEach((layer, i) => {
       const effect = calculateInfiniteModeResetLayerBestRunEffect(
         layer.bestRun,
+        i,
       );
 
       bestRunMultiplier = bestRunMultiplier.multiply(effect);
     });
   }
 
-  return calculateInfiniteModeRepeatableUpgradeEffect(
-    repeatableUpgradeLvl,
-  ).multiply(bestRunMultiplier);
+  const nextLayer = index + 1;
+  const nextCurrency = layers[nextLayer]?.currency;
+
+  const currencyMultiplier = nextCurrency
+    ? calculateInfiniteModeCurrencyEffect(index + 1, nextCurrency)
+    : createDecimal(1);
+
+  return currencyMultiplier
+    .multiply(repeatableUpgradeMultiplier)
+    .multiply(bestRunMultiplier)
+    .multiply(1e200);
 }
 
 export function calculateInfiniteModeCurrencyEffect(
@@ -33,5 +51,24 @@ export function calculateInfiniteModeCurrencyEffect(
   value: Decimal,
 ) {
   if (index === 0) return createDecimal(1);
-  return Decimal.pow(2, value.log10().max(0).plus(1));
+
+  const lossCoefficient =
+    createInfiniteModeRepeatableUpgradeLossCoefficient(index);
+
+  const scaling = createInfiniteModeRepeatableUpgradeScaling(index);
+
+  const mainLossCoefficient =
+    infiniteModeRepeatableUpgradesConfig.mainRepeatableUpgradeLossCoefficient;
+
+  const mainScaling =
+    infiniteModeRepeatableUpgradesConfig.mainRepeatableUpgradeScaling;
+
+  const mainGrowthPower = createDecimal(mainScaling)
+    .log(mainLossCoefficient)
+    .plus(1);
+  const growthPower = scaling.log(lossCoefficient).plus(1);
+
+  const effectPower = mainGrowthPower.divide(growthPower);
+
+  return Decimal.pow(2, value.max(0).plus(1).log10()).pow(effectPower);
 }

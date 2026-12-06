@@ -10,7 +10,7 @@ import XPState from "@ui/components/game/states/XP";
 import AutoLevelButton from "@ui/components/game/toggles/AutoLevelButton";
 import LevelUpgrades from "@ui/components/game/upgrades/LevelUpgrades";
 import LevelUpgrades2 from "@ui/components/game/upgrades/LevelUpgrades2";
-import { usePlayer } from "@ui/hooks/usePlayer/main";
+import { usePlayer } from "@ui/hooks/usePlayer";
 
 function SliphDimensionLayer2() {
   const state = usePlayer((state) => {

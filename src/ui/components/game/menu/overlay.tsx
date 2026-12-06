@@ -4,9 +4,10 @@ import type { MenuId } from "./types";
 import cn from "@core/utils/tailwind";
 import Container from "@ui/components/base/Container";
 import Stack from "@ui/components/base/Stack";
-import { useMenu } from "@ui/hooks/useMenu";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { getMenu } from "./store";
+import { useMenu } from "@ui/hooks/useMenu";
 
 const TRANSITION_TIME = 150;
 
@@ -37,7 +38,11 @@ function Overlay({
     player: ["menuBackgroundBlur"],
   });
 
-  const { close, stack, isOpen, isTop } = useMenu();
+  const { stack } = useMenu((state) => ({
+    stack: state.stack,
+  }));
+
+  const { close, isOpen, isTop } = getMenu();
   const [shouldRender, setShouldRender] = useState(false);
   const [visible, setVisible] = useState(false);
   const overlayRef = useRef<HTMLDivElement | null>(null);

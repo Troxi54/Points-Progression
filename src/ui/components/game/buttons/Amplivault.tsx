@@ -9,7 +9,7 @@ import { toggleAmplivault } from "@game/features/amplivault/utils";
 import { hasNexusLevelSelection } from "@game/features/nexus/utils/selector";
 import Button from "@ui/components/base/Button";
 import Container from "@ui/components/base/Container";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 import Paragraph from "../../base/Paragraph";
 import NexusSign from "../../features/NexusSign";
 

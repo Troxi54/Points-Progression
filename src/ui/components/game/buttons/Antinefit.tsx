@@ -3,7 +3,7 @@ import { toggleAntinefit } from "@game/features/antinefit/utils";
 import Button from "@ui/components/base/Button";
 import Container from "@ui/components/base/Container";
 import Paragraph from "@ui/components/base/Paragraph";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 
 function Antinefit() {
   const { enteredAntinefit } = usePlayerFields({

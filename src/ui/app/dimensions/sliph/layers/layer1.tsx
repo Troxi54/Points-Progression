@@ -9,7 +9,7 @@ import SliphTimeSpent from "@ui/components/game/states/SliphTimeSpent";
 import AutoMallirtButton from "@ui/components/game/toggles/AutoMallirtButton";
 import DertointUpgrades from "@ui/components/game/upgrades/DertointUpgrades";
 import MallirtUpgrades from "@ui/components/game/upgrades/MallirtUpgrades";
-import { usePlayerFields } from "@ui/hooks/usePlayer/main";
+import { usePlayerFields } from "@ui/hooks/usePlayer";
 
 function SliphDimensionLayer1() {
   const state = usePlayerFields(

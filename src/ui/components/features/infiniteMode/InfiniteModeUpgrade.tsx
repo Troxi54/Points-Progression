@@ -1,6 +1,6 @@
 import { getPlayerState } from "@game/player/store";
 import { parseValueGetter } from "@game/player/utils";
-import { usePlayer } from "@ui/hooks/usePlayer/main";
+import { usePlayer } from "@ui/hooks/usePlayer";
 import UpgradeDisplay, {
   UpgradeDisplayOptions,
 } from "../upgrade/UpgradeDisplay";
@@ -12,7 +12,7 @@ import {
   hasInfiniteModePreviousUpgrade,
   hasInfiniteModeUpgrade,
 } from "@game/infiniteMode/upgrades/utils/has";
-import { formatInfiniteModeLayerName } from "@game/infiniteMode/utils/create";
+import { formatInfiniteModeLayerName } from "@game/infiniteMode/utils/name";
 import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
 import { infiniteModeEverPerformed } from "@game/infiniteMode/resetLayers/utils/get";
 
@@ -67,11 +67,8 @@ function InfiniteModeUpgrade({ layerIndex, upgradeNumber, ...props }: Props) {
   const { purchased, canBuy, hasPreviousUpgrade } = state;
 
   const name = `${formatInfiniteModeLayerName(layerIndex)} Upgrade ${upgradeNumber}`;
-  const description = parseValueGetter(
-    config.description,
-    mergedPlayer,
-    layerIndex,
-  );
+  const description =
+    parseValueGetter(config.description, mergedPlayer, layerIndex) ?? "";
 
   const currencyName = formatInfiniteModeCurrencyName(0);
 

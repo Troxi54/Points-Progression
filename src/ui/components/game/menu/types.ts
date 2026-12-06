@@ -1,3 +1,5 @@
+import type { InfoMenuPageId } from "./info/pages/types";
+
 export type MenuId =
   | "offline"
   | "prompt"
@@ -6,7 +8,7 @@ export type MenuId =
   | "settings/import"
   | "settings/export";
 
-export interface MenuContextValue {
+export interface MenuStore {
   stack: MenuId[];
   open: (menu: MenuId) => void;
   close: (menu: MenuId) => void;
@@ -15,4 +17,6 @@ export interface MenuContextValue {
   closeAll: () => void;
   closeAllExcept: (menu: MenuId) => void;
   openExclusive: (menu: MenuId) => void;
+  infoMenuPage: InfoMenuPageId;
+  setInfoMenuPage: (page: InfoMenuPageId) => void;
 }

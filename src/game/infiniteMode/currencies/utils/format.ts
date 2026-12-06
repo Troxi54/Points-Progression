@@ -2,7 +2,7 @@ import { capitalizeString } from "@core/utils/string";
 import {
   createInfiniteModeCurrencyName,
   createInfiniteModeCurrencyNamePlural,
-} from "./create";
+} from "./name";
 
 export function formatInfiniteModeCurrencyNameEmptyless(index: number) {
   return capitalizeString(createInfiniteModeCurrencyName(index));

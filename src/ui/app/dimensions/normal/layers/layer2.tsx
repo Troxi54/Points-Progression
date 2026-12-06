@@ -8,7 +8,7 @@ import Ampliflux from "@ui/components/game/states/Ampliflux";
 import AutoTierButton from "@ui/components/game/toggles/AutoTierButton";
 import TierUpgrades from "@ui/components/game/upgrades/TierUpgrades";
 import TierUpgrades2 from "@ui/components/game/upgrades/TierUpgrades2";
-import { usePlayer } from "@ui/hooks/usePlayer/main";
+import { usePlayer } from "@ui/hooks/usePlayer";
 
 function NormalDimensionLayer2() {
   const state = usePlayer((state) => {

@@ -1,15 +1,27 @@
 import { getPlayerState } from "@game/player/store";
-import { usePlayer } from "@ui/hooks/usePlayer/main";
+import { usePlayer } from "@ui/hooks/usePlayer";
 
-import { calculateInfiniteModeResetLayerGoal } from "@game/infiniteMode/resetLayers/utils/calculate";
+import {
+  calculateInfiniteModeResetLayerBestRunLimit,
+  calculateInfiniteModeResetLayerGoal,
+} from "@game/infiniteMode/resetLayers/utils/calculate";
 import { getInfiniteModeMainCurrency } from "@game/infiniteMode/currencies/utils/get";
 import { shouldInfiniteModeResetLayerProgressBarLock } from "@game/infiniteMode/resetLayers/utils/is";
 import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
 import ResetLayerDisplay, {
   ResetLayerDisplayOptions,
 } from "../resetLayer/ResetLayerDisplay";
-import { formatBestRunTime } from "@core/format/time";
+import { formatBestRunTime, formatTime } from "@core/format/time";
 import { formatEffect } from "@core/format/effect";
+import { CSSProperties } from "react";
+import {
+  createInfiniteModeResetLayerColors,
+  createInfiniteModeResetLayerGradientAngle,
+} from "@game/infiniteMode/resetLayers/utils/style";
+import { createColorGradient } from "@core/utils/color";
+import { loopArray } from "@core/utils/array";
+import { infiniteModeConfig } from "@game/infiniteMode/config";
+import { createInfiniteModeEffectColors } from "@game/infiniteMode/utils/color";
 
 interface Props extends ResetLayerDisplayOptions {
   index: number;
@@ -22,16 +34,23 @@ function InfiniteModeResetLayer({ index, ...props }: Props) {
         mergedPlayer: { player, cachedPlayer },
       } = state;
 
-      const playerLayer = player.infiniteMode.layers[index];
+      const layers = player.infiniteMode.layers;
+
+      const playerLayer = layers[index];
       const cachedLayer = cachedPlayer.infiniteMode.layers[index];
+      const highestIndex = cachedPlayer.infiniteMode.highestResetLayerIndex;
 
       return {
+        bestRun: playerLayer.bestRun,
+        bestRunEffect: cachedLayer.bestRunEffect,
+        currentRun: cachedLayer.resetLayer.duration,
         stableProgressBars: player.stableProgressBars,
         currencyValue: getInfiniteModeMainCurrency(player),
         currencyPassiveGain:
           cachedPlayer.infiniteMode.layers[0].currency.passiveGain,
         everPerformed: playerLayer.resetLayer.everPerformed,
         resetsPerSecond: cachedLayer.resetLayer.resetsPerSecond,
+        notLastLayer: index < highestIndex,
       };
     },
     { useFormat: true },
@@ -48,6 +67,11 @@ function InfiniteModeResetLayer({ index, ...props }: Props) {
 
   const goal = calculateInfiniteModeResetLayerGoal(index);
 
+  const colors = createInfiniteModeResetLayerColors(index);
+  const gradient = createColorGradient(loopArray(colors));
+
+  const bestRunLimit = calculateInfiniteModeResetLayerBestRunLimit();
+
   return (
     <ResetLayerDisplay
       currencyValue={state.currencyValue}
@@ -56,6 +80,14 @@ function InfiniteModeResetLayer({ index, ...props }: Props) {
       everPerformed={state.everPerformed}
       goal={goal}
       isLocked={isLocked}
+      progressFillClassName="[background-image:var(--fill-background)]"
+      animatedBarOptions={{
+        gradientStep: "500px",
+        gradientAngle: `${createInfiniteModeResetLayerGradientAngle(index)}deg`,
+      }}
+      style={{ "--fill-background": gradient } as CSSProperties}
+      mode="animated"
+      glow={index >= infiniteModeConfig.glowFromLayer}
       labelParts={({ player, cachedPlayer }) => {
         const bestRun = player.infiniteMode.layers[index].bestRun;
         const bestRunEffect =
@@ -63,11 +95,25 @@ function InfiniteModeResetLayer({ index, ...props }: Props) {
 
         return [
           <>
-            Best run: {formatBestRunTime(bestRun)} {" - "}
-            <span>
+            Best run: {formatBestRunTime(bestRun)}{" "}
+            {bestRun && bestRun.lessThanOrEqualTo(bestRunLimit) && (
+              <span>(limit)</span>
+            )}{" "}
+            {"- "}
+            <span
+              className="text-gradient"
+              style={{
+                backgroundImage: createColorGradient(
+                  createInfiniteModeEffectColors(index),
+                ),
+              }}
+            >
               Effect:{" "}
               {formatEffect(bestRunEffect, formatInfiniteModeCurrencyName(0))}
             </span>
+            {state.notLastLayer && state.currentRun != null && (
+              <>, Current run: {formatTime(state.currentRun)}</>
+            )}
           </>,
         ];
       }}

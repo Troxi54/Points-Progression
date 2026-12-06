@@ -1,14 +1,25 @@
 import Container from "@ui/components/base/Container";
 import Stack from "@ui/components/base/Stack";
 import UnderlineButton from "@ui/components/base/UnderlineButton";
-import { useState } from "react";
 import Overlay from "../overlay";
 import menuInfoPages from "./pages/data";
+import { usePlayer } from "@ui/hooks/usePlayer";
+import { objectEntries } from "@core/utils/object";
+import { useMenu } from "@ui/hooks/useMenu";
+import { getMenu } from "../store";
 
 const InfoMenu = () => {
-  const [currentPage, setCurrentPage] = useState(0);
+  usePlayer(({ mergedPlayer }) => ({
+    infiniteModeUnlocked: mergedPlayer.cachedPlayer.infiniteMode.unlocked,
+  }));
 
-  const CurrentContent = menuInfoPages[currentPage].content;
+  const { infoMenuPage } = useMenu((state) => ({
+    infoMenuPage: state.infoMenuPage,
+  }));
+
+  const { setInfoMenuPage } = getMenu();
+
+  const CurrentContent = menuInfoPages[infoMenuPage].content;
 
   return (
     <Overlay
@@ -20,27 +31,31 @@ const InfoMenu = () => {
           role="tablist"
           className="bg-tab-container-bg absolute top-0 -translate-y-110/100 items-center gap-[0.75em] rounded-[0.5em] p-[0.4em]"
         >
-          {menuInfoPages.map((page, index) => (
-            <UnderlineButton
-              role="tab"
-              aria-selected={currentPage === index}
-              aria-controls={`tabpanel-${index}`}
-              variant="tab"
-              size="xl"
-              active={currentPage === index}
-              className={page.buttonClassName}
-              onClick={() => setCurrentPage(index)}
-              key={index}
-              tabIndex={currentPage === index ? 0 : -1}
-            >
-              {page.buttonContent}
-            </UnderlineButton>
-          ))}
+          {objectEntries(menuInfoPages).map(([id, page]) => {
+            const isCurrentPage = infoMenuPage === id;
+
+            return (
+              <UnderlineButton
+                role="tab"
+                aria-selected={isCurrentPage}
+                aria-controls={`tabpanel-${infoMenuPage}`}
+                variant="tab"
+                size="xl"
+                active={isCurrentPage}
+                className={page.buttonClassName}
+                onClick={() => setInfoMenuPage(id)}
+                key={id}
+                tabIndex={isCurrentPage ? 0 : -1}
+              >
+                {page.buttonContent}
+              </UnderlineButton>
+            );
+          })}
         </Container>
       }
     >
       <Container
-        id={`tabpanel-${currentPage}`}
+        id={`tabpanel-${infoMenuPage}`}
         role="tabpanel"
         className="min-h-full"
       >

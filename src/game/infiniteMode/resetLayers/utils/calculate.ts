@@ -3,11 +3,17 @@ import createDecimal from "@core/utils/decimal";
 import Decimal from "break_eternity.js";
 
 export function calculateInfiniteModeResetLayerGoal(index: number) {
-  return Decimal.multiply(10000, Decimal.pow(1e9, index));
+  const preset = [10000, 1e13, 1e30];
+
+  if (index < preset.length) return createDecimal(preset[index]);
+
+  return createDecimal(preset.at(-1)!).multiply(
+    Decimal.pow(1e15, index - preset.length + 1),
+  );
 }
 
 export function calculateInfiniteModeResetLayerBestRunLimit() {
-  return 10;
+  return createDecimal(10);
 }
 
 export function calculateInfiniteModeResetLayerBestRun(
@@ -30,6 +36,7 @@ export function calculateInfiniteModeResetLayerBestRun(
 
 export function calculateInfiniteModeResetLayerBestRunEffect(
   bestRun: Decimal | null,
+  index: number,
 ) {
   if (
     bestRun === null ||
@@ -39,15 +46,20 @@ export function calculateInfiniteModeResetLayerBestRunEffect(
   )
     return createDecimal(1);
 
+  //const base = Decimal.multiply(2, Decimal.pow(1.24, Math.max(index, 0)));
+
   const bestRunLimit = calculateInfiniteModeResetLayerBestRunLimit();
 
-  const GROWTH_POINT = createDecimal(7.2e6);
+  const growthPoint = createDecimal(60000).multiply(Decimal.pow(3, index));
 
-  return Decimal.plus(1, GROWTH_POINT.log(bestRun.max(bestRunLimit)))
-    .min(2)
-    .times(
-      bestRun.lessThanOrEqualTo(GROWTH_POINT)
-        ? Decimal.pow(5, GROWTH_POINT.log10().minus(bestRun.log10()))
-        : 1,
-    );
+  return createDecimal(2).multiply(
+    Decimal.plus(1, growthPoint.log(bestRun.max(bestRunLimit)))
+      .min(2)
+      .pow(3.25)
+      .times(
+        bestRun.lessThanOrEqualTo(growthPoint)
+          ? Decimal.pow(5, growthPoint.log10().minus(bestRun.log10()))
+          : 1,
+      ),
+  );
 }
