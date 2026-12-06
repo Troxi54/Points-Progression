@@ -145,15 +145,18 @@ export const PlayerSchema = z.pipe(
   PlayerBaseSchema,
   z.transform(
     ({ lastTick, offlineOffset, unspentOfflineTime, timeSlots, ...player }) => {
+      const mainSlot = timeSlots.main;
+
       return {
         ...player,
         timeSlots: {
           ...timeSlots,
           main: {
-            ...timeSlots.main,
-            lastTick,
-            timeOffset: offlineOffset,
-            unspentOfflineTime,
+            ...mainSlot,
+            lastTick: lastTick ?? mainSlot.lastTick,
+            timeOffset: offlineOffset ?? mainSlot.timeOffset,
+            unspentOfflineTime:
+              unspentOfflineTime ?? mainSlot.unspentOfflineTime,
           },
         },
       };

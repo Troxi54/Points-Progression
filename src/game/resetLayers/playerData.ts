@@ -14,7 +14,7 @@ export const ResetLayerPlayerDataSchema = z.pipe(
   z.transform(({ resetsPerSecond, ...resetLayer }) => ({
     ...resetLayer,
     offlineResetsPerSecond:
-      resetLayer.offlineResetsPerSecond ?? resetsPerSecond,
+      resetsPerSecond ?? resetLayer.offlineResetsPerSecond,
   })),
 );
 

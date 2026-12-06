@@ -79,7 +79,6 @@ export default function gameLoopPostTick(state: GameLoopPartState) {
   }
 
   timeSlot.lastTick = currentTime;
-
   cachedPlayer.lastTickSession = currentTime;
 
   if (canAutoSave(mergedPlayer, currentTime)) {
