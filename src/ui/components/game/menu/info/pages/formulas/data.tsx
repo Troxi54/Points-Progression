@@ -59,7 +59,7 @@ const menuInfoFormulaContainer: MenuInfoFormulaContainer = [
           <Min
             values={[
               <>
-                1 {symbols.plus} <Log base={"2 hours"}>{bestRun}</Log>
+                1 {symbols.plus} <Log base={bestRun}>{"2 hours"}</Log>
               </>,
               2,
             ]}
