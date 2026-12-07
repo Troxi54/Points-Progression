@@ -18,7 +18,7 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@radix-ui/react-slot": "1.5.1",
+    "@radix-ui/react-slot": "1.5.2",
     "@zod/mini": "4.6.7",
     "break_eternity.js": "2.2.2",
     "class-variance-authority": "0.7.1",
