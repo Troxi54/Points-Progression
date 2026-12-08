@@ -7,17 +7,25 @@ import resetUpgrades from "./containers/reset";
 import tierUpgrades from "./containers/tier";
 import vermyrosUpgrades from "./containers/vermyros";
 import xagyrosUpgrades from "./containers/xagyros";
-import { createUpgradesKeptByUpgrades } from "./utils/create";
+import {
+  createUpgradeContainersById,
+  createUpgradesKeptByUpgrades,
+} from "./utils/create";
 
-export const upgrades: UpgradeContainersConfig = {
-  reset: resetUpgrades,
-  tier: tierUpgrades,
-  vermyros: vermyrosUpgrades,
-  nullith: nullithUpgrades,
-  dertoint: dertointUpgrades,
-  mallirt: mallirtUpgrades,
-  level: levelUpgrades,
-  xagyros: xagyrosUpgrades,
-};
+export const upgradeContainers: UpgradeContainersConfig = [
+  resetUpgrades,
+  tierUpgrades,
+  vermyrosUpgrades,
+  nullithUpgrades,
+  dertointUpgrades,
+  mallirtUpgrades,
+  levelUpgrades,
+  xagyrosUpgrades,
+];
 
-export const upgradesKeptByUpgrades = createUpgradesKeptByUpgrades(upgrades);
+export const upgradeContainersById =
+  createUpgradeContainersById(upgradeContainers);
+
+export const upgradesKeptByUpgrades = createUpgradesKeptByUpgrades(
+  upgradeContainersById,
+);

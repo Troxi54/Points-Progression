@@ -13,7 +13,7 @@ export type UpgradeId<
   N extends number = number,
 > = `${C}_${N}`;
 
-export type KeptUpgrades = Partial<
+export type UpgradeTargets = Partial<
   Record<UpgradeContainerId, readonly number[] | "all">
 >;
 
@@ -37,7 +37,7 @@ export interface UpgradeConfig {
   currency?: CurrencyId;
   spendCurrency?: BooleanGetter;
   forceShow?: BooleanGetter;
-  keeps?: KeptUpgrades | null;
+  keeps?: UpgradeTargets | null;
 }
 
 export interface BuiltUpgradeConfig extends UpgradeConfig {
@@ -56,7 +56,9 @@ export interface UpgradeContainerConfig {
   upgrades: UpgradeConfig[];
 }
 
-export type UpgradeContainersConfig = Record<
+export type UpgradeContainersConfig = UpgradeContainerConfig[];
+
+export type UpgradeContainersConfigById = Record<
   UpgradeContainerId,
   UpgradeContainerConfig
 >;
@@ -76,3 +78,14 @@ export type UpgradesFlags<T extends UpgradeCollection> = {
       : never
   ]: boolean;
 };
+
+export interface UpgradeAutomationRule {
+  condition: BooleanGetter;
+  upgrades: UpgradeTargets;
+}
+
+export type UpgradeAutomationRules = UpgradeAutomationRule[];
+
+export type UpgradeAutomationConditions = Partial<
+  Record<UpgradeId, BooleanGetter[]>
+>;

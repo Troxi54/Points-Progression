@@ -5,7 +5,7 @@ import type {
   UpgradeContainerConfig,
 } from "@game/upgrades/types";
 import type { UpgradeContainerId } from "../ids";
-import { upgrades } from "../data";
+import { upgradeContainersById } from "../data";
 
 export function getUpgradeCurrency(
   upgradeConfig: UpgradeConfig,
@@ -33,7 +33,7 @@ export function getUpgradeContainerResetsBy(
 }
 
 export function getUpgradeContainerConfig(id: UpgradeContainerId) {
-  return upgrades[id];
+  return upgradeContainersById[id];
 }
 
 export function getUpgradeConfig(

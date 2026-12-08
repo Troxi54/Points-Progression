@@ -94,7 +94,7 @@ export function hasOneOfUpgradesById(
   if (!player) return false;
 
   for (const id of upgrades) {
-    if (hasUpgradeById(playerLike, id)) {
+    if (hasUpgradeById(player, id)) {
       return true;
     }
   }

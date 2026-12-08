@@ -6,13 +6,13 @@ const nullithUpgrades = createUpgradeContainerConfig({
     {
       id: "nullith_1",
       description:
-        "Prevents Reset, Tier, and Vermyros upgrades, and Core Upgrade from spending anything",
+        "Automates Reset and Tier upgrades, prevents Reset, Tier, and Vermyros upgrades, and Core Upgrade from spending anything",
       cost: 49674,
     },
     {
       id: "nullith_2",
       description:
-        "Prevents converting Energy into Cores from resetting Energy Reactors and keeps all Reset, Tier, and 1-4 Vermyros upgrades",
+        "Prevents converting Energy into Cores from resetting Energy Reactors, automates Vermyros upgrades, and keeps all Reset, Tier, and 1-4 Vermyros upgrades",
       cost: "7.438e323",
       keeps: { reset: "all", tier: "all", vermyros: [1, 2, 3, 4] },
     },

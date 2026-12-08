@@ -1,11 +1,20 @@
 import type {
   BuiltUpgradeContainerConfig,
+  UpgradeAutomationConditions,
+  UpgradeAutomationRules,
   UpgradeContainerConfig,
   UpgradeContainersConfig,
+  UpgradeContainersConfigById,
   UpgradeId,
 } from "@game/upgrades/types";
 import createDecimal from "@core/utils/decimal";
-import { objectEntries, objectKeys } from "@core/utils/object";
+import {
+  objectEntries,
+  objectFromEntries,
+  objectKeys,
+} from "@core/utils/object";
+import { upgradeContainersById } from "../data";
+import { createUpgradeId } from "./id";
 
 export function createUpgradeContainerConfig(
   upgradeContainer: UpgradeContainerConfig,
@@ -16,8 +25,16 @@ export function createUpgradeContainerConfig(
   return upgradeContainer as BuiltUpgradeContainerConfig;
 }
 
+export function createUpgradeContainersById(
+  upgradeContainers: UpgradeContainersConfig,
+) {
+  return objectFromEntries(
+    upgradeContainers.map((container) => [container.id, container]),
+  );
+}
+
 export function createUpgradesKeptByUpgrades(
-  upgrades: UpgradeContainersConfig,
+  upgrades: UpgradeContainersConfigById,
 ) {
   const result: Partial<Record<UpgradeId, UpgradeId[]>> = {};
 
@@ -56,4 +73,29 @@ export function createUpgradesKeptByUpgrades(
   }
 
   return result;
+}
+
+export function createUpgradeAutomationConditions(
+  rules: UpgradeAutomationRules,
+): UpgradeAutomationConditions {
+  const conditions: UpgradeAutomationConditions = {};
+
+  for (const { condition, upgrades } of rules) {
+    for (const [containerId, upgradeIds] of objectEntries(upgrades)) {
+      if (!upgradeIds) continue;
+
+      const container = upgradeContainersById[containerId];
+
+      const ids =
+        upgradeIds === "all"
+          ? container.upgrades.map(({ id }) => id)
+          : upgradeIds.map((number) => createUpgradeId(containerId, number));
+
+      for (const id of ids) {
+        (conditions[id] ??= []).push(condition);
+      }
+    }
+  }
+
+  return conditions;
 }
