@@ -51,7 +51,8 @@ const nullithResetLayer = defineResetLayer<"normal">({
     objectAssign(player, {
       madeNullithResets: player.madeNullithResets.plus(nullithResetGain),
       reachedBreakAmplivault:
-        player.reachedBreakAmplivault || player.enteredAmplivault,
+        player.reachedBreakAmplivault ||
+        sourceMergedPlayer.player.enteredAmplivault,
     });
   },
   usesResetsCurrency: true,
