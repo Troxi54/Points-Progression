@@ -109,6 +109,8 @@ function Upgrade({ containerConfig, config, upgradeNumber, ...props }: Props) {
     config,
   );
 
+  const forceShowValue = config.forceShow ?? containerConfig.forceShow ?? false;
+
   return (
     <UpgradeDisplay
       name={name}
@@ -118,7 +120,7 @@ function Upgrade({ containerConfig, config, upgradeNumber, ...props }: Props) {
       purchased={purchased}
       canBuy={state.canBuy}
       hasPreviousUpgrade={previousUpgrade}
-      forceShow={config.forceShow}
+      forceShow={forceShowValue}
       onClick={buy}
       {...props}
     />
