@@ -7,6 +7,8 @@ import { usePlayer } from "@ui/hooks/usePlayer";
 import { objectEntries } from "@core/utils/object";
 import { useMenu } from "@ui/hooks/useMenu";
 import { getMenu } from "../store";
+import { parseValueGetter } from "@game/player/utils";
+import { getPlayerState } from "@game/player/store";
 
 const InfoMenu = () => {
   usePlayer(({ mergedPlayer }) => ({
@@ -21,6 +23,8 @@ const InfoMenu = () => {
 
   const CurrentContent = menuInfoPages[infoMenuPage].content;
 
+  const { mergedPlayer } = getPlayerState();
+
   return (
     <Overlay
       menuId="info"
@@ -32,6 +36,12 @@ const InfoMenu = () => {
           className="bg-tab-container-bg absolute top-0 -translate-y-110/100 items-center gap-[0.75em] rounded-[0.5em] p-[0.4em]"
         >
           {objectEntries(menuInfoPages).map(([id, page]) => {
+            const condition =
+              page.condition === undefined
+                ? true
+                : parseValueGetter(page.condition, mergedPlayer);
+            if (!condition) return null;
+
             const isCurrentPage = infoMenuPage === id;
 
             return (
