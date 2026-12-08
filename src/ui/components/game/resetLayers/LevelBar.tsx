@@ -7,6 +7,10 @@ function LevelBar() {
     <ResetLayer
       resetLayerId="level"
       progressFillClassName="bg-level-bar"
+      playerSelector={({ mergedPlayer: { cachedPlayer } }) => ({
+        level: cachedPlayer.level,
+        levelEffect: cachedPlayer.levelDertointEffect,
+      })}
       labelParts={({ cachedPlayer }) => {
         return [
           <>

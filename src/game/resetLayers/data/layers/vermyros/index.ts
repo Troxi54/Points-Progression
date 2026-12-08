@@ -1,7 +1,6 @@
 import createDecimal from "@core/utils/decimal";
-import { mergeObjects, objectAssign } from "@core/utils/object";
+import { objectAssign } from "@core/utils/object";
 import { calculateCurrencyGain } from "@game/currencies/utils/calculate";
-import { hasNexusLevelSelection } from "@game/features/nexus/utils/selector";
 import formulas from "@game/formulas/data";
 import { getRepeatableUpgradeLevel } from "@game/repeatableUpgrades/utils/get";
 import { defineResetLayer } from "@game/resetLayers/utils/create";
@@ -11,14 +10,6 @@ import { hasUpgradeById } from "@game/upgrades/utils/has";
 
 const vermyrosResetLayer = defineResetLayer<"normal">({
   id: "vermyros",
-  playerSelector: ({ mergedPlayer: { player, cachedPlayer } }) =>
-    mergeObjects(
-      {
-        bestVermytes: player.bestVermytes,
-        bestVermytesEffect: cachedPlayer.bestVermytesEffect,
-      },
-      hasNexusLevelSelection(player, 7, "7"),
-    ),
   goal: createDecimal(1e84),
   reset: ({ player }, defaultMergedPlayer) => {
     const defaultPlayer = defaultMergedPlayer.player;

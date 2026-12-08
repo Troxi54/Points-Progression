@@ -3,7 +3,6 @@ import type { CurrencyId } from "@game/currencies/types";
 import type { DimensionId } from "@game/dimensions/ids";
 import type { MergedPlayer } from "@game/player/merged/types";
 import type { BooleanGetter } from "@game/player/types";
-import type { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
 import type Decimal from "break_eternity.js";
 import type { CachedResetLayer } from "./cachedData";
 import type { ResetLayerId, ResetLayerIds } from "./ids";
@@ -13,7 +12,6 @@ export interface ResetLayerConfig<T extends DimensionId = DimensionId> {
   id: ResetLayerIds[T];
   goal: Decimal;
   currency: CurrencyId;
-  playerSelector: PlayerSelectorFn | null;
   reset: (
     mergedPlayer: MergedPlayer,
     defaultMergedPlayer: MergedPlayer,

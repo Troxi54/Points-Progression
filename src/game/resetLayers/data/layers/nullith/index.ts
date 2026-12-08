@@ -1,6 +1,5 @@
 import { objectAssign } from "@core/utils/object";
 import { calculateCurrencyGain } from "@game/currencies/utils/calculate";
-import { getCurrencyEffectOn } from "@game/currencies/utils/get";
 import { getRepeatableUpgradeLevel } from "@game/repeatableUpgrades/utils/get";
 import { defineResetLayer } from "@game/resetLayers/utils/create";
 import { setResetLayerPlayerData } from "@game/resetLayers/utils/set";
@@ -10,24 +9,6 @@ import Decimal from "break_eternity.js";
 const nullithResetLayer = defineResetLayer<"normal">({
   id: "nullith",
   goal: Decimal.pow(2, 1024),
-  playerSelector: ({ mergedPlayer: { player, cachedPlayer } }) => ({
-    madeNullithResets: player.madeNullithResets,
-    nullithResetsPointEffect: getCurrencyEffectOn(
-      cachedPlayer,
-      "madeNullithResets",
-      "points",
-    ),
-    nullithResetsVermyteEffect: getCurrencyEffectOn(
-      cachedPlayer,
-      "madeNullithResets",
-      "vermytes",
-    ),
-    nullithResetsEnergyEffect: getCurrencyEffectOn(
-      cachedPlayer,
-      "madeNullithResets",
-      "energy",
-    ),
-  }),
   reset: ({ player }, defaultMergedPlayer) => {
     const defaultPlayer = defaultMergedPlayer.player;
 

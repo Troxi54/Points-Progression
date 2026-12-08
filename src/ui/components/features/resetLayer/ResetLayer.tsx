@@ -13,12 +13,14 @@ import ResetLayerDisplay, {
   ResetLayerDisplayOptions,
 } from "./ResetLayerDisplay";
 import { shouldResetLayerProgressBarLock } from "@game/resetLayers/utils/is";
+import { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
 
 interface Props extends ResetLayerDisplayOptions {
   resetLayerId: ResetLayerId;
+  playerSelector?: PlayerSelectorFn;
 }
 
-function ResetLayer({ resetLayerId, ...props }: Props) {
+function ResetLayer({ resetLayerId, playerSelector, ...props }: Props) {
   const resetLayerData = getResetLayerConfig(resetLayerId);
   const { currency, goal } = resetLayerData;
 
@@ -45,7 +47,7 @@ function ResetLayer({ resetLayerId, ...props }: Props) {
         everPerformed,
       };
 
-      const additionalSelection = resetLayerData.playerSelector?.(state);
+      const additionalSelection = playerSelector?.(state);
 
       const fullSelection = mergeObjects(basicSelection, additionalSelection);
 

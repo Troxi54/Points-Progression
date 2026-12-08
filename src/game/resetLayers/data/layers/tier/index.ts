@@ -1,32 +1,13 @@
 import createDecimal from "@core/utils/decimal";
-import { mergeObjects, objectAssign } from "@core/utils/object";
+import { objectAssign } from "@core/utils/object";
 import { calculateCurrencyGain } from "@game/currencies/utils/calculate";
-import { getCurrencyEffectOn } from "@game/currencies/utils/get";
-import { hasNexusLevelSelection } from "@game/features/nexus/utils/selector";
 import formulas from "@game/formulas/data";
 import { defineResetLayer } from "@game/resetLayers/utils/create";
 import { setResetLayerPlayerData } from "@game/resetLayers/utils/set";
 import { hasUpgradeById } from "@game/upgrades/utils/has";
-import { hasUpgradeSelectionById } from "@game/upgrades/utils/selector";
 
 const tierResetLayer = defineResetLayer<"normal">({
   id: "tier",
-  playerSelector: ({ mergedPlayer: { player, cachedPlayer } }) =>
-    mergeObjects(
-      {
-        tier: player.tier,
-        madeTierTimes: player.madeTierTimes,
-        tierRequirement: cachedPlayer.tierRequirement,
-        tierEffect: cachedPlayer.tierEffect,
-        tierTimesEffect: getCurrencyEffectOn(
-          cachedPlayer,
-          "madeTierTimes",
-          "points",
-        ),
-        ...hasUpgradeSelectionById(player, "vermyros_2"),
-      },
-      hasNexusLevelSelection(player, 4, "4"),
-    ),
   goal: createDecimal(1e25),
   canPerform: (mergedPlayer) => {
     const { player } = mergedPlayer;

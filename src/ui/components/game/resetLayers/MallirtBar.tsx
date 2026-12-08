@@ -1,4 +1,5 @@
 import { formatCurrencyEffect } from "@game/currencies/utils/format";
+import { getCurrencyEffectOn } from "@game/currencies/utils/get";
 import { hasUpgradeById } from "@game/upgrades/utils/has";
 import { hasUpgradeSelectionById } from "@game/upgrades/utils/selector";
 import CurrencyContent from "@ui/components/features/currency/CurrencyContent";
@@ -9,6 +10,14 @@ function MallirtBar() {
     <ResetLayer
       resetLayerId="mallirt"
       progressFillClassName="bg-mallirt-bar"
+      playerSelector={({ mergedPlayer: { player, cachedPlayer } }) => ({
+        mallirtTotalDertoints: player.mallirtTotalDertoints,
+        mallirtTotalDertointsEffect: getCurrencyEffectOn(
+          cachedPlayer,
+          "mallirtTotalDertoints",
+          "dertoints",
+        ),
+      })}
       labelParts={() => {
         return [
           <CurrencyContent
