@@ -42,8 +42,7 @@ export function calculateInfiniteModeCurrencyGain(
 
   return currencyMultiplier
     .multiply(repeatableUpgradeMultiplier)
-    .multiply(bestRunMultiplier)
-    .multiply(100);
+    .multiply(bestRunMultiplier);
 }
 
 export function calculateInfiniteModeCurrencyEffect(
