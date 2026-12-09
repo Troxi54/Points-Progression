@@ -42,9 +42,9 @@ export const PlayerBaseSchema = z.object({
     }),
   ),
 
-  lastTick: z.catch(z.number(), () => getCurrentTime()),
-  offlineOffset: z.catch(z.number(), 0),
-  unspentOfflineTime: z.catch(z.number(), 0),
+  lastTick: z.optional(z.catch(z.number(), () => getCurrentTime())),
+  offlineOffset: z.optional(z.catch(z.number(), 0)),
+  unspentOfflineTime: z.optional(z.catch(z.number(), 0)),
 
   hideBoughtUpgrades: z.catch(z.boolean(), false),
   stableProgressBars: z.catch(z.boolean(), true),
