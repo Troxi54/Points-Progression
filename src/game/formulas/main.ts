@@ -17,7 +17,7 @@ import layerFormulas from "./layers";
 
 const mainFormulas = {
   getGlobalMultiplier() {
-    return createDecimal(100);
+    return createDecimal(1000);
   },
   getDimensionMultiplier(mergedPlayer: MergedPlayer, dimensionId: DimensionId) {
     return createDecimal(+shouldDimensionWork(mergedPlayer, dimensionId));

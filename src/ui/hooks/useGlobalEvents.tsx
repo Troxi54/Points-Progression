@@ -1,4 +1,4 @@
-import { handleVisibilityChangeOffline } from "@game/offline/utils/trigger";
+import { markVisibilityChangeOfflinePending } from "@game/offline/utils/trigger";
 import { savePlayer } from "@game/player/persistence/save";
 import { getPlayerState } from "@game/player/store";
 import { useEffect } from "react";
@@ -14,7 +14,7 @@ function useGlobalEvents(): void {
     }
 
     function handleVisibilityChange() {
-      handleVisibilityChangeOffline();
+      markVisibilityChangeOfflinePending();
     }
 
     window.addEventListener("beforeunload", handleBeforeUnload);

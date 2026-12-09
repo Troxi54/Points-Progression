@@ -1,3 +1,4 @@
+import { handlePendingVisibilityChangeOffline } from "@game/offline/utils/trigger";
 import { getPlayerState } from "@game/player/store";
 import { updateGameState } from "@main/update";
 import gameLoopActions from "./parts/actions";
@@ -8,6 +9,8 @@ import { createGameLoopPartState } from "./utils/create";
 
 export default function gameLoopTick() {
   updateGameState();
+
+  handlePendingVisibilityChangeOffline();
 
   const { setMergedPlayer } = getPlayerState();
 

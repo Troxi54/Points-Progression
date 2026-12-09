@@ -76,6 +76,19 @@ export function skipOfflineProgress(): void {
   });
 }
 
+let visibilityChangeOfflinePending = false;
+
+export function markVisibilityChangeOfflinePending(): void {
+  visibilityChangeOfflinePending = true;
+}
+
+export function handlePendingVisibilityChangeOffline(): void {
+  if (!visibilityChangeOfflinePending) return;
+
+  visibilityChangeOfflinePending = false;
+  handleVisibilityChangeOffline();
+}
+
 export function handleVisibilityChangeOffline(): void {
   const currentTime = getCurrentTime();
 
@@ -93,7 +106,7 @@ export function handleVisibilityChangeOffline(): void {
     const { lastTick } = currentTimeSlot;
 
     const deltaTime = Math.max(currentTime - lastTick, 0);
-
+    console.log(deltaTime, currentTime, lastTick);
     if (!deltaTime) return;
 
     for (const slot of Object.values(player.timeSlots)) {
