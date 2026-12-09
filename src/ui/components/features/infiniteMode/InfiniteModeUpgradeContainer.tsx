@@ -1,8 +1,9 @@
-import InfiniteModeUpgrade from "./InfiniteModeUpgrade";
-import UpgradeContainerDisplay, {
+import type {
   UpgradeContainerDisplayProps,
 } from "../upgrade/UpgradeContainerDisplay";
 import { getInfiniteModeUpgradeConfigs } from "@game/infiniteMode/upgrades/utils/get";
+import UpgradeContainerDisplay from "../upgrade/UpgradeContainerDisplay";
+import InfiniteModeUpgrade from "./InfiniteModeUpgrade";
 
 interface Props extends UpgradeContainerDisplayProps {
   layerIndex: number;

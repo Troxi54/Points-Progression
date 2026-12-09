@@ -1,15 +1,16 @@
 import type { BooleanGetter } from "@game/player/types";
 import type { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
-import { mergeObjects } from "@core/utils/object";
-import { capitalizeString } from "@core/utils/string";
-import { getPlayerState } from "@game/player/store";
-import { parseValueGetter } from "@game/player/utils";
-import { usePlayer } from "@ui/hooks/usePlayer";
-
-import { createInfiniteModeLayerName } from "@game/infiniteMode/utils/name";
-import AutoResetToggleDisplay, {
+import type {
   AutoResetToggleDisplayOptions,
 } from "../autoResetToggle/AutoResetToggleDisplay";
+import { mergeObjects } from "@core/utils/object";
+import { capitalizeString } from "@core/utils/string";
+import { createInfiniteModeLayerName } from "@game/infiniteMode/utils/name";
+import { getPlayerState } from "@game/player/store";
+
+import { parseValueGetter } from "@game/player/utils";
+import { usePlayer } from "@ui/hooks/usePlayer";
+import AutoResetToggleDisplay from "../autoResetToggle/AutoResetToggleDisplay";
 
 interface Props extends Omit<AutoResetToggleDisplayOptions, "name"> {
   index: number;

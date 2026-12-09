@@ -1,13 +1,14 @@
+import type { BooleanGetter } from "@game/player/types";
+import type { ButtonProps } from "@ui/components/base/Button";
+import type { DecimalSource } from "break_eternity.js";
 import { formatNumber } from "@core/format/number";
 import { formatWithPlural } from "@core/format/plural";
 import cn from "@core/utils/tailwind";
 import { getPlayerState } from "@game/player/store";
 import { parseValueGetter } from "@game/player/utils";
-import Button, { ButtonProps } from "@ui/components/base/Button";
+import Button from "@ui/components/base/Button";
 import Paragraph from "@ui/components/base/Paragraph";
 import StatusText from "@ui/components/base/StatusText";
-import { DecimalSource } from "break_eternity.js";
-import { BooleanGetter } from "@game/player/types";
 
 interface UpgradeDisplayData {
   name: string;

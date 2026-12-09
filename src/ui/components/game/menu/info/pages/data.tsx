@@ -1,10 +1,10 @@
 import type { InfoMenuPageContainer } from "./types";
+import InfiniteModeIcon from "@ui/components/base/icons/InfiniteMode";
 import StarIcon from "@ui/components/base/icons/Star";
 import MenuInfoFormulaPage from "./formulas";
+import MenuInfoInfiniteModePage from "./infiniteMode";
 import MenuInfoMainPage from "./main";
 import MenuInfoNotationPage from "./notation";
-import InfiniteModeIcon from "@ui/components/base/icons/InfiniteMode";
-import MenuInfoInfiniteModePage from "./infiniteMode";
 
 const menuInfoPages: InfoMenuPageContainer = {
   main: {

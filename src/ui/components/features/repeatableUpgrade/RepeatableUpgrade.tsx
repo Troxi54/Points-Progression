@@ -1,5 +1,9 @@
 import type { RepeatableUpgradeId } from "@game/repeatableUpgrades/ids";
 import type { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
+import type {
+  RepeatableUpgradeDisplayOptions,
+} from "./RepeatableUpgradeDisplay";
+import { formatWithPlural } from "@core/format/plural";
 import { mergeObjects } from "@core/utils/object";
 import { formatCurrencyName } from "@game/currencies/utils/format";
 import { hasCurrencyName } from "@game/currencies/utils/has";
@@ -12,10 +16,7 @@ import {
   getRepeatableUpgradeLevelSelection,
 } from "@game/repeatableUpgrades/utils/selector";
 import { usePlayer } from "@ui/hooks/usePlayer";
-import RepeatableUpgradeDisplay, {
-  RepeatableUpgradeDisplayOptions,
-} from "./RepeatableUpgradeDisplay";
-import { formatWithPlural } from "@core/format/plural";
+import RepeatableUpgradeDisplay from "./RepeatableUpgradeDisplay";
 
 interface Props<
   T extends RepeatableUpgradeId,

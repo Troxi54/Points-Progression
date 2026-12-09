@@ -1,8 +1,9 @@
 import type { UpgradeContainerConfig } from "@game/upgrades/types";
-import Upgrade from "./Upgrade";
-import UpgradeContainerDisplay, {
+import type {
   UpgradeContainerDisplayProps,
 } from "./UpgradeContainerDisplay";
+import Upgrade from "./Upgrade";
+import UpgradeContainerDisplay from "./UpgradeContainerDisplay";
 
 interface Props extends UpgradeContainerDisplayProps {
   upgradeContainer: UpgradeContainerConfig;

@@ -1,4 +1,7 @@
 import type { ValueGetter } from "@game/player/types";
+import type {
+  ProgressBarOptions,
+} from "@ui/components/base/ProgressBar";
 import type Decimal from "break_eternity.js";
 import type { ReactNode } from "react";
 import { formatWithPlural } from "@core/format/plural";
@@ -7,19 +10,17 @@ import { calculateTimeForRequirement } from "@core/utils/gameTime";
 import { calculateProgress } from "@core/utils/progress";
 import { getPlayerState } from "@game/player/store";
 import { parseValueGetter } from "@game/player/utils";
-import ProgressBar, {
-  ProgressBarOptions,
-} from "@ui/components/base/ProgressBar";
+import ProgressBar from "@ui/components/base/ProgressBar";
 import progressBarConfig from "@ui/components/base/ProgressBar/config";
 
-type ResetLayerDisplayData = {
+interface ResetLayerDisplayData {
   currencyValue: Decimal;
   currencyPassiveGain: Decimal;
   currencyName: string;
   goal: Decimal;
   everPerformed: boolean;
   isLocked: boolean;
-};
+}
 
 export interface ResetLayerDisplayOptions extends Omit<
   ProgressBarOptions,

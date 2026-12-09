@@ -20,7 +20,7 @@ function InfiniteModeTimeSpent() {
   const shouldShortNameRender = state.highestResetLayerIndex > 0;
 
   let shortName: string | null = null;
-  let color: string | undefined = undefined;
+  let color: string | undefined;
 
   if (shouldShortNameRender) {
     shortName = createInfiniteModeLayerShortName(state.highestResetLayerIndex);

@@ -19,10 +19,10 @@ export function permuteIndex(
 
     for (let round = 0; round < 6; round++) {
       let hash =
-        (right ^ normalizedSeed ^ Math.imul(round + 1, 0x9e3779b9)) >>> 0;
+        (right ^ normalizedSeed ^ Math.imul(round + 1, 0x9E3779B9)) >>> 0;
 
-      hash = Math.imul(hash ^ (hash >>> 16), 0x7feb352d) >>> 0;
-      hash = Math.imul(hash ^ (hash >>> 15), 0x846ca68b) >>> 0;
+      hash = Math.imul(hash ^ (hash >>> 16), 0x7FEB352D) >>> 0;
+      hash = Math.imul(hash ^ (hash >>> 15), 0x846CA68B) >>> 0;
       hash = (hash ^ (hash >>> 16)) >>> 0;
 
       const nextLeft = right;

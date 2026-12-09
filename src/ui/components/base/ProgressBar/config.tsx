@@ -1,4 +1,4 @@
-import { AnimatedBarOptions } from ".";
+import type { AnimatedBarOptions } from ".";
 
 const progressBarConfig = {
   labelSeparator: <>&emsp;|&emsp;</>,

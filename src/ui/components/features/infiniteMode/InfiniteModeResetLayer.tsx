@@ -1,27 +1,28 @@
-import { getPlayerState } from "@game/player/store";
-import { usePlayer } from "@ui/hooks/usePlayer";
+import type { CSSProperties } from "react";
+import type {
+  ResetLayerDisplayOptions,
+} from "../resetLayer/ResetLayerDisplay";
 
+import { formatEffect } from "@core/format/effect";
+import { formatBestRunTime, formatTime } from "@core/format/time";
+import { loopArray } from "@core/utils/array";
+import { createColorGradient } from "@core/utils/color";
+import { infiniteModeConfig } from "@game/infiniteMode/config";
+import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
+import { getInfiniteModeMainCurrency } from "@game/infiniteMode/currencies/utils/get";
 import {
   calculateInfiniteModeResetLayerBestRunLimit,
   calculateInfiniteModeResetLayerGoal,
 } from "@game/infiniteMode/resetLayers/utils/calculate";
-import { getInfiniteModeMainCurrency } from "@game/infiniteMode/currencies/utils/get";
 import { shouldInfiniteModeResetLayerProgressBarLock } from "@game/infiniteMode/resetLayers/utils/is";
-import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
-import ResetLayerDisplay, {
-  ResetLayerDisplayOptions,
-} from "../resetLayer/ResetLayerDisplay";
-import { formatBestRunTime, formatTime } from "@core/format/time";
-import { formatEffect } from "@core/format/effect";
-import { CSSProperties } from "react";
 import {
   createInfiniteModeResetLayerColors,
   createInfiniteModeResetLayerGradientAngle,
 } from "@game/infiniteMode/resetLayers/utils/style";
-import { createColorGradient } from "@core/utils/color";
-import { loopArray } from "@core/utils/array";
-import { infiniteModeConfig } from "@game/infiniteMode/config";
 import { createInfiniteModeEffectColors } from "@game/infiniteMode/utils/color";
+import { getPlayerState } from "@game/player/store";
+import { usePlayer } from "@ui/hooks/usePlayer";
+import ResetLayerDisplay from "../resetLayer/ResetLayerDisplay";
 
 interface Props extends ResetLayerDisplayOptions {
   index: number;

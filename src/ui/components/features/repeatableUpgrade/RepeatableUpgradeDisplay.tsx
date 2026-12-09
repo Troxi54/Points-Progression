@@ -2,14 +2,15 @@ import type { ClassName } from "@core/types/react";
 import type { ValueGetter } from "@game/player/types";
 import type Decimal from "break_eternity.js";
 import type { ReactNode } from "react";
+import type { ButtonProps } from "../../base/Button";
 import { formatEffect } from "@core/format/effect";
 import { integerFormat } from "@core/format/number";
+import { isFunction } from "@core/utils/function";
 import cn from "@core/utils/tailwind";
 import { getPlayerState } from "@game/player/store";
 import { parseValueGetter } from "@game/player/utils";
-import Button, { ButtonProps } from "../../base/Button";
+import Button from "../../base/Button";
 import Text from "../../base/Text";
-import { isFunction } from "@core/utils/function";
 
 interface RepeatableUpgradeDisplayData {
   upgradeName: string;

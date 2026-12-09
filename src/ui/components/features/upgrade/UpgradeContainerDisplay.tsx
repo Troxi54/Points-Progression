@@ -1,5 +1,6 @@
+import type { ContainerProps } from "../../base/Container";
 import cn from "@core/utils/tailwind";
-import Container, { ContainerProps } from "../../base/Container";
+import Container from "../../base/Container";
 
 export type UpgradeContainerDisplayProps = ContainerProps;
 

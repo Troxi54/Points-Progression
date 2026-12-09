@@ -1,24 +1,25 @@
 import type { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
-import { mergeObjects } from "@core/utils/object";
-import { usePlayer } from "@ui/hooks/usePlayer";
-import CurrencyDisplay, {
+import type { CSSProperties } from "react";
+import type {
   CurrencyDisplayOptions,
 } from "../currency/CurrencyDisplay";
-import Paragraph from "@ui/components/base/Paragraph";
-import Container from "@ui/components/base/Container";
-import {
-  formatInfiniteModeCurrencyName,
-  formatInfiniteModeCurrencyNamePlural,
-} from "@game/infiniteMode/currencies/utils/format";
 import { formatEffectSingular } from "@core/format/effect";
 import { createColorGradient } from "@core/utils/color";
+import { mergeObjects } from "@core/utils/object";
+import cn from "@core/utils/tailwind";
 import {
   createInfiniteModeCurrencyBackgroundColors,
   createInfiniteModeCurrencyColors,
   createInfiniteModeCurrencyEffectColors,
 } from "@game/infiniteMode/currencies/utils/color";
-import cn from "@core/utils/tailwind";
-import { CSSProperties } from "react";
+import {
+  formatInfiniteModeCurrencyName,
+  formatInfiniteModeCurrencyNamePlural,
+} from "@game/infiniteMode/currencies/utils/format";
+import Container from "@ui/components/base/Container";
+import Paragraph from "@ui/components/base/Paragraph";
+import { usePlayer } from "@ui/hooks/usePlayer";
+import CurrencyDisplay from "../currency/CurrencyDisplay";
 
 export interface CurrencyComponentProps extends CurrencyDisplayOptions {
   index: number;
@@ -37,7 +38,7 @@ function InfiniteModeCurrency({
 
       const effect = cachedCurrencyData?.effect;
 
-      let currencySelection = {
+      const currencySelection = {
         currencyValue:
           state.mergedPlayer.player.infiniteMode.layers[index].currency,
         currencyGain: cachedCurrencyData?.gain,

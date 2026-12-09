@@ -1,10 +1,11 @@
 import type { ClassName } from "@core/types/react";
 import type { CSSProperties, ReactNode } from "react";
+import type { ContainerProps } from "../Container";
 import { clamp } from "@core/utils/number";
 import { mergeObjects } from "@core/utils/object";
 import cn from "@core/utils/tailwind";
 import { Fragment } from "react";
-import Container, { ContainerProps } from "../Container";
+import Container from "../Container";
 import Paragraph from "../Paragraph";
 import progressBarConfig from "./config";
 

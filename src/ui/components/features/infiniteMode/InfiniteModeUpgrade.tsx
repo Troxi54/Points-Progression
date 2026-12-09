@@ -1,20 +1,21 @@
-import { getPlayerState } from "@game/player/store";
-import { parseValueGetter } from "@game/player/utils";
-import { usePlayer } from "@ui/hooks/usePlayer";
-import UpgradeDisplay, {
+import type {
   UpgradeDisplayOptions,
 } from "../upgrade/UpgradeDisplay";
-import { buyInfiniteModeUpgrade } from "@game/infiniteMode/upgrades/utils/buy";
-import { getInfiniteModeUpgradeConfig } from "@game/infiniteMode/upgrades/utils/get";
+import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
 import { getInfiniteModeMainCurrency } from "@game/infiniteMode/currencies/utils/get";
+import { infiniteModeEverPerformed } from "@game/infiniteMode/resetLayers/utils/get";
+import { buyInfiniteModeUpgrade } from "@game/infiniteMode/upgrades/utils/buy";
 import { calculateInfiniteModeUpgradeCost } from "@game/infiniteMode/upgrades/utils/calculate";
+import { getInfiniteModeUpgradeConfig } from "@game/infiniteMode/upgrades/utils/get";
 import {
   hasInfiniteModePreviousUpgrade,
   hasInfiniteModeUpgrade,
 } from "@game/infiniteMode/upgrades/utils/has";
 import { formatInfiniteModeLayerName } from "@game/infiniteMode/utils/name";
-import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
-import { infiniteModeEverPerformed } from "@game/infiniteMode/resetLayers/utils/get";
+import { getPlayerState } from "@game/player/store";
+import { parseValueGetter } from "@game/player/utils";
+import { usePlayer } from "@ui/hooks/usePlayer";
+import UpgradeDisplay from "../upgrade/UpgradeDisplay";
 
 interface Props extends UpgradeDisplayOptions {
   layerIndex: number;

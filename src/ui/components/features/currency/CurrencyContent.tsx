@@ -1,12 +1,13 @@
 import type { CurrencyId } from "@game/currencies/types";
 import type { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
 import type Decimal from "break_eternity.js";
+import type { CurrencyDisplayOptions } from "./CurrencyDisplay";
 import { isDecimal } from "@core/utils/decimal";
 import { mergeObjects, objectEntries } from "@core/utils/object";
 import { formatCurrencyNameEmptylessPlural } from "@game/currencies/utils/format";
 import { getCurrencyConfig } from "@game/currencies/utils/get";
 import { usePlayer } from "@ui/hooks/usePlayer";
-import CurrencyDisplay, { CurrencyDisplayOptions } from "./CurrencyDisplay";
+import CurrencyDisplay from "./CurrencyDisplay";
 
 export interface CurrencyComponentProps extends CurrencyDisplayOptions {
   currencyId: CurrencyId;

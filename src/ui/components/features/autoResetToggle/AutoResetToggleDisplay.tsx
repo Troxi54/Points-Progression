@@ -1,14 +1,15 @@
 import type { ValueGetter } from "@game/player/types";
+import type { ButtonProps } from "@ui/components/base/Button";
 import type { ReactNode } from "react";
 import { getPlayerState } from "@game/player/store";
 import { parseValueGetter } from "@game/player/utils";
-import Button, { ButtonProps } from "@ui/components/base/Button";
+import Button from "@ui/components/base/Button";
 import Paragraph from "@ui/components/base/Paragraph";
 import StatusText from "@ui/components/base/StatusText";
 
-type AutoResetToggleDisplayData = {
+interface AutoResetToggleDisplayData {
   autoEnabled: boolean;
-};
+}
 
 export interface AutoResetToggleDisplayOptions extends ButtonProps {
   name: string;

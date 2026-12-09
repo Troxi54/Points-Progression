@@ -1,25 +1,26 @@
 import type { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
-import { mergeObjects } from "@core/utils/object";
-import { getPlayerState } from "@game/player/store";
-import { usePlayer } from "@ui/hooks/usePlayer";
-
-import { formatInfiniteModeRepeatableUpgradeName } from "@game/infiniteMode/repeatableUpgrades/utils/create";
-import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
-import { buyInfiniteModeRepeatableUpgradeMax } from "@game/infiniteMode/repeatableUpgrades/utils/buy";
-import RepeatableUpgradeDisplay, {
+import type { CSSProperties } from "react";
+import type {
   RepeatableUpgradeDisplayOptions,
 } from "../repeatableUpgrade/RepeatableUpgradeDisplay";
+import { formatEffectSingular } from "@core/format/effect";
+
 import { formatNumber } from "@core/format/number";
 import { createColorGradient } from "@core/utils/color";
+import { mergeObjects } from "@core/utils/object";
+import cn from "@core/utils/tailwind";
+import { createInfiniteModeCurrencyColors } from "@game/infiniteMode/currencies/utils/color";
+import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
+import { buyInfiniteModeRepeatableUpgradeMax } from "@game/infiniteMode/repeatableUpgrades/utils/buy";
 import {
   createInfiniteModeRepeatableUpgradeColors,
   createInfiniteModeRepeatableUpgradeEffectColors,
   deriveInfiniteModeRepeatableUpgradeHoverColor,
 } from "@game/infiniteMode/repeatableUpgrades/utils/color";
-import { createInfiniteModeCurrencyColors } from "@game/infiniteMode/currencies/utils/color";
-import { CSSProperties } from "react";
-import { formatEffectSingular } from "@core/format/effect";
-import cn from "@core/utils/tailwind";
+import { formatInfiniteModeRepeatableUpgradeName } from "@game/infiniteMode/repeatableUpgrades/utils/create";
+import { getPlayerState } from "@game/player/store";
+import { usePlayer } from "@ui/hooks/usePlayer";
+import RepeatableUpgradeDisplay from "../repeatableUpgrade/RepeatableUpgradeDisplay";
 
 interface Props extends RepeatableUpgradeDisplayOptions {
   index: number;

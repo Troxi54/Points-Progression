@@ -1,18 +1,18 @@
+import { infiniteModeEverPerformed } from "@game/infiniteMode/resetLayers/utils/get";
+import { shouldInfiniteModeDisableResetLayerAuto } from "@game/infiniteMode/resetLayers/utils/is";
+import { hasInfiniteModeUpgrade } from "@game/infiniteMode/upgrades/utils/has";
 import InfiniteModeTimeSpent from "@ui/components/game/infiniteMode/InfiniteModeTimeSpent";
+import { usePlayer } from "@ui/hooks/usePlayer";
 import Layer from "../Layer";
+import InfiniteModeAutoResetToggle from "./InfiniteModeAutoResetToggle";
 import InfiniteModeCurrency from "./InfiniteModeCurrency";
 import InfiniteModeRepeatableUpgrade from "./InfiniteModeRepeatableUpgrade";
 import InfiniteModeResetLayer from "./InfiniteModeResetLayer";
-import InfiniteModeAutoResetToggle from "./InfiniteModeAutoResetToggle";
 import InfiniteModeUpgradeContainer from "./InfiniteModeUpgradeContainer";
-import { usePlayer } from "@ui/hooks/usePlayer";
-import { infiniteModeEverPerformed } from "@game/infiniteMode/resetLayers/utils/get";
-import { hasInfiniteModeUpgrade } from "@game/infiniteMode/upgrades/utils/has";
-import { shouldInfiniteModeDisableResetLayerAuto } from "@game/infiniteMode/resetLayers/utils/is";
 
-type Props = {
+interface Props {
   index: number;
-};
+}
 
 function InfiniteModeLayer({ index }: Props) {
   const state = usePlayer((state) => ({

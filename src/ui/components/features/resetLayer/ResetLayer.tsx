@@ -1,4 +1,8 @@
 import type { ResetLayerId } from "@game/resetLayers/ids";
+import type { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
+import type {
+  ResetLayerDisplayOptions,
+} from "./ResetLayerDisplay";
 import { mergeObjects } from "@core/utils/object";
 import { formatCurrencyName } from "@game/currencies/utils/format";
 import { getCachedCurrencyProp } from "@game/currencies/utils/get";
@@ -8,12 +12,9 @@ import {
   getResetLayerConfig,
   getResetLayerPlayerData,
 } from "@game/resetLayers/utils/get";
-import { usePlayer } from "@ui/hooks/usePlayer";
-import ResetLayerDisplay, {
-  ResetLayerDisplayOptions,
-} from "./ResetLayerDisplay";
 import { shouldResetLayerProgressBarLock } from "@game/resetLayers/utils/is";
-import { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
+import { usePlayer } from "@ui/hooks/usePlayer";
+import ResetLayerDisplay from "./ResetLayerDisplay";
 
 interface Props extends ResetLayerDisplayOptions {
   resetLayerId: ResetLayerId;

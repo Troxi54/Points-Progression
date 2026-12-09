@@ -2,6 +2,7 @@ import type {
   UpgradeConfig,
   UpgradeContainerConfig,
 } from "@game/upgrades/types";
+import type { UpgradeDisplayOptions } from "./UpgradeDisplay";
 import { mergeObjects } from "@core/utils/object";
 import { capitalizeString } from "@core/utils/string";
 import { formatCurrencyName } from "@game/currencies/utils/format";
@@ -16,7 +17,7 @@ import {
   hasUpgradeSelectionById,
 } from "@game/upgrades/utils/selector";
 import { usePlayer } from "@ui/hooks/usePlayer";
-import UpgradeDisplay, { UpgradeDisplayOptions } from "./UpgradeDisplay";
+import UpgradeDisplay from "./UpgradeDisplay";
 
 interface Props extends UpgradeDisplayOptions {
   containerConfig: UpgradeContainerConfig;

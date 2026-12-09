@@ -1,14 +1,14 @@
+import { objectEntries } from "@core/utils/object";
+import { getPlayerState } from "@game/player/store";
+import { parseValueGetter } from "@game/player/utils";
 import Container from "@ui/components/base/Container";
 import Stack from "@ui/components/base/Stack";
 import UnderlineButton from "@ui/components/base/UnderlineButton";
-import Overlay from "../overlay";
-import menuInfoPages from "./pages/data";
-import { usePlayer } from "@ui/hooks/usePlayer";
-import { objectEntries } from "@core/utils/object";
 import { useMenu } from "@ui/hooks/useMenu";
+import { usePlayer } from "@ui/hooks/usePlayer";
+import Overlay from "../overlay";
 import { getMenu } from "../store";
-import { parseValueGetter } from "@game/player/utils";
-import { getPlayerState } from "@game/player/store";
+import menuInfoPages from "./pages/data";
 
 const InfoMenu = () => {
   usePlayer(({ mergedPlayer }) => ({
