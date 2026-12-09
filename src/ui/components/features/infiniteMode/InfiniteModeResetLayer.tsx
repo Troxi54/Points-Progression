@@ -1,7 +1,5 @@
 import type { CSSProperties } from "react";
-import type {
-  ResetLayerDisplayOptions,
-} from "../resetLayer/ResetLayerDisplay";
+import type { ResetLayerDisplayOptions } from "../resetLayer/ResetLayerDisplay";
 
 import { formatEffect } from "@core/format/effect";
 import { formatBestRunTime, formatTime } from "@core/format/time";
@@ -73,6 +71,12 @@ function InfiniteModeResetLayer({ index, ...props }: Props) {
 
   const bestRunLimit = calculateInfiniteModeResetLayerBestRunLimit();
 
+  const hasReachedBestRunLimit =
+    state.bestRun != null && state.bestRun.lessThanOrEqualTo(bestRunLimit);
+  const currentRun = state.currentRun;
+  const shouldRenderCurrentRun =
+    state.notLastLayer && currentRun != null && !hasReachedBestRunLimit;
+
   return (
     <ResetLayerDisplay
       currencyValue={state.currencyValue}
@@ -112,8 +116,8 @@ function InfiniteModeResetLayer({ index, ...props }: Props) {
               Effect:{" "}
               {formatEffect(bestRunEffect, formatInfiniteModeCurrencyName(0))}
             </span>
-            {state.notLastLayer && state.currentRun != null && (
-              <>, Current run: {formatTime(state.currentRun)}</>
+            {shouldRenderCurrentRun && (
+              <>, Current run: {formatTime(currentRun)}</>
             )}
           </>,
         ];
