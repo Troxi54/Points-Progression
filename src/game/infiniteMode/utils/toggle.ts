@@ -3,9 +3,11 @@ import { getPlayerState } from "@game/player/store";
 import { everEnteredInfiniteMode, isInfiniteModeUnlocked } from "./is";
 
 export function toggleInfiniteMode() {
-  const { setPlayer } = getPlayerState();
+  const { setMergedPlayer } = getPlayerState();
 
-  setPlayer((player) => {
+  setMergedPlayer((mergedPlayer) => {
+    const { player } = mergedPlayer;
+
     const { infiniteMode } = player;
     const { entered } = infiniteMode;
 
@@ -20,7 +22,7 @@ export function toggleInfiniteMode() {
     const enteredForFirstTime = newEntered && !everEnteredInfiniteMode(player);
 
     if (enteredForFirstTime) {
-      infiniteMode.firstEnteredDate = getCurrentGameTime();
+      infiniteMode.firstEnteredDate = getCurrentGameTime(mergedPlayer);
     }
   });
 }

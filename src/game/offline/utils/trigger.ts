@@ -106,7 +106,7 @@ export function handleVisibilityChangeOffline(): void {
     const { lastTick } = currentTimeSlot;
 
     const deltaTime = Math.max(currentTime - lastTick, 0);
-    console.log(deltaTime, currentTime, lastTick);
+
     if (!deltaTime) return;
 
     for (const slot of Object.values(player.timeSlots)) {

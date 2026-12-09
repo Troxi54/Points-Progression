@@ -1,4 +1,3 @@
-import type { MergedPlayer } from "@game/player/merged/types";
 import type { PlayerLike } from "@game/player/types";
 import type { TimeSlotId } from "../ids";
 import { parsePlayerLike } from "@game/player/utils";
@@ -17,6 +16,8 @@ export function getCurrentTimeSlotId(playerLike: PlayerLike): TimeSlotId {
   return "main";
 }
 
-export function getCurrentTimeSlot({ player, cachedPlayer }: MergedPlayer) {
-  return getTimeSlot(player, cachedPlayer.timeSlotId);
+export function getCurrentTimeSlot(playerLike: PlayerLike) {
+  const player = parsePlayerLike(playerLike);
+
+  return getTimeSlot(player, getCurrentTimeSlotId(playerLike));
 }
