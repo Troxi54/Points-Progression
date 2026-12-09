@@ -7,9 +7,14 @@ export function calculateInfiniteModeResetLayerGoal(index: number) {
 
   if (index < preset.length) return createDecimal(preset[index]);
 
-  return createDecimal(preset.at(-1)!).multiply(
-    Decimal.pow(1e15, index - preset.length + 1),
-  );
+  return createDecimal(preset.at(-1)!)
+    .multiply(Decimal.pow(1e15, index - preset.length + 1))
+    .multiply(
+      Decimal.pow(
+        10,
+        ((index - preset.length) * (index - preset.length + 1)) / 2,
+      ),
+    );
 }
 
 export function calculateInfiniteModeResetLayerBestRunLimit() {

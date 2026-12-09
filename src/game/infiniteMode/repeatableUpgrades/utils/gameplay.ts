@@ -51,7 +51,7 @@ export function createInfiniteModeRepeatableUpgradeScaling(
     ),
   );
 
-  const value = MIN_SCALING + roll ** 12 * (MAX_SCALING - MIN_SCALING);
+  const value = MIN_SCALING + roll ** 8 * (MAX_SCALING - MIN_SCALING);
 
   return createDecimal(value);
 }
