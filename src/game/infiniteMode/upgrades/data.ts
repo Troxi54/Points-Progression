@@ -31,32 +31,32 @@ export const infiniteModeUpgradeContainerConfig: InfiniteModeUpgradeContainersCo
       variants: [
         [
           {
-            baseCost: createDecimal(10000),
+            baseCost: createDecimal(100000),
             description: (_, layer) =>
               `Prevents ${formatInfiniteModeLayerName(layer - 1)} upgrades from spending ${formatInfiniteModeCurrencyNamePlural(0)}`,
           },
           {
-            baseCost: createDecimal(100000),
+            baseCost: createDecimal(1e7),
             description: (_, layer) =>
               `Keeps ${formatInfiniteModeLayerName(layer - 1)} Upgrade 1`,
           },
           {
-            baseCost: createDecimal(1e6),
+            baseCost: createDecimal(1e9),
             description: (_, layer) =>
               `Keeps ${formatInfiniteModeLayerName(layer - 1)} Upgrade 2`,
           },
           {
-            baseCost: createDecimal(1e9),
+            baseCost: createDecimal(1e12),
             description: (_, layer) =>
               `Unlocks ${formatInfiniteModeCurrencyNameEmptyless(layer)} and maintains ${formatTime(calculateInfiniteModeResetLayerBestRunLimit())} ${formatInfiniteModeLayerName(layer - 1)} best run time`,
           },
           {
-            baseCost: createDecimal(1e13),
+            baseCost: createDecimal(1e14),
             description: (_, layer) =>
               `Prevents ${formatInfiniteModeRepeatableUpgradeFullName(layer)} from spending ${formatInfiniteModeCurrencyNamePlural(layer)}`,
           },
           {
-            baseCost: createDecimal(1e14),
+            baseCost: createDecimal(1e15),
             description: (_, layer) =>
               `Automates ${formatInfiniteModeRepeatableUpgradeFullName(layer)}`,
           },
@@ -149,19 +149,19 @@ export const infiniteModeUpgradeContainerConfig: InfiniteModeUpgradeContainersCo
           baseCost: createDecimal(10000),
         },
         1: {
-          baseCost: createDecimal(100000),
-        },
-        2: {
           baseCost: createDecimal(1e6),
         },
+        2: {
+          baseCost: createDecimal(1e8),
+        },
         3: {
-          baseCost: createDecimal(1e9),
+          baseCost: createDecimal(1e10),
         },
         4: {
-          baseCost: createDecimal(1e13),
+          baseCost: createDecimal(1e12),
         },
         5: {
-          baseCost: createDecimal(1e14),
+          baseCost: createDecimal(1e13),
         },
       },
     },

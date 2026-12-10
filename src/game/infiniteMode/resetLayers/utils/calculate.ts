@@ -51,8 +51,6 @@ export function calculateInfiniteModeResetLayerBestRunEffect(
   )
     return createDecimal(1);
 
-  //const base = Decimal.multiply(2, Decimal.pow(1.24, Math.max(index, 0)));
-
   const bestRunLimit = calculateInfiniteModeResetLayerBestRunLimit();
 
   const growthPoint = createDecimal(60000).multiply(Decimal.pow(3, index));
