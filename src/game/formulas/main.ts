@@ -6,12 +6,14 @@ import type Decimal from "break_eternity.js";
 import createDecimal from "@core/utils/decimal";
 import { hasKey, isObject, objectEntries } from "@core/utils/object";
 import currencyConfig from "@game/currencies/data";
-import { currencyEffectWorks } from "@game/currencies/utils/calculate";
-import { getCurrencyEffectOn } from "@game/currencies/utils/get";
+import {
+  calculateEffectOnCurrency,
+  currencyEffectWorks,
+} from "@game/currencies/utils/calculate";
 import { shouldDimensionWork } from "@game/dimensions/utils/check";
 import { parseValueGetter } from "@game/player/utils";
 import { flatRepeatableUpgrades } from "@game/repeatableUpgrades/data";
-import { getCachedRepeatableUpgradeProp } from "@game/repeatableUpgrades/utils/get";
+import { calculateRepeatableUpgradeEffect } from "@game/repeatableUpgrades/utils/calculate";
 import { calculateSoftcappedGain } from "@game/softcappers/utils/calculate";
 import layerFormulas from "./layers";
 
@@ -48,11 +50,11 @@ const mainFormulas = {
       const { affects } = repeatableUpgrade;
       if (affects !== currencyId) continue;
 
-      const multiplier = getCachedRepeatableUpgradeProp(
+      const multiplier = calculateRepeatableUpgradeEffect(
         mergedPlayer,
         repeatableUpgradeId,
-        "effect",
       );
+
       result = result.multiply(multiplier);
     }
 
@@ -68,7 +70,7 @@ const mainFormulas = {
     if (!currencyEffectWorks(mergedPlayer, currencyFrom, effectOn))
       return createDecimal(1);
 
-    return getCurrencyEffectOn(mergedPlayer, currencyFrom, effectOn);
+    return calculateEffectOnCurrency(mergedPlayer, currencyFrom, effectOn);
   },
   boostCurrencyByOthers(
     mergedPlayer: MergedPlayer,
@@ -102,16 +104,13 @@ const mainFormulas = {
         }
       }
 
-      const apply = () => {
+      if (!isObject(affects) || effectDataHasCurrency) {
         const value = this.getCurrencyMultiplier(mergedPlayer, id, currencyId);
         if (effectMode === "multiply") {
-          return (cumulativeMul = cumulativeMul.multiply(value));
+          cumulativeMul = cumulativeMul.multiply(value);
+        } else {
+          cumulativePow = cumulativePow.multiply(value);
         }
-        cumulativePow = cumulativePow.multiply(value);
-      };
-
-      if (!isObject(affects) || effectDataHasCurrency) {
-        apply();
       }
     }
 

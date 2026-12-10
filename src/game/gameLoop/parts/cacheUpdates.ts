@@ -8,8 +8,8 @@ import { gameLoopUpdateStates } from "./cache/states";
 
 export default function gameLoopUpdateCache(state: GameLoopPartState) {
   gameLoopUpdateStates(state);
-  gameLoopUpdateEffects(state);
   gameLoopUpdateRepeatableUpgradeCache(state);
+  gameLoopUpdateEffects(state);
   gameLoopUpdateGains(state);
   gameLoopUpdateRequirements(state);
   gameLoopResetLayerCache(state);

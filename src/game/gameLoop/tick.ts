@@ -22,6 +22,7 @@ export default function gameLoopTick() {
     gameLoopUpdateCache(state);
     gameLoopActions(state);
     gameLoopUpdateCache(state);
+
     gameLoopPostTick(state);
   });
 }

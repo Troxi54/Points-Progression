@@ -1,11 +1,11 @@
 import type { GainFormulaContainer } from "../types";
 import createDecimal from "@core/utils/decimal";
 import currencyConfig from "@game/currencies/config";
-import { calculateCurrencyGain } from "@game/currencies/utils/calculate";
 import {
-  getCachedCurrencyProp,
-  getCurrencyEffectOn,
-} from "@game/currencies/utils/get";
+  calculateCurrencyGain,
+  calculateEffectOnCurrency,
+} from "@game/currencies/utils/calculate";
+import { getCachedCurrencyProp } from "@game/currencies/utils/get";
 import cappergyConfig from "@game/features/cappergy/config";
 import nuxarConfig from "@game/features/nuxar/config";
 import resetLayersConfig from "@game/resetLayers/config";
@@ -29,9 +29,13 @@ const currencyGainFormulas: GainFormulaContainer = {
     },
   },
   madeTierTimes: {
-    gain: ({ player, cachedPlayer }) => {
-      const nullionEffect = hasUpgradeById(player, "dertoint_2")
-        ? getCurrencyEffectOn(cachedPlayer, "nullions", "madeNullithResets")
+    gain: (mergedPlayer) => {
+      const nullionEffect = hasUpgradeById(mergedPlayer, "dertoint_2")
+        ? calculateEffectOnCurrency(
+            mergedPlayer,
+            "nullions",
+            "madeNullithResets",
+          )
         : 1;
       return createDecimal(1).multiply(nullionEffect);
     },
@@ -148,9 +152,11 @@ const currencyGainFormulas: GainFormulaContainer = {
     },
   },
   dertoints: {
-    gain({ player, cachedPlayer }) {
-      const nullionEffect = getCurrencyEffectOn(
-        cachedPlayer,
+    gain(mergedPlayer) {
+      const { player, cachedPlayer } = mergedPlayer;
+
+      const nullionEffect = calculateEffectOnCurrency(
+        mergedPlayer,
         "nullions",
         "madeNullithResets",
       );
@@ -191,7 +197,11 @@ const currencyGainFormulas: GainFormulaContainer = {
   cappergy(mergedPlayer) {
     const { player } = mergedPlayer;
 
-    const dertointGain = calculateCurrencyGain(mergedPlayer, "dertoints");
+    const dertointGain = getCachedCurrencyProp(
+      mergedPlayer,
+      "dertoints",
+      "gain",
+    );
 
     const value = player.dertoints.plus(dertointGain);
 

@@ -37,8 +37,8 @@ const softcapperConfig = createSoftcapperContainerConfig({
   dertoints: [
     {
       startsAt: createDecimal(cappergyConfig.startsWorkingFrom),
-      power: ({ cachedPlayer }) => {
-        return getCurrencyEffectOn(cachedPlayer, "cappergy", "dertoints");
+      power: (mergedPlayer) => {
+        return getCurrencyEffectOn(mergedPlayer, "cappergy", "dertoints");
       },
     },
   ],
