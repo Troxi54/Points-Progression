@@ -1,6 +1,5 @@
 import { integerCommaFormat } from "@core/format/number";
 import { createColorGradient } from "@core/utils/color";
-import cn from "@core/utils/tailwind";
 import {
   createInfiniteModeLayerColors,
   createInfiniteModeMenuButtonColors,
@@ -11,18 +10,13 @@ import InfiniteModeIcon from "@ui/components/base/icons/InfiniteMode";
 import { usePlayer } from "@ui/hooks/usePlayer";
 
 function InfiniteModeButton() {
-  const {
-    infiniteModeUnlocked,
-    everEnteredInfiniteMode,
-    highestResetLayerIndex,
-  } = usePlayer(
+  const { infiniteModeUnlocked, highestResetLayerIndex } = usePlayer(
     ({
       mergedPlayer: {
         cachedPlayer: { infiniteMode },
       },
     }) => ({
       infiniteModeUnlocked: infiniteMode.unlocked,
-      everEnteredInfiniteMode: infiniteMode.everEntered,
       highestResetLayerIndex: infiniteMode.highestResetLayerIndex,
     }),
   );
@@ -46,21 +40,14 @@ function InfiniteModeButton() {
           : {}
       }
     >
-      {everEnteredInfiniteMode ? (
+      {performedReset ? (
         <span
-          className={cn(
-            "text-[2.5em] font-semibold [text-box-trim:trim-start]",
-            performedReset && "text-gradient",
-          )}
-          style={
-            performedReset
-              ? {
-                  backgroundImage: createColorGradient(
-                    createInfiniteModeLayerColors(highestResetLayerIndex),
-                  ),
-                }
-              : {}
-          }
+          className="text-gradient text-[2.5em] font-semibold [text-box-trim:trim-start]"
+          style={{
+            backgroundImage: createColorGradient(
+              createInfiniteModeLayerColors(highestResetLayerIndex),
+            ),
+          }}
         >
           {integerCommaFormat(highestResetLayerIndex + 1)}
         </span>
