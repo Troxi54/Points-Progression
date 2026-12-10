@@ -6,10 +6,8 @@ import type Decimal from "break_eternity.js";
 import createDecimal from "@core/utils/decimal";
 import { hasKey, isObject, objectEntries } from "@core/utils/object";
 import currencyConfig from "@game/currencies/data";
-import {
-  calculateEffectOnCurrency,
-  currencyEffectWorks,
-} from "@game/currencies/utils/calculate";
+import { currencyEffectWorks } from "@game/currencies/utils/calculate";
+import { getCurrencyEffectOn } from "@game/currencies/utils/get";
 import { shouldDimensionWork } from "@game/dimensions/utils/check";
 import { parseValueGetter } from "@game/player/utils";
 import { flatRepeatableUpgrades } from "@game/repeatableUpgrades/data";
@@ -70,7 +68,7 @@ const mainFormulas = {
     if (!currencyEffectWorks(mergedPlayer, currencyFrom, effectOn))
       return createDecimal(1);
 
-    return calculateEffectOnCurrency(mergedPlayer, currencyFrom, effectOn);
+    return getCurrencyEffectOn(mergedPlayer, currencyFrom, effectOn);
   },
   boostCurrencyByOthers(
     mergedPlayer: MergedPlayer,
