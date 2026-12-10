@@ -43,9 +43,12 @@ const conversionData: Data = {
     setResetLayerPlayerData(player, "reset", {
       startedDate: parseFiniteTimestamp(value),
     }),
-  bestRun: (mergedPlayer, value) => ({
-    bestRun: formulas.firstResetLayerRun(mergedPlayer, value),
-  }),
+  bestRun: (mergedPlayer, value) => {
+    mergedPlayer.player.bestRun = formulas.firstResetLayerRun(
+      mergedPlayer,
+      value,
+    );
+  },
   everMadeRun: ({ player }, value) =>
     setResetLayerPlayerData(player, "reset", { everPerformed: value }),
   autoresettingEnabled: ({ player }, value) =>
@@ -163,15 +166,12 @@ const conversionData: Data = {
     }),
   autoMallirtEnabled: ({ player }, value) =>
     setResetLayerPlayerData(player, "mallirt", { autoEnabled: value }),
-  numberNotation: (_, value) => {
+  numberNotation: ({ player }, value) => {
     const newValue =
       value === true ? "scientific" : value === false ? null : value;
-
     if (newValue === null) return;
 
-    return {
-      numberNotation: newValue,
-    };
+    player.numberNotation = newValue;
   },
 };
 
