@@ -1,3 +1,4 @@
+import type { EffectMode } from "@core/types/effect";
 import type { DecimalSource } from "break_eternity.js";
 import type { NumberNotation } from "./numberNotation";
 
@@ -24,3 +25,5 @@ export interface FormatNumberOptions {
 export type PartialFormatNumberOptions = Partial<FormatNumberOptions>;
 
 export type FormatNumberType = "default" | "integer" | "integerComma";
+
+export type EffectFormatMode = EffectMode | "generate";

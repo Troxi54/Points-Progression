@@ -1,13 +1,14 @@
 import type { CSSProperties } from "react";
 import type { ResetLayerDisplayOptions } from "../resetLayer/ResetLayerDisplay";
 
-import { formatEffect } from "@core/format/effect";
+import { formatEffect, formatEffectOnCurrency } from "@core/format/effect";
 import { formatBestRunTime, formatTime } from "@core/format/time";
 import { loopArray } from "@core/utils/array";
 import { createColorGradient } from "@core/utils/color";
 import { infiniteModeConfig } from "@game/infiniteMode/config";
 import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
 import { getInfiniteModeMainCurrency } from "@game/infiniteMode/currencies/utils/get";
+import { shardsConfig } from "@game/infiniteMode/features/shards/config";
 import {
   calculateInfiniteModeResetLayerBestRunLimit,
   calculateInfiniteModeResetLayerGoal,
@@ -42,6 +43,7 @@ function InfiniteModeResetLayer({ index, ...props }: Props) {
       return {
         bestRun: playerLayer.bestRun,
         bestRunEffect: cachedLayer.bestRunEffect,
+        bestRunShardEffect: cachedLayer.bestRunShardEffect,
         currentRun: cachedLayer.resetLayer.duration,
         stableProgressBars: player.stableProgressBars,
         currencyValue: getInfiniteModeMainCurrency(player),
@@ -98,6 +100,10 @@ function InfiniteModeResetLayer({ index, ...props }: Props) {
         const bestRunEffect =
           cachedPlayer.infiniteMode.layers[index].bestRunEffect;
 
+        const shardEffectWorks =
+          index >= shardsConfig.unlockAtLayer &&
+          state.bestRunShardEffect.notEquals(0);
+
         return [
           <>
             Best run: {formatBestRunTime(bestRun)}{" "}
@@ -115,7 +121,17 @@ function InfiniteModeResetLayer({ index, ...props }: Props) {
             >
               Effect:{" "}
               {formatEffect(bestRunEffect, formatInfiniteModeCurrencyName(0))}
+              {shardEffectWorks && ", "}
             </span>
+            {shardEffectWorks && (
+              <span className="best-run-shard-effect">
+                {formatEffectOnCurrency(
+                  state.bestRunShardEffect,
+                  "shards",
+                  "generate",
+                )}
+              </span>
+            )}
             {shouldRenderCurrentRun && (
               <>, Current run: {formatTime(currentRun)}</>
             )}

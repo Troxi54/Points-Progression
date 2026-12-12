@@ -13,6 +13,7 @@ export const InfiniteModeLayerPlayerDataSchema = z.object({
   currency: DecimalWithDefaultSchema,
   repeatableUpgradeLvl: DecimalWithDefaultSchema,
   upgrades: z.catch(z.array(z.boolean()), () => []),
+  permanentUpgrades: z.catch(z.array(z.boolean()), () => []),
 });
 
 export type InfiniteModePlayerData = z.infer<

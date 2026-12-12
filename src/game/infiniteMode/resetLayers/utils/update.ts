@@ -2,7 +2,10 @@ import type { MergedPlayer } from "@game/player/merged/types";
 import { getCurrentGameTime } from "@core/utils/gameTime";
 import { objectAssign } from "@core/utils/object";
 import { calculateResetsPerSecond } from "@core/utils/resets";
-import { calculateInfiniteModeResetLayerBestRunEffect } from "./calculate";
+import {
+  calculateInfiniteModeResetLayerBestRunEffect,
+  calculateInfiniteModeResetLayerBestRunShardEffect,
+} from "./calculate";
 
 export function updateInfiniteModeCachedResetLayer(
   mergedPlayer: MergedPlayer,
@@ -34,7 +37,13 @@ export function updateInfiniteModeResetLayerBestRunEffects(
   mergedPlayer: MergedPlayer,
 ) {
   mergedPlayer.player.infiniteMode.layers.forEach((layer, index) => {
-    mergedPlayer.cachedPlayer.infiniteMode.layers[index].bestRunEffect =
-      calculateInfiniteModeResetLayerBestRunEffect(layer.bestRun, index);
+    const cachedLayer = mergedPlayer.cachedPlayer.infiniteMode.layers[index];
+
+    cachedLayer.bestRunEffect = calculateInfiniteModeResetLayerBestRunEffect(
+      layer.bestRun,
+      index,
+    );
+    cachedLayer.bestRunShardEffect =
+      calculateInfiniteModeResetLayerBestRunShardEffect(layer.bestRun, index);
   });
 }

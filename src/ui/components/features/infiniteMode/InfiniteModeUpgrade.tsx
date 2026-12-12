@@ -1,53 +1,64 @@
-import type {
-  UpgradeDisplayOptions,
-} from "../upgrade/UpgradeDisplay";
+import type { InfiniteModeUpgradeId } from "@game/infiniteMode/upgrades/types";
+import type { UpgradeDisplayOptions } from "../upgrade/UpgradeDisplay";
+import cn from "@core/utils/tailwind";
 import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
 import { getInfiniteModeMainCurrency } from "@game/infiniteMode/currencies/utils/get";
+import { areShardsUnlocked } from "@game/infiniteMode/features/shards/utils/is";
 import { infiniteModeEverPerformed } from "@game/infiniteMode/resetLayers/utils/get";
 import { buyInfiniteModeUpgrade } from "@game/infiniteMode/upgrades/utils/buy";
 import { calculateInfiniteModeUpgradeCost } from "@game/infiniteMode/upgrades/utils/calculate";
 import { getInfiniteModeUpgradeConfig } from "@game/infiniteMode/upgrades/utils/get";
 import {
+  hasInfiniteModePermanentUpgrade,
   hasInfiniteModePreviousUpgrade,
   hasInfiniteModeUpgrade,
 } from "@game/infiniteMode/upgrades/utils/has";
-import { formatInfiniteModeLayerName } from "@game/infiniteMode/utils/name";
+import { areInfiniteModeUpgradeIdsEqual } from "@game/infiniteMode/upgrades/utils/is";
+import { formatInfiniteModeUpgradeName } from "@game/infiniteMode/upgrades/utils/name";
+import { toggleInfiniteModeUpgradeSelection } from "@game/infiniteMode/upgrades/utils/select";
 import { getPlayerState } from "@game/player/store";
 import { parseValueGetter } from "@game/player/utils";
 import { usePlayer } from "@ui/hooks/usePlayer";
 import UpgradeDisplay from "../upgrade/UpgradeDisplay";
 
 interface Props extends UpgradeDisplayOptions {
-  layerIndex: number;
-  upgradeNumber: number;
+  upgradeId: InfiniteModeUpgradeId;
 }
 
-function InfiniteModeUpgrade({ layerIndex, upgradeNumber, ...props }: Props) {
-  const config = getInfiniteModeUpgradeConfig(layerIndex, upgradeNumber);
+function InfiniteModeUpgrade({ upgradeId, ...props }: Props) {
+  const { layer } = upgradeId;
 
-  const cost = calculateInfiniteModeUpgradeCost(layerIndex, upgradeNumber);
+  const config = getInfiniteModeUpgradeConfig(upgradeId);
+
+  const cost = calculateInfiniteModeUpgradeCost(upgradeId);
 
   const state = usePlayer(
     (state) => {
       const { mergedPlayer } = state;
+      const { player, cachedPlayer } = mergedPlayer;
+
+      const shardsUnlocked =
+        mergedPlayer.cachedPlayer.infiniteMode.shardsUnlocked;
+      const purchased = hasInfiniteModeUpgrade(mergedPlayer, upgradeId);
 
       const currencyValue = getInfiniteModeMainCurrency(mergedPlayer);
 
       const hasPreviousUpgrade = hasInfiniteModePreviousUpgrade(
         mergedPlayer,
-        layerIndex,
-        upgradeNumber,
+        upgradeId,
       );
 
       const selection = {
-        purchased: hasInfiniteModeUpgrade(
-          mergedPlayer,
-          layerIndex,
-          upgradeNumber,
-        ),
+        purchased,
+        isPermanent: hasInfiniteModePermanentUpgrade(mergedPlayer, upgradeId),
         hasPreviousUpgrade,
         canBuy: currencyValue.greaterThanOrEqualTo(cost) && hasPreviousUpgrade,
-        hideBoughtUpgrade: mergedPlayer.player.hideBoughtUpgrades,
+        hideBoughtUpgrade: player.hideBoughtUpgrades,
+        shardsUnlocked,
+        isSelected: areInfiniteModeUpgradeIdsEqual(
+          cachedPlayer.infiniteMode.selectedUpgradeId,
+          upgradeId,
+        ),
       };
 
       return selection;
@@ -57,35 +68,65 @@ function InfiniteModeUpgrade({ layerIndex, upgradeNumber, ...props }: Props) {
 
   const { player, mergedPlayer } = getPlayerState();
 
-  function buy() {
+  function onClick() {
     const { setMergedPlayer } = getPlayerState();
 
     setMergedPlayer((mergedPlayer) => {
-      buyInfiniteModeUpgrade(mergedPlayer, layerIndex, upgradeNumber);
+      const { player, cachedPlayer } = mergedPlayer;
+
+      const justPurchased = buyInfiniteModeUpgrade(mergedPlayer, upgradeId);
+      const isPurchased = hasInfiniteModeUpgrade(player, upgradeId);
+
+      if (!isPurchased || justPurchased) return;
+      if (!areShardsUnlocked(player)) return;
+
+      toggleInfiniteModeUpgradeSelection(cachedPlayer, upgradeId);
     });
   }
 
-  const { purchased, canBuy, hasPreviousUpgrade } = state;
+  const { purchased, isPermanent, canBuy, hasPreviousUpgrade, shardsUnlocked } =
+    state;
 
-  const name = `${formatInfiniteModeLayerName(layerIndex)} Upgrade ${upgradeNumber}`;
+  const name = formatInfiniteModeUpgradeName(upgradeId);
   const description =
-    parseValueGetter(config.description, mergedPlayer, layerIndex) ?? "";
+    parseValueGetter(config.description, mergedPlayer, layer) ?? "";
+
+  const useShards = shardsUnlocked && purchased;
 
   const currencyName = formatInfiniteModeCurrencyName(0);
 
-  const forceShow = () => infiniteModeEverPerformed(player, layerIndex + 1);
+  const forceShow = () => infiniteModeEverPerformed(player, layer + 1);
+
+  const displayAsPurchased = shardsUnlocked
+    ? isPermanent && purchased
+    : purchased;
 
   return (
     <UpgradeDisplay
+      className={cn(
+        isPermanent
+          ? "bg-permanent-upgrade border-transparent [background:var(--permanent-upgrade-gradient)_border-box]"
+          : useShards && "bg-button-bought",
+      )}
+      style={isPermanent ? {} : {}}
       name={name}
-      description={description}
+      description={
+        <>
+          {description}
+          {useShards && state.isSelected && (
+            <span className="text-foreground"> (selected)</span>
+          )}
+          {isPermanent && <span className="text-foreground"> (permanent)</span>}
+        </>
+      }
       cost={cost}
       currencyName={currencyName}
-      purchased={purchased}
+      purchased={displayAsPurchased}
+      costInactive={purchased}
       canBuy={canBuy}
       hasPreviousUpgrade={hasPreviousUpgrade}
       forceShow={forceShow}
-      onClick={buy}
+      onClick={onClick}
       {...props}
     />
   );

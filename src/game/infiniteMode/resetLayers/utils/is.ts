@@ -50,9 +50,12 @@ export function shouldInfiniteModeMaintainResetLayerBestRunTime(
 
   const upgradeVariantIndex = createInfiniteModeUpgradeVariantIndex(nextLayer);
 
-  const upgradeNumberNeeded = [4, 3, 2][upgradeVariantIndex];
+  const upgradeNeeded = [4, 3, 2][upgradeVariantIndex];
 
-  return hasInfiniteModeUpgrade(playerLike, nextLayer, upgradeNumberNeeded);
+  return hasInfiniteModeUpgrade(playerLike, {
+    layer: nextLayer,
+    upgrade: upgradeNeeded,
+  });
 }
 
 export function shouldInfiniteModeDisableResetLayerAuto(

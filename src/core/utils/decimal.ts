@@ -53,3 +53,16 @@ export function decimalIsGreaterByOoM(
 
   return valueOoM.minus(otherOoM).greaterThanOrEqualTo(OoM);
 }
+
+export function ceilToNiceNumber(value: DecimalSource, precision = 2) {
+  const decimalValue = createDecimal(value);
+
+  if (!decimalValue.isFinite() || decimalValue.equals(0)) {
+    return decimalValue;
+  }
+
+  const magnitude = decimalValue.abs().log10().floor();
+  const step = Decimal.pow(10, magnitude.minus(precision + 1)).multiply(5);
+
+  return decimalValue.dividedBy(step).ceil().multiply(step);
+}

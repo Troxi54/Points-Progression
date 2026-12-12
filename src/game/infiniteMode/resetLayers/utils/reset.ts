@@ -26,11 +26,10 @@ export function infiniteModeResetLayerResetFn(
 
       const upgradeNumber = index + 1;
 
-      return shouldInfiniteModeUpgradeBeKept(
-        player,
-        targetIndex,
-        upgradeNumber,
-      );
+      return shouldInfiniteModeUpgradeBeKept(player, {
+        layer: targetIndex,
+        upgrade: upgradeNumber,
+      });
     });
   }
 

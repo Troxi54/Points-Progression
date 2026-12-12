@@ -252,6 +252,11 @@ const currencyEffectFormulas: EffectFormulaContainer = {
       return Decimal.pow(5, antiPoints.max(0).plus(1).log10());
     },
   },
+  shards: {
+    pints({ player: { shards } }) {
+      return Decimal.pow(1.1, shards.max(0).plus(1).log10());
+    },
+  },
 };
 
 export default currencyEffectFormulas;

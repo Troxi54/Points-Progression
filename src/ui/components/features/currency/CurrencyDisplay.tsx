@@ -3,7 +3,10 @@ import type { ClassName } from "@core/types/react";
 import type { BooleanGetter, ValueGetter } from "@game/player/types";
 import type Decimal from "break_eternity.js";
 import type { ComponentProps, ReactNode } from "react";
-import { parseNumberFormat } from "@core/format/number";
+import {
+  formatNumberGenerationText,
+  parseNumberFormat,
+} from "@core/format/number";
 import { arrayLastIndex, isEmpty } from "@core/utils/array";
 import { getPlayerState } from "@game/player/store";
 import { parseValueGetter } from "@game/player/utils";
@@ -65,7 +68,7 @@ function CurrencyDisplay({
     passiveGainWorks && passiveGain && passiveGain.notEquals(0);
   const passiveGainNode =
     passiveGainNodeCondition &&
-    ` (+${parseNumberFormat(passiveGain, formatType)}/s)`;
+    ` (${formatNumberGenerationText(parseNumberFormat(passiveGain, formatType), passiveGain)})`;
 
   const onlyPassiveGain =
     passiveGainPriority === undefined

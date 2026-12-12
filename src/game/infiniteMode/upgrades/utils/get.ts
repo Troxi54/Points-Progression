@@ -1,3 +1,4 @@
+import type { InfiniteModeUpgradeId } from "../types";
 import { mergeObjects } from "@core/utils/object";
 import { infiniteModeUpgradeContainerConfig } from "../data";
 import { createInfiniteModeUpgradeVariantIndex } from "./create";
@@ -23,9 +24,9 @@ export function getInfiniteModeUpgradeConfigs(layerIndex: number) {
   });
 }
 
-export function getInfiniteModeUpgradeConfig(
-  layerIndex: number,
-  upgradeNumber: number,
-) {
-  return getInfiniteModeUpgradeConfigs(layerIndex)[upgradeNumber - 1];
+export function getInfiniteModeUpgradeConfig({
+  layer,
+  upgrade,
+}: InfiniteModeUpgradeId) {
+  return getInfiniteModeUpgradeConfigs(layer)[upgrade - 1];
 }

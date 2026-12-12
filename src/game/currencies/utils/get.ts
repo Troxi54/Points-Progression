@@ -1,3 +1,4 @@
+import type { LiteralUnion } from "@core/types/string";
 import type { CachedPlayerLike } from "@game/player/cached/types";
 import type Decimal from "break_eternity.js";
 import type { CachedCurrency } from "../cachedData";
@@ -5,7 +6,10 @@ import type { CurrencyId } from "../types";
 import { isDecimal } from "@core/utils/decimal";
 import { objectFromEntries } from "@core/utils/object";
 import { parseCachedPlayerLike } from "@game/player/utils";
-import { getDefaultCachedCurrency, getDefaultCachedCurrencyEffect  } from "../cachedData";
+import {
+  getDefaultCachedCurrency,
+  getDefaultCachedCurrencyEffect,
+} from "../cachedData";
 import currencyConfig from "../data";
 
 export function getCurrencyConfig(currencyId: CurrencyId) {
@@ -50,7 +54,7 @@ export function getCurrencyEffect(
 
 export function parseCurrencyEffect(
   effect: CachedCurrency["effect"],
-  affects: CurrencyId,
+  affects: LiteralUnion<CurrencyId>,
 ): Decimal {
   if (isDecimal(effect)) return effect;
 
@@ -60,7 +64,7 @@ export function parseCurrencyEffect(
 export function getCurrencyEffectOn(
   cachedPlayerLike: CachedPlayerLike,
   currencyFrom: CurrencyId,
-  effectOn: CurrencyId,
+  effectOn: LiteralUnion<CurrencyId>,
 ): Decimal {
   const effectProp = getCurrencyEffect(cachedPlayerLike, currencyFrom);
   return parseCurrencyEffect(effectProp, effectOn);

@@ -1,5 +1,6 @@
 import { hasNexusLevel } from "@game/features/nexus/utils/has";
 import { isXagyrosStateActive } from "@game/features/xagyrosStates/utils/get";
+import { areShardsUnlocked } from "@game/infiniteMode/features/shards/utils/is";
 import { everPerformed } from "@game/resetLayers/utils/get";
 import { hasOneOfUpgrades, hasUpgradeById } from "@game/upgrades/utils/has";
 import { createCurrencyContainerConfig } from "./utils/create";
@@ -235,6 +236,14 @@ const currencyConfig = createCurrencyContainerConfig({
     layer: 4,
     passiveGainWorks: ({ player }) =>
       player.everLeftAntinefit && !player.enteredAntinefit,
+  },
+  shards: {
+    infiniteMode: true,
+    dimensionId: null,
+    affects: {
+      pints: {},
+    },
+    passiveGainWorks: ({ player }) => areShardsUnlocked(player),
   },
 });
 

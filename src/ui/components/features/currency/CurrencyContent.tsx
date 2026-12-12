@@ -1,3 +1,4 @@
+import type { LiteralUnion } from "@core/types/string";
 import type { CurrencyId } from "@game/currencies/types";
 import type { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
 import type Decimal from "break_eternity.js";
@@ -37,7 +38,7 @@ function CurrencyContent({
 
       if (effect && !isDecimal(effect)) {
         const effectSelection = {} as Partial<
-          Record<`currencyEffect_${CurrencyId}`, Decimal>
+          Record<`currencyEffect_${LiteralUnion<CurrencyId>}`, Decimal>
         >;
         for (const [key, value] of objectEntries(effect)) {
           effectSelection[`currencyEffect_${key}`] = value;

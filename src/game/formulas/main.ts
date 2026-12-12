@@ -19,15 +19,20 @@ const mainFormulas = {
   getGlobalMultiplier() {
     return createDecimal(1);
   },
-  getDimensionMultiplier(mergedPlayer: MergedPlayer, dimensionId: DimensionId) {
+  getDimensionMultiplier(
+    mergedPlayer: MergedPlayer,
+    dimensionId: DimensionId | null | undefined,
+  ) {
+    if (dimensionId == null) return createDecimal(1);
+
     return createDecimal(+shouldDimensionWork(mergedPlayer, dimensionId));
   },
   getLayerMultiplier(
     mergedPlayer: MergedPlayer,
-    dimensionId: DimensionId,
+    dimensionId: DimensionId | null | undefined,
     layer: LayerNumber,
   ) {
-    if (layer === null) return createDecimal(1);
+    if (dimensionId == null || layer == null) return createDecimal(1);
 
     const dimension = layerFormulas[dimensionId];
     if (!dimension) {
@@ -77,6 +82,7 @@ const mainFormulas = {
   ) {
     let cumulativeMul = createDecimal(1);
     let cumulativePow = createDecimal(1);
+    let cumulativeAdd = createDecimal(0);
 
     for (const [id, currency] of objectEntries(currencyConfig)) {
       const { affects } = currency;
@@ -106,13 +112,18 @@ const mainFormulas = {
         const value = this.getCurrencyMultiplier(mergedPlayer, id, currencyId);
         if (effectMode === "multiply") {
           cumulativeMul = cumulativeMul.multiply(value);
-        } else {
+        } else if (effectMode === "pow") {
           cumulativePow = cumulativePow.multiply(value);
+        } else {
+          cumulativeAdd = cumulativeAdd.add(value);
         }
       }
     }
 
-    return currencyValue.multiply(cumulativeMul).pow(cumulativePow);
+    return currencyValue
+      .multiply(cumulativeMul)
+      .pow(cumulativePow)
+      .add(cumulativeAdd);
   },
   getCurrencySoftcapped(
     mergedPlayer: MergedPlayer,
@@ -125,7 +136,7 @@ const mainFormulas = {
     mergedPlayer: MergedPlayer,
     currencyId: CurrencyId,
     currencyValue: Decimal,
-    dimensionId: DimensionId,
+    dimensionId: DimensionId | null | undefined,
     layer: LayerNumber,
   ) {
     const mainMultipliers = this.getGlobalMultiplier()
@@ -148,7 +159,7 @@ const mainFormulas = {
     mergedPlayer: MergedPlayer,
     currencyId: CurrencyId,
     currencyValue: Decimal,
-    dimensionId: DimensionId,
+    dimensionId: DimensionId | null | undefined,
     layer: LayerNumber,
   ) {
     const boostedValue = this.boostBeforeSoftcaps(

@@ -381,6 +381,72 @@
   --color-nullith-upgrade-bg: #0e1b10;
   --color-nullith-upgrade-hover: #588a61;
   --color-nullith-upgrade-effect: #38523c;
+
+  --color-shard-1: #00f2ff;
+  --color-shard-2: #b300ff;
+  --shard-gradient: linear-gradient(
+    to right in oklab,
+    var(--color-shard-1),
+    var(--color-shard-2)
+  );
+  --color-shard-effect-1: #008d94;
+  --color-shard-effect-2: #680095;
+  --shard-gradient-effect: linear-gradient(
+    to right in oklab,
+    var(--color-shard-effect-1),
+    var(--color-shard-effect-2)
+  );
+  --color-best-run-shard-effect-1: #22b8c0;
+  --color-best-run-shard-effect-2: #9129be;
+  --best-run-shard-gradient-effect: linear-gradient(
+    to right in oklab,
+    var(--color-best-run-shard-effect-1),
+    var(--color-best-run-shard-effect-2)
+  );
+  --color-shard-bg-1: #0b2c3e;
+  --color-shard-bg-2: #2d0b3b;
+  --shard-gradient-bg: linear-gradient(
+    to right in oklab,
+    var(--color-shard-bg-1),
+    var(--color-shard-bg-2)
+  );
+
+  --color-permanent-upgrades-feature-1: #ffffff;
+  --color-permanent-upgrades-feature-2: #5ef7ff;
+  --color-permanent-upgrades-feature-3: #d77bff;
+  --permanent-upgrades-feature-gradient: linear-gradient(
+    to right in oklab,
+    var(--color-permanent-upgrades-feature-1),
+    var(--color-permanent-upgrades-feature-2) 50%,
+    var(--color-permanent-upgrades-feature-3)
+  );
+  --color-permanent-upgrades-feature-description-1: #bebebe;
+  --color-permanent-upgrades-feature-description-2: #75bcc0;
+  --color-permanent-upgrades-feature-description-3: #a569bf;
+  --permanent-upgrades-feature-gradient-effect: linear-gradient(
+    to right in oklab,
+    var(--color-permanent-upgrades-feature-description-1),
+    var(--color-permanent-upgrades-feature-description-2) 50%,
+    var(--color-permanent-upgrades-feature-description-3)
+  );
+  --color-permanent-upgrades-feature-bg-1: #000000;
+  --color-permanent-upgrades-feature-bg-2: #041219;
+  --color-permanent-upgrades-feature-bg-3: #130518;
+  --permanent-upgrades-feature-gradient-bg: linear-gradient(
+    to right in oklab,
+    var(--color-permanent-upgrades-feature-bg-1),
+    var(--color-permanent-upgrades-feature-bg-2) 50%,
+    var(--color-permanent-upgrades-feature-bg-3)
+  );
+
+  --color-permanent-upgrade-1: #232323;
+  --color-permanent-upgrade-2: #363636;
+  --permanent-upgrade-gradient: linear-gradient(
+    90deg in oklab,
+    var(--color-permanent-upgrade-1),
+    var(--color-permanent-upgrade-2),
+    var(--color-permanent-upgrade-1)
+  );
 }
 
 :root {

@@ -8,6 +8,7 @@ import {
 import { getCachedCurrencyProp } from "@game/currencies/utils/get";
 import cappergyConfig from "@game/features/cappergy/config";
 import nuxarConfig from "@game/features/nuxar/config";
+import { shardsConfig } from "@game/infiniteMode/features/shards/config";
 import resetLayersConfig from "@game/resetLayers/config";
 import {
   everPerformed,
@@ -275,6 +276,28 @@ const currencyGainFormulas: GainFormulaContainer = {
   },
   beneflux() {
     return createDecimal(0.1);
+  },
+  shards: {
+    gain: (mergedPlayer) => {
+      const { player, cachedPlayer } = mergedPlayer;
+
+      const bestRunEffect = cachedPlayer.infiniteMode.layers.reduce(
+        (sum, layer) => sum.plus(layer.bestRunShardEffect),
+        createDecimal(0),
+      );
+
+      const permanentUpgradeCount = player.infiniteMode.layers.reduce(
+        (count, layer) =>
+          count + layer.permanentUpgrades.filter(Boolean).length,
+        0,
+      );
+      const permanentUpgradeEffect = Decimal.pow(
+        shardsConfig.permanentUpgradeBoost,
+        permanentUpgradeCount,
+      );
+
+      return bestRunEffect.multiply(permanentUpgradeEffect);
+    },
   },
 } as const satisfies GainFormulaContainer;
 

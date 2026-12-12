@@ -1,3 +1,4 @@
+import type { LiteralUnion } from "@core/types/string";
 import type { MergedPlayer } from "@game/player/merged/types";
 import type Decimal from "break_eternity.js";
 import type { CurrencyId } from "../types";
@@ -29,7 +30,9 @@ export function updateCurrencyEffects(mergedPlayer: MergedPlayer) {
     const thereIsMultipleEffects = isObject(affects);
 
     if (thereIsMultipleEffects) {
-      const newEffects = {} as Partial<Record<CurrencyId, Decimal>>;
+      const newEffects = {} as Partial<
+        Record<LiteralUnion<CurrencyId>, Decimal>
+      >;
 
       for (const effectCurrency of objectKeys(affects)) {
         const newEffect = calculateEffectOnCurrency(
@@ -68,6 +71,7 @@ export function updateCurrencyGains(mergedPlayer: MergedPlayer) {
       data.passiveGainWorks,
       mergedPlayer,
     );
+
     const passiveGain = passiveGainWorks
       ? calculateCurrencyPassiveGainFromGain(mergedPlayer, currencyId, gain)
       : createDecimal(0);

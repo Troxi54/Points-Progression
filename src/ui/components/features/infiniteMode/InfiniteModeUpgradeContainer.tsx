@@ -1,6 +1,4 @@
-import type {
-  UpgradeContainerDisplayProps,
-} from "../upgrade/UpgradeContainerDisplay";
+import type { UpgradeContainerDisplayProps } from "../upgrade/UpgradeContainerDisplay";
 import { getInfiniteModeUpgradeConfigs } from "@game/infiniteMode/upgrades/utils/get";
 import UpgradeContainerDisplay from "../upgrade/UpgradeContainerDisplay";
 import InfiniteModeUpgrade from "./InfiniteModeUpgrade";
@@ -33,8 +31,7 @@ function InfiniteModeUpgradeContainer({
         return (
           <InfiniteModeUpgrade
             key={upgradeNumber}
-            layerIndex={layerIndex}
-            upgradeNumber={upgradeNumber}
+            upgradeId={{ layer: layerIndex, upgrade: upgradeNumber }}
           />
         );
       })}

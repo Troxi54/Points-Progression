@@ -8,6 +8,7 @@ import {
 import { formatInfiniteModeRepeatableUpgradeFullName } from "../repeatableUpgrades/utils/create";
 import { calculateInfiniteModeResetLayerBestRunLimit } from "../resetLayers/utils/calculate";
 import { formatInfiniteModeLayerName } from "../utils/name";
+import { formatInfiniteModeUpgradeName } from "./utils/name";
 
 export const infiniteModeUpgradeContainerConfig: InfiniteModeUpgradeContainersConfig =
   {
@@ -68,27 +69,27 @@ export const infiniteModeUpgradeContainerConfig: InfiniteModeUpgradeContainersCo
         [
           {
             description: (_, layer) =>
-              `Prevents all previous upgrades from spending ${formatInfiniteModeCurrencyNamePlural(0)} and keeps ${formatInfiniteModeLayerName(layer - 1)} Upgrade 1`,
+              `Prevents all previous upgrades from spending ${formatInfiniteModeCurrencyNamePlural(0)} and keeps ${formatInfiniteModeUpgradeName({ layer: layer - 1, upgrade: 1 })}`,
           },
           {
             description: (_, layer) =>
-              `Automates all upgrades from previous layers and keeps ${formatInfiniteModeLayerName(layer - 1)} Upgrade 2`,
+              `Automates all upgrades from previous layers and keeps ${formatInfiniteModeUpgradeName({ layer: layer - 1, upgrade: 2 })}`,
           },
           {
             description: (_, layer) =>
-              `Keeps ${formatInfiniteModeLayerName(layer - 1)} Upgrade 3`,
+              `Keeps ${formatInfiniteModeUpgradeName({ layer: layer - 1, upgrade: 3 })}`,
           },
           {
             description: (_, layer) =>
-              `Unlocks ${formatInfiniteModeCurrencyNameEmptyless(layer)}, maintains ${formatTime(calculateInfiniteModeResetLayerBestRunLimit())} ${formatInfiniteModeLayerName(layer - 1)} best run time, and keeps ${formatInfiniteModeLayerName(layer - 1)} Upgrade 4`,
+              `Unlocks ${formatInfiniteModeCurrencyNameEmptyless(layer)}, maintains ${formatTime(calculateInfiniteModeResetLayerBestRunLimit())} ${formatInfiniteModeLayerName(layer - 1)} best run time, and keeps ${formatInfiniteModeUpgradeName({ layer: layer - 1, upgrade: 4 })}`,
           },
           {
             description: (_, layer) =>
-              `Prevents ${formatInfiniteModeRepeatableUpgradeFullName(layer)} from spending ${formatInfiniteModeCurrencyNamePlural(layer)} and keeps ${formatInfiniteModeLayerName(layer - 1)} Upgrade 5`,
+              `Prevents ${formatInfiniteModeRepeatableUpgradeFullName(layer)} from spending ${formatInfiniteModeCurrencyNamePlural(layer)} and keeps ${formatInfiniteModeUpgradeName({ layer: layer - 1, upgrade: 5 })}`,
           },
           {
             description: (_, layer) =>
-              `Automates ${formatInfiniteModeRepeatableUpgradeFullName(layer)} and keeps ${formatInfiniteModeLayerName(layer - 1)} Upgrade 6`,
+              `Automates ${formatInfiniteModeRepeatableUpgradeFullName(layer)} and keeps ${formatInfiniteModeUpgradeName({ layer: layer - 1, upgrade: 6 })}`,
           },
         ],
         [

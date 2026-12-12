@@ -12,11 +12,10 @@ export default function gameLoopUpdateEffects(state: GameLoopPartState) {
     updateInfiniteModeCurrencyEffects(mergedPlayer);
 
     updateInfiniteModeResetLayerBestRunEffects(mergedPlayer);
-  } else {
-    updateCurrencyEffects(mergedPlayer);
-
-    updateOtherEffects(state);
   }
+
+  updateCurrencyEffects(mergedPlayer);
+  updateOtherEffects(state);
 }
 
 function updateOtherEffects(state: GameLoopPartState) {

@@ -11,7 +11,7 @@ function UpgradeContainerDisplay({
   return (
     <Container
       className={cn(
-        "items-center justify-evenly gap-[5%] overflow-x-auto bg-transparent px-[2em]",
+        "items-center justify-evenly gap-[5%] overflow-x-auto overflow-y-visible bg-transparent px-[2em]",
         className,
       )}
       {...props}

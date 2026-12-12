@@ -1,3 +1,4 @@
+import type { LiteralUnion } from "@core/types/string";
 import type { MergedPlayer } from "@game/player/merged/types";
 import type Decimal from "break_eternity.js";
 import type { CurrencyId } from "../types";
@@ -9,7 +10,10 @@ import currencyEffectFormulas from "@game/formulas/currencies/effects";
 import currencyGainFormulas from "@game/formulas/currencies/gains";
 import mainFormulas from "@game/formulas/main";
 import { parseValueGetter } from "@game/player/utils";
-import { getDefaultCachedCurrency, getDefaultCachedCurrencyEffect  } from "../cachedData";
+import {
+  getDefaultCachedCurrency,
+  getDefaultCachedCurrencyEffect,
+} from "../cachedData";
 import { getCurrencyConfig } from "./get";
 
 export function calculateCurrencyGain(
@@ -43,7 +47,8 @@ export function calculateCurrencyGain(
   }
 
   if (!isPassive) return afterSoftcaps;
-  if (!shouldDimensionWork(mergedPlayer, dimensionId)) return createDecimal(0);
+  if (dimensionId != null && !shouldDimensionWork(mergedPlayer, dimensionId))
+    return createDecimal(0);
 
   let passiveGain = afterSoftcaps;
   if (isPropertyObject && gainProperty.passiveGain) {
@@ -68,8 +73,8 @@ export function calculateCurrencyPassiveGainFromGain(
   const gainProperty = currencyGainFormulas[currencyId];
   if (!gainProperty) return getDefaultCachedCurrency().passiveGain;
 
-  const config = getCurrencyConfig(currencyId);
-  if (!shouldDimensionWork(mergedPlayer, config.dimensionId))
+  const { dimensionId } = getCurrencyConfig(currencyId);
+  if (dimensionId != null && !shouldDimensionWork(mergedPlayer, dimensionId))
     return createDecimal(0);
 
   if (isFunction(gainProperty) || !gainProperty.passiveGain) return gain;
@@ -80,7 +85,7 @@ export function calculateCurrencyPassiveGainFromGain(
 export function calculateEffectOnCurrency(
   mergedPlayer: MergedPlayer,
   currencyId: CurrencyId,
-  effectOn: CurrencyId,
+  effectOn: LiteralUnion<CurrencyId>,
 ) {
   const effectProperty = currencyEffectFormulas[currencyId];
   if (!effectProperty) return getDefaultCachedCurrencyEffect();

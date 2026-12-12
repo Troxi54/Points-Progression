@@ -1,5 +1,6 @@
 import type { DecimalSource } from "break_eternity.js";
 import createDecimal from "@core/utils/decimal";
+import { shardsConfig } from "@game/infiniteMode/features/shards/config";
 import Decimal from "break_eternity.js";
 
 export function calculateInfiniteModeResetLayerGoal(index: number) {
@@ -65,4 +66,23 @@ export function calculateInfiniteModeResetLayerBestRunEffect(
           : 1,
       ),
   );
+}
+
+export function calculateInfiniteModeResetLayerBestRunShardEffect(
+  bestRun: Decimal | null,
+  index: number,
+) {
+  if (
+    bestRun === null ||
+    bestRun.isNan() ||
+    !bestRun.isFinite() ||
+    bestRun.lessThanOrEqualTo(0) ||
+    index < shardsConfig.unlockAtLayer
+  )
+    return createDecimal(0);
+
+  const bestRunLimit = calculateInfiniteModeResetLayerBestRunLimit();
+
+  const base = Decimal.pow(4.75, index - shardsConfig.unlockAtLayer);
+  return base.multiply(bestRunLimit.log(bestRun.max(bestRunLimit)).pow(0.75));
 }

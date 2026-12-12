@@ -12,5 +12,5 @@ export function isInfiniteModeCurrencyUnlocked(
 
   if (index === 0) return true;
 
-  return hasInfiniteModeUpgrade(player, index, 4);
+  return hasInfiniteModeUpgrade(player, { layer: index, upgrade: 4 });
 }

@@ -72,4 +72,26 @@
     @apply text-gradient;
     background-image: var(--xagyros-states-gradient-description);
   }
+
+  .shard {
+    @apply text-gradient;
+    background-image: var(--shard-gradient);
+  }
+  .shard-effect {
+    @apply text-gradient;
+    background-image: var(--shard-gradient-effect);
+  }
+  .best-run-shard-effect {
+    @apply text-gradient;
+    background-image: var(--best-run-shard-gradient-effect);
+  }
+
+  .permanent-upgrades {
+    @apply text-gradient;
+    background-image: var(--permanent-upgrades-feature-gradient);
+  }
+  .permanent-upgrades-description {
+    @apply text-gradient;
+    background-image: var(--permanent-upgrades-feature-gradient-effect);
+  }
 }

@@ -1,5 +1,6 @@
 import type { EffectMode } from "@core/types/effect";
 import type { DecimalKeys } from "@core/types/keys";
+import type { LiteralUnion } from "@core/types/string";
 import type { DimensionId } from "@game/dimensions/ids";
 import type { Player } from "@game/player/schemas";
 import type { BooleanGetter } from "@game/player/types";
@@ -33,18 +34,20 @@ export type CurrencyId = DecimalKeys<
     | "xagoraNux"
     | "antiPoints"
     | "beneflux"
+    | "shards"
   >
 >;
 
 export interface CurrencyConfig<PE extends boolean = false> {
-  dimensionId: DimensionId;
+  dimensionId: DimensionId | null;
   layer: number | null;
+  infiniteMode: boolean;
   name: string | null | undefined;
   passiveGainWorks: BooleanGetter;
   affects:
     | Partial<
         Record<
-          CurrencyId,
+          LiteralUnion<CurrencyId>,
           PE extends true ? Partial<CurrencyEffectData> : CurrencyEffectData
         >
       >

@@ -279,3 +279,15 @@ export function parseNumberFormat(
     integerComma: integerCommaFormat(num),
   }[formatType];
 }
+
+export function formatNumberGenerationText(text: string, value: DecimalSource) {
+  const decimalValue = createDecimal(value);
+  const isNegative = decimalValue.lessThan(0);
+  const sign = isNegative ? "-" : "+";
+
+  return `${sign}${text}/s`;
+}
+
+export function formatNumberGeneration(value: DecimalSource) {
+  return formatNumberGenerationText(formatNumber(value), value);
+}

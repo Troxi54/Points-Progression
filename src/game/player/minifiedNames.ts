@@ -70,6 +70,7 @@ export const minifiedPlayerMap = createUniqueObject({
   everLeftAntinefit: 61,
   infiniteMode: 62,
   timeSlots: 63,
+  shards: 64,
 } as const satisfies Record<keyof PlayerBase, number>);
 
 export type MinifiedPlayerMap = typeof minifiedPlayerMap;

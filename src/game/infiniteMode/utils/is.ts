@@ -33,5 +33,5 @@ export function canUnlockInfiniteModeLayer(
     return infiniteModeEverPerformed(player, 0);
   }
 
-  return hasInfiniteModeUpgrade(player, layer - 1, 4);
+  return hasInfiniteModeUpgrade(player, { layer: layer - 1, upgrade: 4 });
 }

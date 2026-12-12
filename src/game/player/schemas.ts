@@ -139,6 +139,7 @@ export const PlayerBaseSchema = z.object({
   everLeftAntinefit: z.catch(z.boolean(), false),
   antiPoints: DecimalWithDefaultSchema,
   beneflux: DecimalWithDefaultSchema,
+  shards: DecimalWithDefaultSchema,
 });
 
 export const PlayerSchema = z.pipe(

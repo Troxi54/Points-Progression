@@ -1,5 +1,6 @@
 import type { MergedPlayer } from "@game/player/merged/types";
 import createDecimal from "@core/utils/decimal";
+import { calculateEffectOnCurrency } from "@game/currencies/utils/calculate";
 import { infiniteModeRepeatableUpgradesConfig } from "@game/infiniteMode/repeatableUpgrades/config";
 import { calculateInfiniteModeRepeatableUpgradeEffect } from "@game/infiniteMode/repeatableUpgrades/utils/calculate";
 import {
@@ -10,9 +11,11 @@ import { calculateInfiniteModeResetLayerBestRunEffect } from "@game/infiniteMode
 import Decimal from "break_eternity.js";
 
 export function calculateInfiniteModeCurrencyGain(
-  { player }: MergedPlayer,
+  mergedPlayer: MergedPlayer,
   index: number,
 ) {
+  const { player } = mergedPlayer;
+
   const { layers } = player.infiniteMode;
   const layer = layers[index];
 
@@ -22,6 +25,8 @@ export function calculateInfiniteModeCurrencyGain(
     calculateInfiniteModeRepeatableUpgradeEffect(index, repeatableUpgradeLvl);
 
   let bestRunMultiplier = createDecimal(1);
+  let shardMultiplier = createDecimal(1);
+
   if (index === 0) {
     layers.forEach((layer, i) => {
       const effect = calculateInfiniteModeResetLayerBestRunEffect(
@@ -31,6 +36,12 @@ export function calculateInfiniteModeCurrencyGain(
 
       bestRunMultiplier = bestRunMultiplier.multiply(effect);
     });
+
+    shardMultiplier = calculateEffectOnCurrency(
+      mergedPlayer,
+      "shards",
+      "pints",
+    );
   }
 
   const nextLayer = index + 1;
@@ -42,7 +53,8 @@ export function calculateInfiniteModeCurrencyGain(
 
   return currencyMultiplier
     .multiply(repeatableUpgradeMultiplier)
-    .multiply(bestRunMultiplier);
+    .multiply(bestRunMultiplier)
+    .multiply(shardMultiplier);
 }
 
 export function calculateInfiniteModeCurrencyEffect(

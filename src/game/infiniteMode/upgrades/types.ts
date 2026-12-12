@@ -16,3 +16,8 @@ export interface InfiniteModeUpgradeContainersConfig {
   secondLayer: InfiniteModeUpgradeContainerConfig;
   otherLayers: InfiniteModeUpgradeContainerConfig;
 }
+
+export interface InfiniteModeUpgradeId {
+  layer: number;
+  upgrade: number;
+}

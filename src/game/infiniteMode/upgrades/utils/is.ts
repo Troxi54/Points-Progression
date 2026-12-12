@@ -1,8 +1,16 @@
 import type { PlayerLike } from "@game/player/types";
+import type { InfiniteModeUpgradeId } from "../types";
 import { arrayLastIndex } from "@core/utils/array";
 import { parsePlayerLike } from "@game/player/utils";
 import { createInfiniteModeUpgradeVariantIndex } from "./create";
-import { hasInfiniteModeUpgrade } from "./has";
+import { hasInfiniteModePermanentUpgrade, hasInfiniteModeUpgrade } from "./has";
+
+export function areInfiniteModeUpgradeIdsEqual(
+  a: InfiniteModeUpgradeId | null,
+  b: InfiniteModeUpgradeId | null,
+): boolean {
+  return a?.layer === b?.layer && a?.upgrade === b?.upgrade;
+}
 
 export function shouldInfiniteModeUpgradeSpendCurrency(
   playerLike: PlayerLike,
@@ -16,7 +24,7 @@ export function shouldInfiniteModeUpgradeSpendCurrency(
   const { layers } = infiniteMode;
 
   for (let i = arrayLastIndex(layers); i > layerIndex; i--) {
-    if (hasInfiniteModeUpgrade(player, i, 1)) {
+    if (hasInfiniteModeUpgrade(player, { layer: i, upgrade: 1 })) {
       return false;
     }
   }
@@ -26,42 +34,44 @@ export function shouldInfiniteModeUpgradeSpendCurrency(
 
 export function shouldInfiniteModeUpgradeBeKept(
   playerLike: PlayerLike,
-  layerIndex: number,
-  upgradeNumber: number,
+  upgradeId: InfiniteModeUpgradeId,
 ): boolean {
   const player = parsePlayerLike(playerLike);
+  const { layer, upgrade } = upgradeId;
 
-  const nextLayer = layerIndex + 1;
+  if (hasInfiniteModePermanentUpgrade(player, upgradeId)) return true;
 
-  if (layerIndex === 0) {
-    switch (upgradeNumber) {
+  const nextLayer = layer + 1;
+
+  if (layer === 0) {
+    switch (upgrade) {
       case 1:
-        return hasInfiniteModeUpgrade(player, nextLayer, 2);
+        return hasInfiniteModeUpgrade(player, { layer: nextLayer, upgrade: 2 });
       case 2:
-        return hasInfiniteModeUpgrade(player, nextLayer, 3);
+        return hasInfiniteModeUpgrade(player, { layer: nextLayer, upgrade: 3 });
     }
   }
 
   const variantIndex = createInfiniteModeUpgradeVariantIndex(nextLayer);
   if (variantIndex === 0) {
-    return hasInfiniteModeUpgrade(player, nextLayer, upgradeNumber);
+    return hasInfiniteModeUpgrade(player, { layer: nextLayer, upgrade });
   }
 
-  if (upgradeNumber === 1 || upgradeNumber === 2) {
+  if (upgrade === 1 || upgrade === 2) {
     switch (variantIndex) {
       case 1:
-        return hasInfiniteModeUpgrade(player, nextLayer, 2);
+        return hasInfiniteModeUpgrade(player, { layer: nextLayer, upgrade: 2 });
       case 2:
-        return hasInfiniteModeUpgrade(player, nextLayer, 1);
+        return hasInfiniteModeUpgrade(player, { layer: nextLayer, upgrade: 1 });
     }
   }
 
-  if (upgradeNumber === 3 || upgradeNumber === 4) {
-    return hasInfiniteModeUpgrade(player, nextLayer, 3);
+  if (upgrade === 3 || upgrade === 4) {
+    return hasInfiniteModeUpgrade(player, { layer: nextLayer, upgrade: 3 });
   }
 
-  if (upgradeNumber === 5 || upgradeNumber === 6) {
-    return hasInfiniteModeUpgrade(player, nextLayer, 4);
+  if (upgrade === 5 || upgrade === 6) {
+    return hasInfiniteModeUpgrade(player, { layer: nextLayer, upgrade: 4 });
   }
 
   return false;
@@ -77,13 +87,12 @@ export function shouldAutomateInfiniteModeLayerUpgrades(
   const upgradeVariantIndex =
     createInfiniteModeUpgradeVariantIndex(sourceLayerIndex);
 
-  const upgradeNumberNeeded = [2, 1, 3][upgradeVariantIndex];
+  const upgradeNeeded = [2, 1, 3][upgradeVariantIndex];
 
-  return hasInfiniteModeUpgrade(
-    playerLike,
-    sourceLayerIndex,
-    upgradeNumberNeeded,
-  );
+  return hasInfiniteModeUpgrade(playerLike, {
+    layer: sourceLayerIndex,
+    upgrade: upgradeNeeded,
+  });
 }
 
 export function shouldAutoBuyInfiniteModeLayerUpgrades(

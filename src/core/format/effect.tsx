@@ -1,7 +1,7 @@
-import type { EffectMode } from "@core/types/effect";
 import type { CurrencyId } from "@game/currencies/types";
 import type { DecimalSource } from "break_eternity.js";
 import type { ReactNode } from "react";
+import type { EffectFormatMode } from "./types";
 import createDecimal from "@core/utils/decimal";
 import {
   formatCurrencyName,
@@ -11,38 +11,51 @@ import Pow from "@ui/components/base/Pow";
 import symbols from "@ui/symbols";
 import Decimal from "break_eternity.js";
 import pluralize from "pluralize";
-import { formatNumber } from "./number";
+import { formatNumber, formatNumberGeneration } from "./number";
 
 export function formatEffectSingular(
   effect: DecimalSource,
   affects: string,
-  mode: EffectMode = "multiply",
+  mode: EffectFormatMode = "multiply",
 ) {
   const decimalEffect = createDecimal(effect);
+  const formattedEffect = formatNumber(decimalEffect);
+
+  if (mode === "pow") {
+    return (
+      <>
+        {affects}
+        <Pow>{formattedEffect}</Pow>
+      </>
+    );
+  }
+
+  const affectsLabel = affects && ` ${affects}`;
 
   if (mode === "multiply") {
     const absEffect = decimalEffect.abs();
-    const currency = affects && ` ${affects}`;
 
     if (absEffect.lessThan(1) && absEffect.greaterThan(0)) {
-      return `${symbols.divide}${formatNumber(Decimal.divide(1, decimalEffect))}${currency}`;
+      return `${symbols.divide}${formatNumber(Decimal.divide(1, decimalEffect))}${affectsLabel}`;
     }
 
-    return `${symbols.multiply}${formatNumber(decimalEffect)}${currency}`;
+    return `${symbols.multiply}${formattedEffect}${affectsLabel}`;
   }
 
-  return (
-    <>
-      {affects}
-      <Pow>{formatNumber(effect)}</Pow>
-    </>
-  );
+  if (mode === "generate") {
+    return `${formatNumberGeneration(decimalEffect)}${affectsLabel}`;
+  }
+
+  const isNegative = decimalEffect.lessThan(0);
+  const sign = isNegative ? "-" : "+";
+
+  return `${sign}${formattedEffect}${affectsLabel}`;
 }
 
 export function formatEffect(
   effect: DecimalSource,
   affects: string,
-  mode: EffectMode = "multiply",
+  mode: EffectFormatMode = "multiply",
 ): ReactNode {
   return formatEffectSingular(effect, pluralize(affects), mode);
 }
@@ -50,7 +63,7 @@ export function formatEffect(
 export function formatEffectOnCurrency(
   effect: DecimalSource,
   affects: CurrencyId,
-  mode: EffectMode = "multiply",
+  mode: EffectFormatMode = "multiply",
 ) {
   let currencyName = formatCurrencyName(affects);
   if (!currencyName && mode === "pow") {

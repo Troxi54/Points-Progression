@@ -4,6 +4,7 @@ export default function getDefaultCurrencyConfig(): CurrencyConfig {
   return {
     dimensionId: "normal",
     layer: null,
+    infiniteMode: false,
     name: undefined,
     affects: null,
     effectMode: "multiply",

@@ -10,11 +10,11 @@ export default function gameLoopGenerateCurrencies(state: GameLoopPartState) {
   const { mergedPlayer } = state;
   const { player } = mergedPlayer;
 
+  generateCurrencies(mergedPlayer, state.deltaTime);
+
   if (isInInfiniteMode(player)) {
     generateInfiniteModeCurrencies(mergedPlayer, state.deltaTime);
   } else {
-    generateCurrencies(mergedPlayer, state.deltaTime);
-
     if (hasUpgradeById(player, "tier_3")) {
       generateOfflineResets(
         mergedPlayer,

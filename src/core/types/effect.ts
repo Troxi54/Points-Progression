@@ -1,1 +1,1 @@
-export type EffectMode = "multiply" | "pow";
+export type EffectMode = "multiply" | "pow" | "add";

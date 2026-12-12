@@ -1,6 +1,7 @@
 import type { CachedCurrency } from "@game/currencies/cachedData";
 import type { CurrencyId } from "@game/currencies/types";
 import type { CachedInfiniteModeLayer } from "@game/infiniteMode/cachedData";
+import type { InfiniteModeUpgradeId } from "@game/infiniteMode/upgrades/types";
 import type { TimeSlotId } from "@game/offline/ids";
 import type { CachedRepeatableUpgrade } from "@game/repeatableUpgrades/cachedData";
 import type { RepeatableUpgradeId } from "@game/repeatableUpgrades/ids";
@@ -45,6 +46,9 @@ export function getDefaultCachedPlayer() {
       highestResetDuration: 0,
       highestResetLayerIndex: 0,
       resetsAccumulator: 0,
+      shardsUnlocked: false,
+      selectedUpgradeId: null as InfiniteModeUpgradeId | null,
+      selectedUpgradePermanentCost: createDecimal(Infinity) as Decimal | null,
       layers: [] as CachedInfiniteModeLayer[],
     },
 

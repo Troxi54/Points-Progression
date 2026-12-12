@@ -1,8 +1,11 @@
 import type { GameLoopPartState } from "@game/gameLoop/types";
 import { syncCachedCurrencies } from "@game/currencies/utils/sync";
+import { areShardsUnlocked } from "@game/infiniteMode/features/shards/utils/is";
+import { validateInfiniteModeUpgradeSelection } from "@game/infiniteMode/upgrades/utils/select";
 import {
   everEnteredInfiniteMode,
   isInfiniteModeUnlocked,
+  isInInfiniteMode,
 } from "@game/infiniteMode/utils/is";
 import { syncCachedInfiniteModeLayers } from "@game/infiniteMode/utils/sync";
 import { unlockInfiniteModeLayers } from "@game/infiniteMode/utils/unlock";
@@ -11,7 +14,7 @@ import { syncCachedResetLayers } from "@game/resetLayers/utils/sync";
 
 export function gameLoopUpdateStates(state: GameLoopPartState) {
   const { mergedPlayer } = state;
-  const { cachedPlayer } = mergedPlayer;
+  const { player, cachedPlayer } = mergedPlayer;
 
   syncCachedCurrencies(cachedPlayer);
   syncCachedRepeatableUpgrades(cachedPlayer);
@@ -19,7 +22,12 @@ export function gameLoopUpdateStates(state: GameLoopPartState) {
 
   cachedPlayer.infiniteMode.unlocked = isInfiniteModeUnlocked(mergedPlayer);
   cachedPlayer.infiniteMode.everEntered = everEnteredInfiniteMode(mergedPlayer);
+  cachedPlayer.infiniteMode.shardsUnlocked = areShardsUnlocked(player);
 
   unlockInfiniteModeLayers(mergedPlayer.player);
   syncCachedInfiniteModeLayers(mergedPlayer);
+
+  if (isInInfiniteMode(player)) {
+    validateInfiniteModeUpgradeSelection(mergedPlayer);
+  }
 }

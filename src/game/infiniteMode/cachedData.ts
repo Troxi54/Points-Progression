@@ -9,6 +9,7 @@ export function getDefaultCachedInfiniteModeLayer() {
     repeatableUpgrade: getDefaultCachedRepeatableUpgrade(),
     resetLayer: getDefaultCachedResetLayer(),
     bestRunEffect: createDecimal(1),
+    bestRunShardEffect: createDecimal(0),
   };
 }
 

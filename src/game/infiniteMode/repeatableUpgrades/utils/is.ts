@@ -9,10 +9,10 @@ export function shouldInfiniteModeRepeatableUpgradeSpendCurrency(
   const player = parsePlayerLike(playerLike);
 
   if (layerIndex === 0) {
-    return !hasInfiniteModeUpgrade(player, layerIndex, 1);
+    return !hasInfiniteModeUpgrade(player, { layer: layerIndex, upgrade: 1 });
   }
 
-  return !hasInfiniteModeUpgrade(player, layerIndex, 5);
+  return !hasInfiniteModeUpgrade(player, { layer: layerIndex, upgrade: 5 });
 }
 
 export function shouldAutoBuyInfiniteModeRepeatableUpgrade(
@@ -22,8 +22,8 @@ export function shouldAutoBuyInfiniteModeRepeatableUpgrade(
   const player = parsePlayerLike(playerLike);
 
   if (layerIndex === 0) {
-    return hasInfiniteModeUpgrade(player, layerIndex, 2);
+    return hasInfiniteModeUpgrade(player, { layer: layerIndex, upgrade: 2 });
   }
 
-  return hasInfiniteModeUpgrade(player, layerIndex, 6);
+  return hasInfiniteModeUpgrade(player, { layer: layerIndex, upgrade: 6 });
 }
