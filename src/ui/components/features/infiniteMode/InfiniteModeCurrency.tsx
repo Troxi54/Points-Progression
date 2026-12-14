@@ -1,10 +1,11 @@
 import type { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
 import type { CSSProperties } from "react";
-import type {
-  CurrencyDisplayOptions,
-} from "../currency/CurrencyDisplay";
+import type { CurrencyDisplayOptions } from "../currency/CurrencyDisplay";
 import { formatEffectSingular } from "@core/format/effect";
-import { createColorGradient } from "@core/utils/color";
+import {
+  createColorGradient,
+  createReadableColorGradient,
+} from "@core/utils/color";
 import { mergeObjects } from "@core/utils/object";
 import cn from "@core/utils/tailwind";
 import {
@@ -88,10 +89,10 @@ function InfiniteModeCurrency({
           style={
             notFirstLayer
               ? ({
-                  "--main-text": createColorGradient(
+                  "--main-text": createReadableColorGradient(
                     createInfiniteModeCurrencyColors(index),
                   ),
-                  "--effect": createColorGradient(
+                  "--effect": createReadableColorGradient(
                     createInfiniteModeCurrencyEffectColors(index),
                   ),
                 } as CSSProperties)

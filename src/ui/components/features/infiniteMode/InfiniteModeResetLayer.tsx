@@ -4,7 +4,10 @@ import type { ResetLayerDisplayOptions } from "../resetLayer/ResetLayerDisplay";
 import { formatEffect, formatEffectOnCurrency } from "@core/format/effect";
 import { formatBestRunTime, formatTime } from "@core/format/time";
 import { loopArray } from "@core/utils/array";
-import { createColorGradient } from "@core/utils/color";
+import {
+  createColorGradient,
+  createReadableColorGradient,
+} from "@core/utils/color";
 import { infiniteModeConfig } from "@game/infiniteMode/config";
 import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
 import { getInfiniteModeMainCurrency } from "@game/infiniteMode/currencies/utils/get";
@@ -114,7 +117,7 @@ function InfiniteModeResetLayer({ index, ...props }: Props) {
             <span
               className="text-gradient"
               style={{
-                backgroundImage: createColorGradient(
+                backgroundImage: createReadableColorGradient(
                   createInfiniteModeEffectColors(index),
                 ),
               }}

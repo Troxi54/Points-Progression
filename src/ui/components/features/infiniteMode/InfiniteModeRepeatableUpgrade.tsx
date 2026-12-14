@@ -1,12 +1,13 @@
 import type { PlayerSelectorFn } from "@ui/hooks/usePlayer/types";
 import type { CSSProperties } from "react";
-import type {
-  RepeatableUpgradeDisplayOptions,
-} from "../repeatableUpgrade/RepeatableUpgradeDisplay";
+import type { RepeatableUpgradeDisplayOptions } from "../repeatableUpgrade/RepeatableUpgradeDisplay";
 import { formatEffectSingular } from "@core/format/effect";
 
 import { formatNumber } from "@core/format/number";
-import { createColorGradient } from "@core/utils/color";
+import {
+  createColorGradient,
+  createReadableColorGradient,
+} from "@core/utils/color";
 import { mergeObjects } from "@core/utils/object";
 import cn from "@core/utils/tailwind";
 import { createInfiniteModeCurrencyColors } from "@game/infiniteMode/currencies/utils/color";
@@ -98,12 +99,12 @@ function InfiniteModeRepeatableUpgrade({
           backgroundImage: backgroundGradient,
           "--border": backgroundGradient,
           "--border-hover": currencyGradient,
-          "--text": currencyGradient,
+          "--text": createReadableColorGradient(currencyColors),
           "--text-singular": currencySingularColor,
           "--text-hover": deriveInfiniteModeRepeatableUpgradeHoverColor(
             currencySingularColor,
           ),
-          "--effect": createColorGradient(
+          "--effect": createReadableColorGradient(
             createInfiniteModeRepeatableUpgradeEffectColors(index),
           ),
         } as CSSProperties

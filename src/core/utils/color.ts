@@ -9,6 +9,14 @@ export function createColorGradient(
   return `linear-gradient(${angle}deg, ${colors.map((color) => color.toHex()).join(", ")})`;
 }
 
+export function createReadableColorGradient(
+  colors: Colordx[],
+  angle: number = 90,
+  minLightness: number = 0.3,
+) {
+  return createColorGradient(deriveReadableColors(colors, minLightness), angle);
+}
+
 export function preserveColorBrightness(
   original: Colordx,
   modified: Colordx,
@@ -24,4 +32,15 @@ export function preserveColorBrightness(
   return difference > 0
     ? modified.lighten(difference / 255, { space: "oklch" })
     : modified;
+}
+
+export function deriveReadableColors(
+  colors: Colordx[],
+  minLightness: number = 0.3,
+) {
+  return colors.map((color) => {
+    return color.lightness() < minLightness
+      ? color.lightness(minLightness)
+      : color;
+  });
 }

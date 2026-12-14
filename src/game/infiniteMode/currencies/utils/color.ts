@@ -25,7 +25,7 @@ export function createInfiniteModeCurrencyColors(index: number) {
 export function deriveInfiniteModeCurrencyBackgroundColor(color: Colordx) {
   return color
     .desaturate(0.6679, { relative: true, space: "oklch" })
-    .darken(0.6, { relative: true, space: "oklch" });
+    .darken(0.63, { relative: true, space: "oklch" });
 }
 
 export function createInfiniteModeCurrencyBackgroundColors(index: number) {
