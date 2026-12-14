@@ -6,7 +6,7 @@ const nullithUpgrades = createUpgradeContainerConfig({
     {
       id: "nullith_1",
       description:
-        "Automates Reset and Tier upgrades, prevents Reset, Tier, and Vermyros upgrades, and Core Upgrade from spending anything",
+        "Automates Reset and Tier upgrades, prevents Reset, Tier, and Vermyros upgrades, and Core Upgrade from spending anything. Also unlocks Infinite Mode (optional side content)",
       cost: 49674,
     },
     {
@@ -50,7 +50,7 @@ const nullithUpgrades = createUpgradeContainerConfig({
     {
       id: "nullith_8",
       description:
-        "Unlocks Nexus and generates Nullions equal to 1% of your Nullith Reset generation. Also unlocks Infinite Mode (optional side content)",
+        "Unlocks Nexus and generates Nullions equal to 1% of your Nullith Reset generation",
       cost: "1e1250",
     },
     {

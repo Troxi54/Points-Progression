@@ -28,7 +28,7 @@ const InfoMenu = () => {
   return (
     <Overlay
       menuId="info"
-      menuClassName="w-1/2 h-2/3 p-0"
+      menuClassName="w-1/2 h-[68%] p-0"
       containerClassName="w-full h-9/10 overflow-x-hidden overflow-y-auto px-[2em]"
       menuChildren={
         <Container

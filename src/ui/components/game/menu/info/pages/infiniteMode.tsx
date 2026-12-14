@@ -9,7 +9,7 @@ function MenuInfoInfiniteModePage() {
         Infinite Mode
       </Heading>
       <Paragraph>
-        This is an endless progression mode unlocked at Nexus. Everything here
+        This is an endless progression mode unlocked at Nullith. Everything here
         is procedurally generated, including unique names and colors, upgrades,
         and currency scalings. There's no end, and there's always something new
         to unlock. It's intended to be played when you hit long timewalls or
@@ -26,6 +26,7 @@ function MenuInfoInfiniteModePage() {
           calculated based on how long you've been away from it.
         </li>
         <li>All players share the same gameplay seed.</li>
+        <li>Infinite Mode does not use AI.</li>
       </List>
     </>
   );

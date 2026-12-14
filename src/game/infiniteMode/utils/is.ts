@@ -13,7 +13,7 @@ export function isInInfiniteMode(playerLike: PlayerLike): boolean {
 export function isInfiniteModeUnlocked(playerLike: PlayerLike): boolean {
   const player = parsePlayerLike(playerLike);
 
-  return hasUpgradeById(player, "nullith_8");
+  return hasUpgradeById(player, "nullith_1");
 }
 
 export function everEnteredInfiniteMode(playerLike: PlayerLike): boolean {
