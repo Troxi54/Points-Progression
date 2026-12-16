@@ -8,6 +8,10 @@ Source code for the incremental game Points Progression.
 - TypeScript
 - Tailwind CSS
 
+## Documentation
+
+See the [documentation](docs/README.md) for information about the project's structure, architecture, and implementation.
+
 ## Requirements
 
 - Node.js
