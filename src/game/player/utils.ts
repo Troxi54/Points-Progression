@@ -9,6 +9,7 @@ import type { MergedPlayer, PartialMergedPlayer } from "./merged/types";
 import type { Player } from "./schemas";
 import type { PlayerState } from "./store/types";
 import type { PartialPlayer, PlayerLike, ValueGetter } from "./types";
+import { mergeObjects } from "@core/utils/object";
 import { refreshGame } from "@main/update";
 import { getDefaultCachedPlayer } from "./cached/default";
 import { loadPlayerFromData } from "./persistence/load";
@@ -27,6 +28,10 @@ export function resetPlayerData() {
 export function resetPlayerDataAndGame() {
   resetPlayerData();
   refreshGame();
+}
+
+export function createPlayer(overrides?: PartialPlayer) {
+  return mergeObjects(getDefaultPlayer(), overrides);
 }
 
 export function parsePlayerLike<T extends PlayerLike>(

@@ -10,12 +10,23 @@ import type {
   PartialMergedPlayer,
 } from "./types";
 import { objectAssign } from "@core/utils/object";
+import { createCachedPlayer } from "../cached/utils";
+import { createPlayer } from "../utils";
 
 export function mergePlayer(
   player: Player,
   cachedPlayer: CachedPlayer,
 ): MergedPlayer {
   return { player, cachedPlayer };
+}
+
+export function createMergedPlayer(
+  overrides?: PartialMergedPlayer,
+): MergedPlayer {
+  return mergePlayer(
+    createPlayer(overrides?.player),
+    createCachedPlayer(overrides?.cachedPlayer),
+  );
 }
 
 export function mergePartialPlayer(

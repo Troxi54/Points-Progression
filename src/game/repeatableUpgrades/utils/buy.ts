@@ -49,7 +49,7 @@ function buyRepeatableUpgrade(
     currentCost,
   );
 
-  if (bulk.lessThanOrEqualTo(0)) return;
+  if (bulk.isNan() || bulk.lessThanOrEqualTo(0)) return;
 
   const newLevel = currentLevel.plus(bulk);
   const costWithBulk = calculateRepeatableUpgradeCost(
@@ -71,12 +71,16 @@ function buyRepeatableUpgrade(
   }
 
   player.repeatableUpgrades[repeatableUpgradeId] = newLevel;
+
+  return true;
 }
 
 export function buyRepeatableUpgradeMax(
   mergedPlayer: MergedPlayer,
   repeatableUpgradeId: RepeatableUpgradeId,
 ) {
-  buyRepeatableUpgrade(mergedPlayer, repeatableUpgradeId);
+  const result = buyRepeatableUpgrade(mergedPlayer, repeatableUpgradeId);
   updateCachedRepeatableUpgrade(mergedPlayer, repeatableUpgradeId);
+
+  return result;
 }
