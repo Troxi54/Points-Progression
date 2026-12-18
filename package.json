@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@colordx/core": "7.6.0",
-    "@radix-ui/react-slot": "1.5.3",
+    "@radix-ui/react-slot": "1.5.4",
     "@zod/mini": "4.6.7",
     "break_eternity.js": "2.2.2",
     "class-variance-authority": "0.7.1",
