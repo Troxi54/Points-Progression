@@ -19,20 +19,20 @@
     "test": "vitest"
   },
   "dependencies": {
-    "@colordx/core": "7.6.0",
+    "@colordx/core": "7.6.1",
     "@radix-ui/react-slot": "1.5.4",
     "@zod/mini": "4.6.7",
     "break_eternity.js": "2.2.2",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
-    "immer": "11.2.15",
+    "immer": "11.2.26",
     "lz-string": "1.5.0",
     "pluralize": "8.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tailwind-merge": "3.7.3",
     "use-sync-external-store": "1.7.0",
-    "zustand": "5.1.0"
+    "zustand": "5.1.1"
   },
   "devDependencies": {
     "@antfu/eslint-config": "10.0.0",
@@ -42,7 +42,7 @@
     "@types/pluralize": "0.0.33",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.1",
+    "@vitejs/plugin-react": "6.4.0",
     "eslint": "10.17.0",
     "eslint-plugin-react-refresh": "0.5.8",
     "gh-pages": "6.3.0",
@@ -52,7 +52,7 @@
     "rollup-plugin-visualizer": "7.3.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "vite": "8.4.4",
+    "vite": "8.4.5",
     "vitest": "5.1.2"
   }
 }
