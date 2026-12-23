@@ -48,14 +48,14 @@ function XagyrosStateComponent({
       className={cn("min-w-[15em] flex-1", className)}
       onClick={() => activate(state)}
     >
-      <Heading
-        level={3}
-        className={cn(textClassName)}
-        style={{
-          textDecoration: isActive ? "underline" : "none",
-        }}
-      >
+      <Heading level={3} className={cn(textClassName)}>
         {title}
+        {isActive && (
+          <>
+            {" "}
+            <span className={cn("text-[0.6em]")}>(active)</span>
+          </>
+        )}
       </Heading>
       <CurrencyContent
         currencyId={currencyId}
