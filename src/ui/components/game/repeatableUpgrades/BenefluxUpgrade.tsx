@@ -5,7 +5,7 @@ function BenefluxUpgrade() {
   return (
     <RepeatableUpgrade
       repeatableUpgradeId="beneflux"
-      className="group bg-beneflux-upgrade-bg hover:border-beneflux"
+      className="group bg-beneflux-upgrade-bg before:border-beneflux"
       textClassName="text-beneflux group-hover:text-beneflux-upgrade-hover"
       effectClassName="text-beneflux-upgrade-effect"
       effectChildren={(effect, affects) =>

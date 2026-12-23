@@ -3,6 +3,7 @@
 
   -webkit-text-fill-color: transparent;
   -webkit-background-clip: text;
+
   & sub,
   & sup {
     background-clip: inherit;
@@ -20,7 +21,6 @@
 
 @utility border-image-gradient {
   border-image-slice: 1;
-  transition-property: border-image;
 }
 
 @utility animated-gradient {

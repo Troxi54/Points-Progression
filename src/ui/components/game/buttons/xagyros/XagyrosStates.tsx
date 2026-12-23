@@ -29,14 +29,14 @@ function XagyrosStatesComponent() {
         <XagyrosStateComponent
           state="dertoints"
           title="Dertoints"
-          className="bg-dertoint-upgrade-bg hover:border-dertoint-upgrade-accent"
+          className="bg-dertoint-upgrade-bg before:border-dertoint-upgrade-accent"
           textClassName="text-dertoint-upgrade-accent"
           effectClassName="text-dertoint-upgrade-effect"
         />
         <XagyrosStateComponent
           state="points"
           title="Points"
-          className="bg-point-upgrade-bg hover:border-point-upgrade-accent"
+          className="bg-point-upgrade-bg before:border-point-upgrade-accent"
           textClassName="text-point-upgrade-accent"
           effectClassName="text-point-upgrade-effect"
         />
@@ -44,17 +44,16 @@ function XagyrosStatesComponent() {
           state="nullithResets"
           title="Nullith Resets"
           className={cn(
-            "[background-image:var(--nullith-gradient-bg)]",
-            "border-image-gradient [border-image-source:var(--nullith-gradient-bg)] hover:[border-image-source:var(--nullith-gradient)]",
+            "[background:var(--nullith-gradient-bg)]",
+            "before:border-image-gradient before:[border-image:var(--nullith-gradient)]",
           )}
         />
         <XagyrosStateComponent
           state="nux"
           title="Nux"
           className={cn(
-            "[background-image:var(--nuxar-gradient-bg)]",
-            "border-image-gradient [border-image-source:var(--nuxar-gradient-bg)]",
-            "hover:[border-image-source:var(--nuxar-gradient-border)]",
+            "[background:var(--nuxar-gradient-bg)]",
+            "before:border-image-gradient before:[border-image:var(--nuxar-gradient-border)]",
           )}
           textClassName="nuxar"
           effectClassName="nuxar-description"

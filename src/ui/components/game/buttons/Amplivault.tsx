@@ -59,12 +59,8 @@ function Amplivault() {
       className={cn(
         "flex w-full flex-col items-center",
         state.amplivaultBroken
-          ? cn(
-              "[background-image:var(--broken-amplivault-gradient-bg)]",
-              "border-image-gradient [border-image-source:var(--broken-amplivault-gradient-bg)]",
-              "hover:[border-image-source:var(--broken-amplivault-gradient)]",
-            )
-          : "bg-amplivault-bg hover:border-amplivault",
+          ? "before:border-image-gradient [background:var(--broken-amplivault-gradient-bg)] before:[border-image:var(--broken-amplivault-gradient)]"
+          : "bg-amplivault-bg before:border-amplivault",
       )}
       onClick={toggleAmplivault}
       aria-label="Enter Amplivault"

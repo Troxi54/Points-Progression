@@ -17,9 +17,7 @@ function Nuxar() {
   return (
     <Button
       className={cn(
-        "[background-image:var(--nuxar-gradient-bg)]",
-        "border-image-gradient [border-image-source:var(--nuxar-gradient-bg)]",
-        "hover:[border-image-source:var(--nuxar-gradient-border)]",
+        "before:border-image-gradient [background:var(--nuxar-gradient-bg)] before:[border-image:var(--nuxar-gradient-border)]",
       )}
       onClick={triggerNuxar}
       aria-label="Trigger Nuxar"

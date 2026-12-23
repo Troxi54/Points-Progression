@@ -4,7 +4,6 @@ import {
   handleDecimalInputOnBlur,
   handleDecimalInputOnChange,
 } from "@core/utils/input";
-import cn from "@core/utils/tailwind";
 import {
   formatCurrencyNameEmptylessPlural,
   pluralizeCurrency,
@@ -67,11 +66,8 @@ function Nullifice() {
 
   return (
     <Button
-      className={cn(
-        "[background-image:var(--nullifice-gradient-bg)]",
-        "border-image-gradient [border-image-source:var(--nullifice-gradient-bg)]",
-        "hover:[border-image-source:var(--nullifice-gradient)]",
-      )}
+      className="before:border-image-gradient [background:var(--nullifice-gradient-bg)] before:[border-image:var(--nullifice-gradient)]"
+
       onClick={triggerNullifice}
     >
       <Paragraph>

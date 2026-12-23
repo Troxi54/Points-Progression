@@ -97,8 +97,7 @@ function InfiniteModeRepeatableUpgrade({
       style={
         {
           backgroundImage: backgroundGradient,
-          "--border": backgroundGradient,
-          "--border-hover": currencyGradient,
+          "--border": currencyGradient,
           "--text": createReadableColorGradient(currencyColors),
           "--text-singular": currencySingularColor,
           "--text-hover": deriveInfiniteModeRepeatableUpgradeHoverColor(
@@ -109,7 +108,7 @@ function InfiniteModeRepeatableUpgrade({
           ),
         } as CSSProperties
       }
-      className="group border-image-gradient [border-image-source:var(--border)] hover:[border-image-source:var(--border-hover)]"
+      className="group before:border-image-gradient before:[border-image:var(--border)]"
       textClassName={cn(
         isCurrencySingularColor
           ? "text-(--text-singular) group-hover:text-(--text-hover)"

@@ -15,8 +15,8 @@ function SliphToggle() {
   return (
     <Button
       className={cn(
-        "[background-image:var(--sliph-gradient-bg)]",
-        "border-image-gradient [border-image-source:var(--sliph-gradient-bg)] hover:[border-image-source:var(--sliph-gradient)]",
+        "[background:var(--sliph-gradient-bg)]",
+        "before:border-image-gradient before:[border-image:var(--sliph-gradient)]",
       )}
       onClick={toggleSliph}
       aria-label="Toggle Sliph"

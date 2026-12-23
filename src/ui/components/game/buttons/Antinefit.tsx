@@ -13,7 +13,7 @@ function Antinefit() {
   return (
     <Button
       onClick={toggleAntinefit}
-      className="bg-antinefit-bg hover:border-antinefit"
+      className="bg-antinefit-bg before:border-antinefit"
     >
       <Container className="bg-antinefit-animation-bg border-antinefit-animation-border relative size-20 overflow-hidden border-2 *:absolute">
         <Container className="*:border-antinefit-animation-border *:absolute *:size-20 *:border-2">

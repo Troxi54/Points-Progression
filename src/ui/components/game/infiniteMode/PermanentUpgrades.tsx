@@ -38,7 +38,7 @@ function PermanentUpgrades() {
 
   return (
     <Button
-      className="border-image-gradient [background-image:var(--permanent-upgrades-feature-gradient-bg)] [border-image-source:var(--permanent-upgrades-feature-gradient-bg)] hover:[border-image-source:var(--permanent-upgrades-feature-gradient)]"
+      className="before:border-image-gradient [background:var(--permanent-upgrades-feature-gradient-bg)] before:[border-image:var(--permanent-upgrades-feature-gradient)]"
       onClick={onClick}
     >
       <Paragraph>

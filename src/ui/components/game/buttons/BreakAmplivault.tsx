@@ -25,7 +25,7 @@ function BreakAmplivault() {
     </Container>
   ) : (
     <Button
-      className="from-break-amplivault-bg-1 to-break-amplivault-bg-2 border-image-gradient bg-linear-to-t [border-image-source:linear-gradient(to_top,var(--color-break-amplivault-bg-1),var(--color-break-amplivault-bg-2))] hover:[border-image-source:linear-gradient(to_top,var(--color-break-amplivault-1),var(--color-break-amplivault-2))]"
+      className="from-break-amplivault-bg-1 to-break-amplivault-bg-2 before:border-image-gradient bg-linear-to-t before:[border-image:linear-gradient(to_top,var(--color-break-amplivault-1),var(--color-break-amplivault-2))]"
       onClick={breakAmplivault}
     >
       <Heading

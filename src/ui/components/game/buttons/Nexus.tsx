@@ -1,5 +1,4 @@
 import { integerCommaFormat } from "@core/format/number";
-import cn from "@core/utils/tailwind";
 import { formatCurrency } from "@game/currencies/utils/format";
 import nexusMilestones from "@game/features/nexus/data";
 import { buyNexus } from "@game/features/nexus/utils/buy";
@@ -43,10 +42,8 @@ function Nexus() {
 
   return (
     <Button
-      className={cn(
-        "items-center [background-image:var(--nexus-gradient-bg)]",
-        "border-image-gradient [border-image-source:var(--nexus-gradient-bg)] hover:[border-image-source:var(--nexus-gradient)]",
-      )}
+      className="before:border-image-gradient items-center [background:var(--nexus-gradient-bg)] before:[border-image:var(--nexus-gradient)]"
+
       onClick={buyNexus}
     >
       <Paragraph>

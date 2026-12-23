@@ -4,7 +4,7 @@ function NullithUpgrade() {
   return (
     <RepeatableUpgrade
       repeatableUpgradeId="nullith"
-      className="group bg-nullith-upgrade-bg hover:border-nullith-upgrade"
+      className="group bg-nullith-upgrade-bg before:border-nullith-upgrade"
       textClassName="text-nullith-upgrade group-hover:text-nullith-upgrade-hover"
       effectClassName="text-nullith-upgrade-effect"
     />

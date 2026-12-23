@@ -90,7 +90,7 @@ function InfiniteModeResetLayer({ index, ...props }: Props) {
       everPerformed={state.everPerformed}
       goal={goal}
       isLocked={isLocked}
-      progressFillClassName="[background-image:var(--fill-background)]"
+      progressFillClassName="[background:var(--fill-background)]"
       animatedBarOptions={{
         gradientStep: "500px",
         gradientAngle: `${createInfiniteModeResetLayerGradientAngle(index)}deg`,
