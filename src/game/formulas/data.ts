@@ -54,7 +54,7 @@ const formulas = {
     const newBestRun =
       bestRun && !override ? bestRun.min(runDecimal) : runDecimal;
 
-    return newBestRun.clamp(lowestLimit, resetResetLayerConfig.worstRunLimit);
+    return newBestRun.max(lowestLimit);
   },
   bestPointsOfRun({ player }) {
     const value = everPerformed(player, "reset")
