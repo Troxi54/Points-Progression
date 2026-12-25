@@ -30,7 +30,9 @@ function InfiniteModeCurrency({
 }: CurrencyComponentProps) {
   const notFirstLayer = index !== 0;
 
-  const pinnedRef = usePinnedCurrencyVisibility(notFirstLayer ? null : "pints");
+  const pinnedRef = usePinnedCurrencyVisibility(
+    notFirstLayer ? undefined : "pints",
+  );
 
   return (
     <Container
