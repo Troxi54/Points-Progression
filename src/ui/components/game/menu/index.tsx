@@ -13,12 +13,12 @@ import PinnedCurrency from "./PinnedCurrency";
 function Menu() {
   return (
     <>
-      <Container className="fixed inset-x-0 top-0 z-10 grid grid-cols-[minmax(0,1fr)_auto_minmax(min-content,1fr)] gap-[0.5em] text-[max(0.75rem,1.6vmin)]">
+      <Container className="pointer-events-none fixed inset-x-0 top-0 z-10 grid grid-cols-[minmax(0,1fr)_auto_minmax(min-content,1fr)] gap-[0.5em] text-[max(0.75rem,1.6vmin)]">
         <PinnedCurrency />
 
         <Container
           asChild
-          className="bg-open-menu-container-bg z-10 col-start-3 h-[5em] w-fit flex-row-reverse justify-start gap-[0.5em] justify-self-end rounded-bl-[1em] p-[0.6em] select-text"
+          className="bg-open-menu-container-bg pointer-events-auto z-10 col-start-3 h-[5em] w-fit flex-row-reverse justify-start gap-[0.5em] justify-self-end rounded-bl-[1em] p-[0.6em] select-text"
         >
           <nav>
             <SettingsButton />
