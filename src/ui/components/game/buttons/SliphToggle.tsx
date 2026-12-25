@@ -1,5 +1,5 @@
 import cn from "@core/utils/tailwind";
-import { isDimension } from "@game/dimensions/utils/compare";
+import { areDimensionsEqual } from "@game/dimensions/utils/is";
 import { toggleSliph } from "@game/features/sliph/utils";
 import Button from "@ui/components/base/Button";
 import { usePlayerFields } from "@ui/hooks/usePlayer";
@@ -10,7 +10,7 @@ function SliphToggle() {
     player: ["dimensionId"],
   });
 
-  const isSliph = isDimension(state.dimensionId, "sliph");
+  const isSliph = areDimensionsEqual(state.dimensionId, "sliph");
 
   return (
     <Button

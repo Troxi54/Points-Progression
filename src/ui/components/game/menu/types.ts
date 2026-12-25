@@ -1,3 +1,7 @@
+import type {
+  PinnedCurrencyId,
+  PinnedCurrencyVisibility,
+} from "@game/currencies/types";
 import type { InfoMenuPageId } from "./info/pages/types";
 
 export type MenuId =
@@ -19,4 +23,12 @@ export interface MenuStore {
   openExclusive: (menu: MenuId) => void;
   infoMenuPage: InfoMenuPageId;
   setInfoMenuPage: (page: InfoMenuPageId) => void;
+  pinnedCurrencyVisibility: Partial<
+    Record<PinnedCurrencyId, PinnedCurrencyVisibility>
+  >;
+
+  setPinnedCurrencyVisibility: (
+    id: PinnedCurrencyId,
+    visibility: PinnedCurrencyVisibility | undefined,
+  ) => void;
 }

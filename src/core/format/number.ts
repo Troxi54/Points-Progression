@@ -285,7 +285,7 @@ export function formatNumberGenerationText(text: string, value: DecimalSource) {
   const isNegative = decimalValue.lessThan(0);
   const sign = isNegative ? "-" : "+";
 
-  return `${sign}${text}/s`;
+  return `${sign}${text}/\u2060s`;
 }
 
 export function formatNumberGeneration(value: DecimalSource) {

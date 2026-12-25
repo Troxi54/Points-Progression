@@ -1,7 +1,7 @@
 import type { ChildrenProps } from "@core/types/react";
 import type { DimensionId } from "@game/dimensions/ids";
 import type { ComponentType } from "react";
-import { isDimension } from "@game/dimensions/utils/compare";
+import { areDimensionsEqual } from "@game/dimensions/utils/is";
 import { getPlayerState } from "@game/player/store";
 
 interface Props extends ChildrenProps {
@@ -11,7 +11,8 @@ interface Props extends ChildrenProps {
 
 function Dimension({ dimensionId, children, layers }: Props) {
   const { mergedPlayer } = getPlayerState();
-  if (!isDimension(dimensionId, mergedPlayer.player.dimensionId)) return null;
+  if (!areDimensionsEqual(dimensionId, mergedPlayer.player.dimensionId))
+    return null;
 
   return (
     <>

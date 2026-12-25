@@ -5,7 +5,7 @@ import type { CurrencyId } from "../types";
 import createDecimal from "@core/utils/decimal";
 import { isFunction } from "@core/utils/function";
 import { hasKey } from "@core/utils/object";
-import { shouldDimensionWork } from "@game/dimensions/utils/check";
+import { shouldDimensionWork } from "@game/dimensions/utils/is";
 import currencyEffectFormulas from "@game/formulas/currencies/effects";
 import currencyGainFormulas from "@game/formulas/currencies/gains";
 import mainFormulas from "@game/formulas/main";

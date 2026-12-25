@@ -1,15 +1,34 @@
 import type { MergedPlayer } from "@game/player/merged/types";
+import type { PlayerLike } from "@game/player/types";
 import type { DimensionId } from "../ids";
-import { parseValueGetter } from "@game/player/utils";
-import { isDimension } from "./compare";
+import { parsePlayerLike, parseValueGetter } from "@game/player/utils";
 import { getDimensionData } from "./get";
+
+export function areDimensionsEqual(
+  left: DimensionId,
+  right: DimensionId,
+): boolean {
+  return left === right;
+}
+
+export function isInDimension(
+  playerLike: PlayerLike,
+  dimensionId: DimensionId,
+) {
+  const player = parsePlayerLike(playerLike);
+  const currentDimensionId = player.dimensionId;
+
+  if (currentDimensionId == null) return false;
+
+  return areDimensionsEqual(currentDimensionId, dimensionId);
+}
 
 export function shouldDimensionWork(
   mergedPlayer: MergedPlayer,
   dimensionId: DimensionId,
 ): boolean {
   const currentId = mergedPlayer.player.dimensionId;
-  if (isDimension(currentId, dimensionId)) return true;
+  if (areDimensionsEqual(currentId, dimensionId)) return true;
 
   const currentDimensionData = getDimensionData(currentId);
 

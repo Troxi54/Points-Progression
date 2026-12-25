@@ -1,16 +1,21 @@
 import type { LiteralUnion } from "@core/types/string";
 import type { CachedPlayerLike } from "@game/player/cached/types";
+import type { MergedPlayer } from "@game/player/merged/types";
 import type Decimal from "break_eternity.js";
 import type { CachedCurrency } from "../cachedData";
-import type { CurrencyId } from "../types";
+import type { CurrencyId, PinnedCurrencyId } from "../types";
 import { isDecimal } from "@core/utils/decimal";
 import { objectFromEntries } from "@core/utils/object";
-import { parseCachedPlayerLike } from "@game/player/utils";
+import { parseCachedPlayerLike, parseValueGetter } from "@game/player/utils";
 import {
   getDefaultCachedCurrency,
   getDefaultCachedCurrencyEffect,
 } from "../cachedData";
 import currencyConfig from "../data";
+import {
+  pinnedCurrencyConfigs,
+  pinnedCurrencyConfigsById,
+} from "../pinnedCurrency";
 
 export function getCurrencyConfig(currencyId: CurrencyId) {
   return currencyConfig[currencyId];
@@ -68,4 +73,17 @@ export function getCurrencyEffectOn(
 ): Decimal {
   const effectProp = getCurrencyEffect(cachedPlayerLike, currencyFrom);
   return parseCurrencyEffect(effectProp, effectOn);
+}
+
+export function getPinnedCurrencyConfig(id: PinnedCurrencyId) {
+  return pinnedCurrencyConfigsById[id];
+}
+
+export function getCurrentPinnedCurrencyId(mergedPlayer: MergedPlayer) {
+  const config = pinnedCurrencyConfigs.find((config) =>
+    parseValueGetter(config.condition, mergedPlayer),
+  );
+  if (!config) return;
+
+  return config.id;
 }

@@ -6,21 +6,17 @@ import {
   createColorGradient,
   createReadableColorGradient,
 } from "@core/utils/color";
-import { mergeObjects } from "@core/utils/object";
 import cn from "@core/utils/tailwind";
 import {
   createInfiniteModeCurrencyBackgroundColors,
   createInfiniteModeCurrencyColors,
   createInfiniteModeCurrencyEffectColors,
 } from "@game/infiniteMode/currencies/utils/color";
-import {
-  formatInfiniteModeCurrencyName,
-  formatInfiniteModeCurrencyNamePlural,
-} from "@game/infiniteMode/currencies/utils/format";
+import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
 import Container from "@ui/components/base/Container";
 import Paragraph from "@ui/components/base/Paragraph";
-import { usePlayer } from "@ui/hooks/usePlayer";
-import CurrencyDisplay from "../currency/CurrencyDisplay";
+import InfiniteModeCurrencyContent from "./InfiniteModeCurrencyContent";
+import { usePinnedCurrencyVisibility } from "@ui/hooks/usePinnedCurrencyVisibility";
 
 export interface CurrencyComponentProps extends CurrencyDisplayOptions {
   index: number;
@@ -32,38 +28,13 @@ function InfiniteModeCurrency({
   playerSelector,
   ...props
 }: CurrencyComponentProps) {
-  const state = usePlayer(
-    (state) => {
-      const cachedCurrencyData =
-        state.mergedPlayer.cachedPlayer.infiniteMode.layers[index].currency;
+  const notFirstLayer = index !== 0;
 
-      const effect = cachedCurrencyData?.effect;
-
-      const currencySelection = {
-        currencyValue:
-          state.mergedPlayer.player.infiniteMode.layers[index].currency,
-        currencyGain: cachedCurrencyData?.gain,
-        currencyPassiveGain: cachedCurrencyData?.passiveGain,
-        currencyEffect: effect,
-      };
-
-      const finalSelection = mergeObjects(
-        currencySelection,
-        playerSelector?.(state),
-      );
-
-      return finalSelection;
-    },
-    { useFormat: true },
-  );
-
-  const { currencyValue, currencyGain, currencyPassiveGain } = state;
-  const currencyName = formatInfiniteModeCurrencyNamePlural(index);
-
-  const notFirstLayer = index > 0;
+  const pinnedRef = usePinnedCurrencyVisibility(notFirstLayer ? null : "pints");
 
   return (
     <Container
+      ref={pinnedRef}
       style={
         notFirstLayer
           ? {
@@ -75,12 +46,8 @@ function InfiniteModeCurrency({
       }
     >
       <Paragraph>
-        <CurrencyDisplay
-          name={currencyName}
-          value={currencyValue}
-          gain={currencyGain}
-          passiveGain={currencyPassiveGain}
-          passiveGainWorks
+        <InfiniteModeCurrencyContent
+          index={index}
           mainTextClassName={cn(
             notFirstLayer &&
               "text-gradient [background-image:var(--main-text)]",
@@ -100,9 +67,9 @@ function InfiniteModeCurrency({
           }
           effectNodes={[
             {
-              node: () =>
+              node: ({ cachedPlayer }) =>
                 formatEffectSingular(
-                  state.currencyEffect,
+                  cachedPlayer.infiniteMode.layers[index].currency.effect,
                   formatInfiniteModeCurrencyName(index - 1),
                 ),
               works: index > 0,

@@ -3,7 +3,8 @@ import type { DecimalKeys } from "@core/types/keys";
 import type { LiteralUnion } from "@core/types/string";
 import type { DimensionId } from "@game/dimensions/ids";
 import type { Player } from "@game/player/schemas";
-import type { BooleanGetter } from "@game/player/types";
+import type { BooleanGetter, ValueGetter } from "@game/player/types";
+import type { ReactNode } from "react";
 import type { CachedCurrency } from "./cachedData";
 
 export type CurrencyId = DecimalKeys<
@@ -79,3 +80,23 @@ export type CachedCurrencyEffectSelection<
   C extends CurrencyId,
   EC extends CurrencyId,
 > = `cachedCurrency_${C}_effect_${EC}`;
+
+export type PinnedCurrencyId = "points" | "dertoints" | "pints";
+
+export interface PinnedCurrencyConfig {
+  id: PinnedCurrencyId;
+  condition: BooleanGetter;
+  label: ValueGetter<ReactNode>;
+}
+
+export type PinnedCurrencyConfigs = PinnedCurrencyConfig[];
+
+export type PinnedCurrencyConfigsById = Record<
+  PinnedCurrencyId,
+  PinnedCurrencyConfig
+>;
+
+export interface PinnedCurrencyVisibility {
+  isVisible: boolean;
+  shouldAnimate: boolean;
+}

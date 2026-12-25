@@ -1,6 +1,6 @@
 import type { DimensionId } from "@game/dimensions/ids";
 import { getCurrentGameTime } from "@core/utils/gameTime";
-import { isDimension } from "@game/dimensions/utils/compare";
+import { areDimensionsEqual } from "@game/dimensions/utils/is";
 import { getPlayerState } from "@game/player/store";
 import { getResetLayerPlayerData } from "@game/resetLayers/utils/get";
 import { setResetLayerPlayerData } from "@game/resetLayers/utils/set";
@@ -14,11 +14,11 @@ export function toggleSliph() {
       return;
 
     const { dimensionId } = player;
-    const newValue: DimensionId = isDimension(dimensionId, "sliph")
+    const newValue: DimensionId = areDimensionsEqual(dimensionId, "sliph")
       ? "normal"
       : "sliph";
 
-    const isSliph = isDimension(newValue, "sliph");
+    const isSliph = areDimensionsEqual(newValue, "sliph");
 
     const mallirtStartedDate = getResetLayerPlayerData(
       player,

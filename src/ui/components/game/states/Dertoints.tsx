@@ -6,6 +6,7 @@ function Dertoints() {
   return (
     <Currency
       currencyId="dertoints"
+      pinnedCurrencyId="dertoints"
       effectNodes={[
         {
           node: ({ cachedPlayer }) =>

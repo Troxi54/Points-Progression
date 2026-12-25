@@ -1,7 +1,7 @@
 import type { MergedPlayer } from "@game/player/merged/types";
 import type { UpgradeId } from "@game/upgrades/types";
 import type { UpgradeContainerId } from "../ids";
-import { shouldDimensionWork } from "@game/dimensions/utils/check";
+import { shouldDimensionWork } from "@game/dimensions/utils/is";
 import {
   getUpgradeConfig,
   getUpgradeContainerConfig,

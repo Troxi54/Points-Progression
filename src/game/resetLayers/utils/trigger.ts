@@ -4,7 +4,7 @@ import type { BuiltResetLayerConfig } from "../types";
 import { arrayLastIndex } from "@core/utils/array";
 import { getCurrentGameTime } from "@core/utils/gameTime";
 import { objectEntries } from "@core/utils/object";
-import { shouldDimensionWork } from "@game/dimensions/utils/check";
+import { shouldDimensionWork } from "@game/dimensions/utils/is";
 import getDefaultMergedPlayer from "@game/player/merged/default";
 import { parseValueGetter } from "@game/player/utils";
 import { current } from "immer";

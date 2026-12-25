@@ -8,29 +8,35 @@ import SettingsButton from "./settings";
 import ExportMenu from "./settings/export";
 import ImportMenu from "./settings/import";
 import SettingsMenu from "./settings/menu";
+import PinnedCurrency from "./PinnedCurrency";
 
 function Menu() {
   return (
     <>
-      <Container
-        asChild
-        className="bg-open-menu-container-bg fixed top-0 right-0 z-10 h-[5em] w-fit flex-row-reverse justify-start gap-[0.5em] rounded-bl-[1em] p-[0.6em] text-[max(0.75rem,1.6vmin)] select-text"
-      >
-        <nav>
-          <SettingsButton />
-          <InfoButton />
+      <Container className="fixed inset-x-0 top-0 z-10 grid grid-cols-[minmax(0,1fr)_auto_minmax(min-content,1fr)] gap-[0.5em] text-[max(0.75rem,1.6vmin)]">
+        <PinnedCurrency />
 
-          <PromptRoot />
+        <Container
+          asChild
+          className="bg-open-menu-container-bg z-10 col-start-3 h-[5em] w-fit flex-row-reverse justify-start gap-[0.5em] justify-self-end rounded-bl-[1em] p-[0.6em] select-text"
+        >
+          <nav>
+            <SettingsButton />
+            <InfoButton />
 
-          <SettingsMenu />
-          <InfoMenu />
+            <PromptRoot />
 
-          <ImportMenu />
-          <ExportMenu />
+            <SettingsMenu />
+            <InfoMenu />
 
-          <InfiniteModeButton />
-        </nav>
+            <ImportMenu />
+            <ExportMenu />
+
+            <InfiniteModeButton />
+          </nav>
+        </Container>
       </Container>
+
       <OfflineMenu />
     </>
   );

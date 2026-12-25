@@ -1,6 +1,6 @@
 import type { MergedPlayer } from "@game/player/merged/types";
 import type { ResetLayerId } from "../ids";
-import { shouldDimensionWork } from "@game/dimensions/utils/check";
+import { shouldDimensionWork } from "@game/dimensions/utils/is";
 import { parseValueGetter } from "@game/player/utils";
 import resetLayersConfig from "../config";
 import resetLayerConfigs from "../data";

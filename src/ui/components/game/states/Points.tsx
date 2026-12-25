@@ -8,6 +8,7 @@ function Points() {
   return (
     <Currency
       currencyId="points"
+      pinnedCurrencyId="points"
       playerSelector={(state) => hasNexusLevelSelection(state, 1, "1")}
       effectNodes={[
         {

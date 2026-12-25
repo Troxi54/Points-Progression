@@ -2,6 +2,8 @@ import type {
   CurrencyContainerConfig,
   PartialCurrencyConfig,
   PartialCurrencyContainerConfig,
+  PinnedCurrencyConfigs,
+  PinnedCurrencyConfigsById,
 } from "../types";
 import {
   isObject,
@@ -37,4 +39,10 @@ export function createCurrencyContainerConfig(
       return [id, createCurrencyConfig(data)];
     }),
   );
+}
+
+export function createPinnedCurrencyConfigsById(
+  configs: PinnedCurrencyConfigs,
+): PinnedCurrencyConfigsById {
+  return objectFromEntries(configs.map((config) => [config.id, config]));
 }

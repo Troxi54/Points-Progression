@@ -8,7 +8,7 @@ import { hasKey, isObject, objectEntries } from "@core/utils/object";
 import currencyConfig from "@game/currencies/data";
 import { currencyEffectWorks } from "@game/currencies/utils/calculate";
 import { getCurrencyEffectOn } from "@game/currencies/utils/get";
-import { shouldDimensionWork } from "@game/dimensions/utils/check";
+import { shouldDimensionWork } from "@game/dimensions/utils/is";
 import { parseValueGetter } from "@game/player/utils";
 import { flatRepeatableUpgrades } from "@game/repeatableUpgrades/data";
 import { calculateRepeatableUpgradeEffect } from "@game/repeatableUpgrades/utils/calculate";

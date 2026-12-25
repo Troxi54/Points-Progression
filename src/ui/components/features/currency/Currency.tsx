@@ -4,15 +4,26 @@ import type { CurrencyComponentProps } from "./CurrencyContent";
 import Container from "../../base/Container";
 import Paragraph from "../../base/Paragraph";
 import CurrencyContent from "./CurrencyContent";
+import { PinnedCurrencyId } from "@game/currencies/types";
+import { usePinnedCurrencyVisibility } from "@ui/hooks/usePinnedCurrencyVisibility";
+import mergeRefs from "merge-refs";
 
 interface Props extends CurrencyComponentProps {
   containerClassName?: ClassName;
   ref?: Ref<HTMLDivElement>;
+  pinnedCurrencyId?: PinnedCurrencyId;
 }
 
-function Currency({ containerClassName, ref, ...props }: Props) {
+function Currency({
+  containerClassName,
+  ref,
+  pinnedCurrencyId,
+  ...props
+}: Props) {
+  const pinnedRef = usePinnedCurrencyVisibility(pinnedCurrencyId);
+
   return (
-    <Container className={containerClassName} ref={ref}>
+    <Container className={containerClassName} ref={mergeRefs(ref, pinnedRef)}>
       <Paragraph>
         <CurrencyContent {...props} />
       </Paragraph>
