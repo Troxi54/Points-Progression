@@ -1,7 +1,7 @@
 {
   "name": "points-progression",
   "type": "module",
-  "version": "2.1.2",
+  "version": "2.1.3",
   "private": true,
   "homepage": "https://troxi54.github.io/Points-Progression/",
   "scripts": {

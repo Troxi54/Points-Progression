@@ -7,7 +7,7 @@ const gameConfig = {
   gameVersion: {
     major: 2,
     minor: 1,
-    patch: 2,
+    patch: 3,
   } satisfies GameVersion,
   dev: false,
   endgameAt: createDecimal("1e9075"),
