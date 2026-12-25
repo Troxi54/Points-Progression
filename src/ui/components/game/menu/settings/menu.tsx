@@ -27,6 +27,7 @@ const SettingsMenu = () => {
       "stableProgressBars",
       "offlineProgressWorks",
       "menuBackgroundBlur",
+      "pinnedCurrency",
     ],
   });
 
@@ -143,20 +144,6 @@ const SettingsMenu = () => {
             { value: "scientific", label: "Scientific" },
           ]}
         />
-        {/* <Button
-          variant="menu"
-          aria-label="Toggle exponential notation"
-          onClick={() => togglePlayerField("exponentialNotation")}
-        >
-          <span>
-            Exponential notation:{" "}
-            <StatusText active={state.exponentialNotation} />
-          </span>
-          <Tooltip>
-            Still doesn't work for numbers less than{" "}
-            {formatNumber(exponentialNotationSettingStartsWorkingAt)}
-          </Tooltip>
-        </Button> */}
         <Button
           variant="menu"
           aria-label="Toggle stable progress bars"
@@ -191,6 +178,15 @@ const SettingsMenu = () => {
           <span>
             Menu background blur:{" "}
             <StatusText active={state.menuBackgroundBlur} />
+          </span>
+        </Button>
+        <Button
+          variant="menu"
+          aria-label="Toggle pinned currency"
+          onClick={() => togglePlayerField("pinnedCurrency")}
+        >
+          <span>
+            Pinned currency: <StatusText active={state.pinnedCurrency} />
           </span>
         </Button>
       </Stack>

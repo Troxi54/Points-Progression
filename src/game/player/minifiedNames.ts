@@ -71,6 +71,7 @@ export const minifiedPlayerMap = createUniqueObject({
   infiniteMode: 62,
   timeSlots: 63,
   shards: 64,
+  pinnedCurrency: 65,
 } as const satisfies Record<keyof PlayerBase, number>);
 
 export type MinifiedPlayerMap = typeof minifiedPlayerMap;

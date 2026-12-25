@@ -53,6 +53,7 @@ export const PlayerBaseSchema = z.object({
   saveBeforeUnload: z.catch(z.boolean(), true),
   offlineProgressWorks: z.catch(z.boolean(), true),
   menuBackgroundBlur: z.catch(z.boolean(), true),
+  pinnedCurrency: z.catch(z.boolean(), true),
 
   upgrades: z.catch(
     z.partialRecord(UpgradeContainerIdSchema, z.array(z.boolean())),

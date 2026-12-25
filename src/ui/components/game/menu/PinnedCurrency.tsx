@@ -12,9 +12,10 @@ import { usePlayer } from "@ui/hooks/usePlayer";
 import { useLayoutEffect, useState } from "react";
 
 function PinnedCurrency() {
-  const id = usePlayer(({ mergedPlayer }) =>
-    getCurrentPinnedCurrencyId(mergedPlayer),
-  );
+  const { id, pinnedCurrency } = usePlayer(({ mergedPlayer }) => ({
+    id: getCurrentPinnedCurrencyId(mergedPlayer),
+    pinnedCurrency: mergedPlayer.player.pinnedCurrency,
+  }));
 
   const visibility = useMenu(({ pinnedCurrencyVisibility }) =>
     id === undefined ? undefined : pinnedCurrencyVisibility[id],
@@ -33,7 +34,13 @@ function PinnedCurrency() {
     }
   }, [id, visibility, isVisible]);
 
-  if (id === undefined || visibility === undefined || !isMounted) return null;
+  if (
+    id === undefined ||
+    visibility === undefined ||
+    !isMounted ||
+    !pinnedCurrency
+  )
+    return null;
 
   const config = getPinnedCurrencyConfig(id);
   const { mergedPlayer } = getPlayerState();
