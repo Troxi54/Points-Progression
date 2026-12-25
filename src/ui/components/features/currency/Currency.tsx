@@ -1,12 +1,12 @@
 import type { ClassName } from "@core/types/react";
+import type { PinnedCurrencyId } from "@game/currencies/types";
 import type { Ref } from "react";
 import type { CurrencyComponentProps } from "./CurrencyContent";
+import { usePinnedCurrencyVisibility } from "@ui/hooks/usePinnedCurrencyVisibility";
+import mergeRefs from "merge-refs";
 import Container from "../../base/Container";
 import Paragraph from "../../base/Paragraph";
 import CurrencyContent from "./CurrencyContent";
-import { PinnedCurrencyId } from "@game/currencies/types";
-import { usePinnedCurrencyVisibility } from "@ui/hooks/usePinnedCurrencyVisibility";
-import mergeRefs from "merge-refs";
 
 interface Props extends CurrencyComponentProps {
   containerClassName?: ClassName;

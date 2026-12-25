@@ -1,8 +1,8 @@
-import { isInInfiniteMode } from "@game/infiniteMode/utils/is";
-import { PinnedCurrencyConfigs } from "./types";
-import InfiniteModeCurrencyContent from "@ui/components/features/infiniteMode/InfiniteModeCurrencyContent";
+import type { PinnedCurrencyConfigs } from "./types";
 import { isInDimension } from "@game/dimensions/utils/is";
+import { isInInfiniteMode } from "@game/infiniteMode/utils/is";
 import CurrencyContent from "@ui/components/features/currency/CurrencyContent";
+import InfiniteModeCurrencyContent from "@ui/components/features/infiniteMode/InfiniteModeCurrencyContent";
 import { createPinnedCurrencyConfigsById } from "./utils/create";
 
 export const pinnedCurrencyConfigs: PinnedCurrencyConfigs = [

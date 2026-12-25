@@ -15,8 +15,8 @@ import {
 import { formatInfiniteModeCurrencyName } from "@game/infiniteMode/currencies/utils/format";
 import Container from "@ui/components/base/Container";
 import Paragraph from "@ui/components/base/Paragraph";
-import InfiniteModeCurrencyContent from "./InfiniteModeCurrencyContent";
 import { usePinnedCurrencyVisibility } from "@ui/hooks/usePinnedCurrencyVisibility";
+import InfiniteModeCurrencyContent from "./InfiniteModeCurrencyContent";
 
 export interface CurrencyComponentProps extends CurrencyDisplayOptions {
   index: number;

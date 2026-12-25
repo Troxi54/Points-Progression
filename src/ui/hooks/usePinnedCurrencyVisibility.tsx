@@ -1,4 +1,4 @@
-import { PinnedCurrencyId } from "@game/currencies/types";
+import type { PinnedCurrencyId } from "@game/currencies/types";
 import { getCurrentPinnedCurrencyId } from "@game/currencies/utils/get";
 import { useMenuStore } from "@ui/components/game/menu/store";
 import { useLayoutEffect, useRef } from "react";
@@ -14,7 +14,7 @@ export function usePinnedCurrencyVisibility(id?: PinnedCurrencyId) {
   );
 
   const ref = useRef<HTMLDivElement>(null);
-  const previousVisibility = useRef<{
+  const previousVisibilityRef = useRef<{
     id: PinnedCurrencyId | undefined;
     value: boolean | undefined;
   }>({ id: undefined, value: undefined });
@@ -24,8 +24,8 @@ export function usePinnedCurrencyVisibility(id?: PinnedCurrencyId) {
 
     if (element === null || id === undefined || id !== activeId) return;
 
-    if (previousVisibility.current.id !== id) {
-      previousVisibility.current = { id, value: undefined };
+    if (previousVisibilityRef.current.id !== id) {
+      previousVisibilityRef.current = { id, value: undefined };
     }
 
     setPinnedCurrencyVisibility(id, undefined);
@@ -38,11 +38,11 @@ export function usePinnedCurrencyVisibility(id?: PinnedCurrencyId) {
         const visibleHeight = entry.intersectionRect.height;
         const isVisible = totalHeight > 0 && visibleHeight / totalHeight < 0.5;
 
-        const previous = previousVisibility.current.value;
+        const previous = previousVisibilityRef.current.value;
 
         if (isVisible === previous) return;
 
-        previousVisibility.current.value = isVisible;
+        previousVisibilityRef.current.value = isVisible;
 
         setPinnedCurrencyVisibility(id, {
           isVisible,

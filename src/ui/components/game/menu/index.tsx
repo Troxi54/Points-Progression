@@ -3,12 +3,12 @@ import InfiniteModeButton from "./infiniteMode";
 import InfoButton from "./info";
 import InfoMenu from "./info/menu";
 import OfflineMenu from "./offline";
+import PinnedCurrency from "./PinnedCurrency";
 import PromptRoot from "./prompt";
 import SettingsButton from "./settings";
 import ExportMenu from "./settings/export";
 import ImportMenu from "./settings/import";
 import SettingsMenu from "./settings/menu";
-import PinnedCurrency from "./PinnedCurrency";
 
 function Menu() {
   return (
